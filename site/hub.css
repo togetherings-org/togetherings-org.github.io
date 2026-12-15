@@ -1,4 +1,4 @@
-/* The hub's look: the same colours as EduGame Kit's menus, light and dark. Text is 4.5:1 or more against its
+/* The hub's look: the same colours as Edugame Kit's menus, light and dark. Text is 4.5:1 or more against its
    background; each card's top edge is the game's own colour. */
 :root { --bg: #eef2f6; --card: #fff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; --accent: #2d5d8a;
         --on-accent: #fff; --link: #24527d; --chip: #e3ebf3; --head: #1c3557; --on-head: #fff; --flash: #fff3c4; }
@@ -36,7 +36,9 @@ a { color: var(--link); }
               background: var(--card); color: var(--ink); min-width: 12rem; }
 .nothing { padding: 1rem; background: var(--card); border-radius: 12px; }
 
-.shelf h2 { margin: 2rem 0 .75rem; font-size: 1.5rem; }
+.category > h2 { margin: 2.25rem 0 .25rem; font-size: 1.75rem; }
+.shelf h3 { margin: 1.25rem 0 .75rem; font-size: 1.3rem; }
+.kits > h2 + p { margin-top: 0; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem;
          grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
 .card { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c, #2d5d8a);
@@ -47,9 +49,9 @@ a { color: var(--link); }
 .icon { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: contain; }
 .icon.letter { display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold;
                background: var(--c, #2d5d8a); color: #fff; }
-.card h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
-.card h3 a { color: inherit; text-decoration: none; }
-.card h3 a:hover, .card h3 a:focus-visible { text-decoration: underline; }
+.card .card-title { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+.card .card-title a { color: inherit; text-decoration: none; }
+.card .card-title a:hover, .card .card-title a:focus-visible { text-decoration: underline; }
 .subtitle { color: var(--muted); font-weight: 600; }
 .facts, .langs, .next { font-size: .92rem; color: var(--muted); }
 .label { font-weight: bold; }
@@ -64,3 +66,5 @@ a { color: var(--link); }
 .foot { padding: 2rem 1rem 3rem; color: var(--muted); }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.tools > .themes { width: 100%; }

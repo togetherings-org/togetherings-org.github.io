@@ -1,35 +1,75 @@
 # The catalogue
 
-`catalogue.json` lists everything on the hub, in the order it's shown on each shelf. Each entry adds what a game's
-manifest doesn't say yet. The build checks every field and stops with a plain message when one is wrong.
+Everything on the site is a **lesson**, a **game**, or a **tool**, and lessons and games are grouped by **subject**
+(the shelves) inside them. Things for making your own games come last ("Make your own").
+
+- A **lesson** teaches something new, step by step, with practice and a check (LIT, Faya Digital Skills, Flame Music,
+  WICK).
+- A **game** is for practice, exploring, or play, with nothing taught in order (Singe Maps, Sparkle, Bobo na Mi).
+- A **tool** is used with your own material, or to set games up (Talking Pages, Edugame Hub, Calibre-Web).
+
+## Where each thing is described: in one place
+
+**A game describes itself**, in its own manifest (`edugame.json`, or `edugame-hub.json` for the hub's games), in a
+`catalogue` section:
+
+```json
+"catalogue": {
+  "category": "lesson",
+  "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]},
+  "themes": ["computers"],
+  "players": "solo",
+  "minutes": 10,
+  "try_next": ["lit"]
+}
+```
+
+| Setting | What it is |
+|---|---|
+| `category` | `lesson`, `game`, or `tool` (above). Without it, `game`. |
+| `kolibri` | Kolibri's own labels (below). **The subject comes from `categories`**: `hub.json` says which Kolibri categories belong on each shelf. |
+| `themes` | Themes that cross subjects, from `hub.json` |
+| `players` | `solo`, `group`, or `both` |
+| `minutes` | Roughly how long one round or lesson takes |
+| `try_next` | Other games to try next (their name on the hub) |
+| `shelves` | Only when the subject worked out from Kolibri's categories is wrong: the shelves to use instead |
+| `listed` | `false` keeps it off the site for now |
+| `subtitle` | Only for a manifest with no `lang/` files (the hub's games): `{"en": "...", "fr": "..."}` |
+
+The subtitle (what it is, in a few words: "Typing lessons") is a word like the title: `"subtitle"` in each
+`lang/<code>.json`. Edugame Kit's `edugame check` checks the section (kit 0.6.7 and later), so a mistake shows up in
+the game's own pull request.
+
+**`catalogue.json`** here only says:
+- **the order** things come in (a game not named here comes after the others, found on its own: every public
+  repository of the organization with an `edugame.json` at the top or in `game/`);
+- **where a manifest is** when it isn't `edugame.json` at the top (`game/edugame.json`, or a hub game's
+  `games/wiki-blaze/edugame-hub.json`, with an `id`, since one repository holds several games);
+- **listings**, for things with no manifest of their own (Edugame Hub, Calibre-Web, the kit, and the template):
 
 ```json
 {
-  "repo": "singe",
-  "shelves": ["geography"],
-  "themes": ["sierra-leone", "our-world"],
-  "subtitle": {"en": "Map game", "fr": "Jeu de cartes"},
-  "kolibri": {"categories": ["social_sciences"], "activities": ["practice", "explore"]},
-  "players": "solo",
-  "minutes": 10,
-  "try_next": ["beacon-hunt"]
+  "repo": "calibre-web",
+  "kind": "listing",
+  "category": "tool",
+  "title": {"en": "Calibre-Web with Talking Pages", "fr": "Calibre-Web avec Talking Pages"},
+  "subtitle": {"en": "E-book library for a server", "fr": "Bibliothèque de livres pour un serveur"},
+  "description": {"en": "...", "fr": "..."},
+  "release": false
 }
 ```
 
 | Field | What it is |
 |---|---|
-| `repo` | The repository, in the togetherings organization |
-| `manifest` | Where the manifest is, if not `edugame.json` at the top (`game/edugame.json`, `games/wiki-blaze/kolibri-game.json`) |
-| `id` | The game's name on the hub (for `try_next` and its address, `#g-<id>`), when it isn't the repository's name: needed when one repository holds several games |
-| `kind` | `game` (the default) or `kit`, for things to make your own games with. A kit has no manifest: give it `title` and `description` in each language |
-| `shelves` | The subjects it goes under, from `hub.json` (at least one) |
-| `themes` | Themes that cross subjects, from `hub.json` |
-| `subtitle` | What it is, in plain words, in each language: "Map game", "Telling the time" |
-| `kolibri` | Kolibri's own labels (below) |
-| `players` | `solo`, `group`, or `both` |
-| `minutes` | Roughly how long one round or lesson takes |
-| `try_next` | Other games to try next (their `id`) |
+| `repo` | The repository, in the togetherings-org organization |
+| `manifest` | Where the manifest is, if not `edugame.json` at the top |
+| `id` | The name on the hub (for `try_next` and its address, `#g-<id>`), when it isn't the repository's name |
+| `kind` | `game` (the default: described by its manifest) or `listing` (described here) |
+| `category` | For a listing: `tool`, or `make` for "Make your own" |
+| `title`, `subtitle`, `description` | For a listing, in each language |
 | `release` | `false` to leave out the download link |
+
+A game's manifest section wins over the same settings here.
 
 ## Kolibri's labels
 
@@ -46,22 +86,6 @@ lower case:
 - `accessibility`: `alt_text`, `audio_description`, `captions_subtitles`, `high_contrast`, `sign_language`,
   `tagged_pdf`
 
-Kolibri has no geography category: geography games use `social_sciences`, and the hub's own shelf says
-"Geography". A channel made with ricecooker can use these names as they are, and `levels` become
-`educationalLevel` in the schema.org descriptions.
-
-## Moving an entry into the game's manifest
-
-A game's manifest can carry the same fields in a `catalogue` section, so they live with the game:
-
-```json
-"catalogue": {
-  "shelves": ["geography"],
-  "subtitle": {"en": "Map game", "fr": "Jeu de cartes"},
-  "try_next": ["beacon-hunt"]
-}
-```
-
-Fields there replace the same fields in `catalogue.json`. `catalogue.json` still lists the game (its `repo` and
-`manifest`), so the hub knows where to look and in what order. Only `shelves`, `themes`, `subtitle`, `kolibri`,
-`players`, `minutes`, and `try_next` can be set there; the rest comes from the manifest itself.
+Kolibri has no geography category: geography games use `social_sciences`, which `hub.json` puts on the Geography
+shelf. A category no shelf lists leaves the game under "More" until `hub.json` gives it a shelf. A channel made with
+ricecooker can use these names as they are, and `levels` become `educationalLevel` in the schema.org descriptions.

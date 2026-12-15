@@ -1,107 +1,46 @@
 {
-  "about": "Every game, tool, and kit on the hub. Titles, descriptions, languages, icons, and colours come from each repository's own manifest and lang files; this file adds what the manifests don't have yet. A manifest's own \"catalogue\" section, when it has one, replaces the entry here. See docs/CATALOGUE.md.",
+  "about": "The order things are shown in, and what has no manifest of its own. Each game says what it is (lesson, game, or tool), its Kolibri categories (which decide its subject), themes, and subtitle in its own manifest's \"catalogue\" section; a game of the organization's that isn't listed here is found on its own. Listings (\"kind\": \"listing\") are described here. See docs/CATALOGUE.md.",
   "entries": [
+    {"repo": "lit"},
+    {"repo": "digital-skills"},
+    {"repo": "wick"},
+    {"repo": "flame"},
+    {"repo": "sparkle", "manifest": "game/edugame.json"},
+    {"repo": "edugame-hub", "id": "wiki-blaze", "manifest": "games/wiki-blaze/edugame-hub.json"},
+    {"repo": "singe"},
+    {"repo": "beacon-hunt", "manifest": "game/edugame-hub.json"},
+    {"repo": "bobo-na-mi"},
+    {"repo": "plenty-heaps"},
+    {"repo": "edugame-hub", "id": "smoke-signals", "manifest": "games/smoke-signals/edugame-hub.json"},
+    {"repo": "talking-pages"},
     {
-      "repo": "lit",
-      "shelves": ["computers"],
-      "themes": ["computers"],
-      "subtitle": {"en": "Typing lessons", "fr": "Leçons de dactylographie"},
-      "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]},
-      "players": "solo"
+      "repo": "edugame-hub",
+      "kind": "listing",
+      "category": "tool",
+      "title": {"en": "Edugame Hub", "fr": "Edugame Hub"},
+      "subtitle": {"en": "Games page with scoreboards", "fr": "Page de jeux avec tableaux des scores"},
+      "description": {
+        "en": "A games page with scoreboards, challenges, and games that play together, in Kolibri or on its own, even on a Raspberry Pi.",
+        "fr": "Une page de jeux avec tableaux des scores, défis, et jeux à plusieurs, dans Kolibri ou toute seule, même sur un Raspberry Pi."
+      }
     },
     {
-      "repo": "sparkle",
-      "manifest": "game/edugame.json",
-      "shelves": ["reading"],
-      "subtitle": {"en": "Daily word puzzle", "fr": "Mot du jour à deviner"},
-      "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]},
-      "players": "solo",
-      "try_next": ["talking-pages", "wiki-blaze"]
-    },
-    {
-      "repo": "talking-pages",
-      "shelves": ["reading"],
-      "themes": ["sierra-leone"],
-      "subtitle": {"en": "Read-along books", "fr": "Livres lus à voix haute"},
-      "kolibri": {"categories": ["reading_comprehension", "literacy"], "activities": ["read", "listen"]},
-      "players": "solo",
-      "try_next": ["sparkle"]
-    },
-    {
-      "repo": "kolibri-games",
-      "id": "wiki-blaze",
-      "manifest": "games/wiki-blaze/kolibri-game.json",
-      "shelves": ["reading"],
-      "themes": ["our-world"],
-      "subtitle": {"en": "Wikipedia link race", "fr": "Course de liens sur Wikipédia"},
-      "kolibri": {"categories": ["reading_comprehension"], "activities": ["explore", "read"]},
-      "players": "solo",
-      "try_next": ["beacon-hunt"]
-    },
-    {
-      "repo": "singe",
-      "shelves": ["geography"],
-      "themes": ["sierra-leone", "our-world"],
-      "subtitle": {"en": "Map game", "fr": "Jeu de cartes"},
-      "kolibri": {"categories": ["social_sciences"], "activities": ["practice", "explore"]},
-      "players": "solo",
-      "try_next": ["beacon-hunt"]
-    },
-    {
-      "repo": "beacon-hunt",
-      "manifest": "game/kolibri-game.json",
-      "shelves": ["geography"],
-      "themes": ["our-world"],
-      "subtitle": {"en": "Street photo guessing game", "fr": "Devinez le lieu d’une photo de rue"},
-      "kolibri": {"categories": ["social_sciences"], "activities": ["explore"]},
-      "players": "solo",
-      "try_next": ["singe"]
-    },
-    {
-      "repo": "wick",
-      "shelves": ["maths"],
-      "subtitle": {"en": "Telling the time", "fr": "Lire l’heure"},
-      "kolibri": {"categories": ["numeracy"], "activities": ["practice"]},
-      "players": "solo"
-    },
-    {
-      "repo": "flame",
-      "shelves": ["music"],
-      "subtitle": {"en": "Reading music", "fr": "Lire la musique"},
-      "kolibri": {"categories": ["music"], "activities": ["practice", "listen"]},
-      "players": "solo"
-    },
-    {
-      "repo": "bobo-na-mi",
-      "shelves": ["play"],
-      "themes": ["sierra-leone"],
-      "subtitle": {"en": "Word puzzles in Krio", "fr": "Casse-têtes de mots en krio"},
-      "kolibri": {"categories": ["logic_and_critical_thinking", "language_learning"], "activities": ["explore"]},
-      "players": "solo",
-      "try_next": ["sparkle"]
-    },
-    {
-      "repo": "plenty-heaps",
-      "shelves": ["play"],
-      "themes": ["sierra-leone", "money"],
-      "subtitle": {"en": "Farming game", "fr": "Jeu de ferme"},
-      "kolibri": {"categories": ["daily_life"], "activities": ["explore"]},
-      "players": "solo",
-      "try_next": ["bobo-na-mi"]
-    },
-    {
-      "repo": "kolibri-games",
-      "id": "smoke-signals",
-      "manifest": "games/smoke-signals/kolibri-game.json",
-      "shelves": ["play"],
-      "subtitle": {"en": "Drawing and guessing game", "fr": "Jeu de dessin et de devinettes"},
-      "kolibri": {"categories": ["visual_art"], "activities": ["create"]},
-      "players": "group"
+      "repo": "calibre-web",
+      "kind": "listing",
+      "category": "tool",
+      "title": {"en": "Calibre-Web with Talking Pages", "fr": "Calibre-Web avec Talking Pages"},
+      "subtitle": {"en": "E-book library for a server", "fr": "Bibliothèque de livres pour un serveur"},
+      "description": {
+        "en": "An e-book library for your own server, a version of Calibre-Web that turns e-books and their narration into read-along books with Talking Pages.",
+        "fr": "Une bibliothèque de livres numériques pour votre propre serveur, une version de Calibre-Web qui fait de livres et de leur lecture enregistrée des livres lus à voix haute avec Talking Pages."
+      },
+      "release": false
     },
     {
       "repo": "edugame-kit",
-      "kind": "kit",
-      "title": {"en": "EduGame Kit", "fr": "EduGame Kit"},
+      "kind": "listing",
+      "category": "make",
+      "title": {"en": "Edugame Kit", "fr": "Edugame Kit"},
       "description": {
         "en": "Make a learning game once and play it in Kolibri, Moodle, RACHEL, Sugarizer, and Kiwix, with each learner's progress saved wherever they play.",
         "fr": "Créez un jeu éducatif une fois, et jouez-y dans Kolibri, Moodle, RACHEL, Sugarizer et Kiwix, avec la progression de chacun enregistrée là où il joue."
@@ -109,22 +48,14 @@
     },
     {
       "repo": "edugame-template",
-      "kind": "kit",
-      "title": {"en": "EduGame template", "fr": "Modèle EduGame"},
+      "kind": "listing",
+      "category": "make",
+      "title": {"en": "Edugame Template", "fr": "Edugame Template"},
       "description": {
         "en": "A starting point for your own game that you can change and publish on GitHub without installing anything.",
         "fr": "Un point de départ pour votre propre jeu, à modifier et publier sur GitHub sans rien installer."
       },
       "release": false
-    },
-    {
-      "repo": "kolibri-games",
-      "kind": "kit",
-      "title": {"en": "Kolibri Games plugin", "fr": "Extension Kolibri Games"},
-      "description": {
-        "en": "Turns a Kolibri server into a home for learning games: scoreboards, challenges, and games that play together.",
-        "fr": "Fait d’un serveur Kolibri un lieu pour les jeux éducatifs : tableaux des scores, défis, et jeux à plusieurs."
-      }
     }
   ]
 }

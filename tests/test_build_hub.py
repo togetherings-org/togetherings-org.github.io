@@ -18,7 +18,7 @@ REPOS = os.path.join(HERE, "fixtures", "repos")
 CATALOGUE = {"entries": [
     {"repo": "word-game", "shelves": ["reading"], "themes": ["our-world"],
      "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]}, "players": "solo"},
-    {"repo": "map-game", "manifest": "game/kolibri-game.json", "shelves": ["geography"],
+    {"repo": "map-game", "manifest": "game/edugame-hub.json", "shelves": ["geography"],
      "subtitle": {"en": "Map {nothing}"}, "players": "group", "try_next": ["word-game", "not-yet"]},
     {"repo": "later-game", "shelves": ["music"]},
     {"repo": "kit-repo", "kind": "kit", "title": {"en": "The kit", "fr": "Le kit"},
@@ -70,9 +70,34 @@ class BuildTest(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_missing_manifest_is_left_out_with_a_note(self):
-        self.assertEqual([i["id"] for i in self.items], ["word-game", "map-game", "kit-repo"])
+        self.assertEqual([i["id"] for i in self.items], ["word-game", "map-game", "kit-repo", "found-game"])
         self.assertTrue(any("later-game" in n for n in self.notes))
         self.assertTrue(any("not-yet" in n for n in self.notes))
+
+    def test_a_game_not_in_the_catalogue_is_found(self):
+        found = [i for i in self.items if i["id"] == "found-game"][0]
+        self.assertEqual(found["category"], "lesson")
+        self.assertEqual(found["shelves"], ["music"])               # from Kolibri's "music" category
+        self.assertEqual(found["subtitle"]["en"], "Music lessons")   # the subtitle word in lang/en.json
+        self.assertIn('id="s-lesson-music"', self.en)
+        # listed: false keeps a game off the hub, with a note.
+        self.assertNotIn("hidden-game", [i["id"] for i in self.items])
+        self.assertTrue(any("hidden-game" in n and "listed: false" in n for n in self.notes))
+
+    def test_categories_are_sections_and_subjects_are_inside(self):
+        self.assertIn('<h2 id="h-c-lesson">Lessons</h2>', self.en)
+        self.assertIn('<h2 id="h-c-game">Games</h2>', self.en)
+        self.assertNotIn('id="c-tool"', self.en)                     # no tools in this catalogue
+        self.assertLess(self.en.index('id="c-lesson"'), self.en.index('id="c-game"'))
+        self.assertIn('<h2 id="h-c-lesson">Leçons</h2>'.replace("h-c-lesson", "h-c-lesson"), self.fr)
+        self.assertIn('data-shelf="music"', self.en)                 # the subject filter
+        self.assertIn('<h4 class="card-title">', self.en)            # cards under a subject heading
+        self.assertIn('<h3 class="card-title">', self.en)            # cards in "Make your own"
+
+    def test_kit_with_a_site_links_to_it(self):
+        kit = [i for i in self.items if i["id"] == "kit-repo"][0]
+        self.assertEqual(kit["site"], "/kit-repo/")
+        self.assertIn('<a class="button" href="/kit-repo/">Learn more</a>', self.en)
 
     def test_words_come_from_the_lang_files(self):
         self.assertIn("Word game", self.en)
@@ -92,7 +117,7 @@ class BuildTest(unittest.TestCase):
     def test_links(self):
         self.assertIn('href="/word-game/"', self.en)          # its own site
         self.assertIn('href="/word-game/?lang=fr"', self.fr)
-        self.assertIn('https://github.com/togetherings/word-game/releases/latest', self.en)
+        self.assertIn('https://github.com/togetherings-org/word-game/releases/latest', self.en)
         self.assertNotIn("/map-game/", self.en)                # a Server Game has no site
         self.assertNotIn("map-game/releases", self.en)         # and no release yet
         self.assertIn('href="#g-word-game"', self.en)          # try next
@@ -105,8 +130,9 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("English, English", self.en)
 
     def test_empty_shelves_and_unused_themes_are_left_out(self):
-        self.assertNotIn('id="s-music"', self.en)
-        self.assertIn('id="s-reading"', self.en)
+        self.assertNotIn('id="s-game-music"', self.en)
+        self.assertIn('id="s-game-reading"', self.en)
+        self.assertNotIn('data-shelf="maths"', self.en)
         self.assertIn('data-theme="our-world"', self.en)
         self.assertNotIn('data-theme="money"', self.en)
 
@@ -114,9 +140,11 @@ class BuildTest(unittest.TestCase):
         graph = ld_of(self.en)["@graph"]
         self.assertEqual(graph[0]["@type"], "WebSite")
         games = [g for g in graph if "LearningResource" in g.get("@type", [])]
-        self.assertEqual([g["name"] for g in games], ["Word game", "Map game"])
+        self.assertEqual([g["name"] for g in games], ["Word game", "Map game", "Found game"])
+        self.assertEqual([g["learningResourceType"] for g in games], ["game", "game", "lesson"])
+        self.assertEqual(games[2]["@type"], "LearningResource")
         word = games[0]
-        self.assertEqual(word["url"], "https://togetherings.github.io/word-game/")
+        self.assertEqual(word["url"], "https://faya.togetherings.org/word-game/")
         self.assertEqual(word["inLanguage"], ["en", "en-GB", "fr"])
         self.assertEqual(word["version"], "1.1.0")
         self.assertEqual(word["timeRequired"], "PT5M")
@@ -129,11 +157,11 @@ class BuildTest(unittest.TestCase):
 
     def test_other_files(self):
         data = json.load(open(os.path.join(self.out, "catalogue.json"), encoding="utf-8"))
-        self.assertEqual(data["items"][0]["site"], "https://togetherings.github.io/word-game/")
+        self.assertEqual(data["items"][0]["site"], "https://faya.togetherings.org/word-game/")
         self.assertEqual(data["items"][0]["kolibri"]["categories"], ["reading_and_writing"])
         sitemap = open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read()
-        self.assertIn("<loc>https://togetherings.github.io/fr/</loc>", sitemap)
-        self.assertIn("<loc>https://togetherings.github.io/word-game/</loc>", sitemap)
+        self.assertIn("<loc>https://faya.togetherings.org/fr/</loc>", sitemap)
+        self.assertIn("<loc>https://faya.togetherings.org/word-game/</loc>", sitemap)
         self.assertIn("goatcounter.com/count", self.en)
 
     def test_no_placeholders_left(self):
@@ -162,6 +190,9 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(self.problems(minutes="ten"))
         self.assertTrue(self.problems(colour="#fff"))
         self.assertTrue(self.problems(subtitle="Plain text"))
+        self.assertTrue(self.problems(category="course"))
+        self.assertTrue(self.problems(kind="listing"))              # a listing needs a category
+        self.assertTrue(self.problems(listed="no"))
 
     def test_bad_goatcounter_code(self):
         with tempfile.TemporaryDirectory() as tmp:
