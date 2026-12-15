@@ -1,4 +1,4 @@
-# togetherings.github.io: notes for Claude
+# togetherings-org.github.io
 
 The organization's front page, built by `tools/build_hub.py` from `hub.json`, `catalogue.json`, `words/`, and each
 game's repository (read from GitHub at build time). README.md says what comes from where; docs/CATALOGUE.md

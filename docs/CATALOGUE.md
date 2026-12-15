@@ -18,7 +18,7 @@ manifest doesn't say yet. The build checks every field and stops with a plain me
 
 | Field | What it is |
 |---|---|
-| `repo` | The repository, in the togetherings organization |
+| `repo` | The repository, in the togetherings-org organization |
 | `manifest` | Where the manifest is, if not `edugame.json` at the top (`game/edugame.json`, `games/wiki-blaze/kolibri-game.json`) |
 | `id` | The game's name on the hub (for `try_next` and its address, `#g-<id>`), when it isn't the repository's name: needed when one repository holds several games |
 | `kind` | `game` (the default) or `kit`, for things to make your own games with. A kit has no manifest: give it `title` and `description` in each language |

@@ -1,6 +1,6 @@
-# togetherings.github.io
+# togetherings-org.github.io
 
-The front page of **Faya Games**, every game, tool, and kit made by Togetherings: **https://togetherings.github.io/** (and
+The front page of **Faya Games**, every game, tool, and kit made by Togetherings: **https://faya.togetherings.org/** (and
 `/fr/` in French). Each game's own site stays where it is, under this address (`/lit/`, `/singe/`, and so on).
 
 The page is built from a catalogue, not written by hand, so it stays in step with the games:
@@ -50,7 +50,7 @@ Links to the games' own sites (`/lit/` and so on) only work on the real site.
   - name: Rebuild the hub
     env:
       GH_TOKEN: ${{ secrets.HUB_TOKEN }}
-    run: gh api repos/togetherings/togetherings.github.io/dispatches -f event_type=game-released
+    run: gh api repos/togetherings-org/togetherings-org.github.io/dispatches -f event_type=game-released
   ```
 
 ## One-time setup

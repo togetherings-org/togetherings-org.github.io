@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Build the hub site (togetherings.github.io) from the catalogue and each repository's manifest.
+# togetherings-org.github.io
+"""Build the hub site (togetherings-org.github.io) from the catalogue and each repository's manifest.
 
     python tools/build_hub.py -o _site                 read the repositories on GitHub
     python tools/build_hub.py -o _site --from DIR      read local copies (DIR/<repo>/...), for tests

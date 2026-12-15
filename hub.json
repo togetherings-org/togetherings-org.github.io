@@ -1,8 +1,8 @@
 {
   "name": "Faya Games",
   "maker": "Togetherings",
-  "url": "https://togetherings.github.io/",
-  "github": "togetherings",
+  "url": "https://faya.togetherings.org/",
+  "github": "togetherings-org",
   "ref": "main",
   "languages": ["en", "fr"],
   "shelves": [

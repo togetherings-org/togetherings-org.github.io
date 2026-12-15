@@ -92,7 +92,7 @@ class BuildTest(unittest.TestCase):
     def test_links(self):
         self.assertIn('href="/word-game/"', self.en)          # its own site
         self.assertIn('href="/word-game/?lang=fr"', self.fr)
-        self.assertIn('https://github.com/togetherings/word-game/releases/latest', self.en)
+        self.assertIn('https://github.com/togetherings-org/word-game/releases/latest', self.en)
         self.assertNotIn("/map-game/", self.en)                # a Server Game has no site
         self.assertNotIn("map-game/releases", self.en)         # and no release yet
         self.assertIn('href="#g-word-game"', self.en)          # try next
@@ -116,7 +116,7 @@ class BuildTest(unittest.TestCase):
         games = [g for g in graph if "LearningResource" in g.get("@type", [])]
         self.assertEqual([g["name"] for g in games], ["Word game", "Map game"])
         word = games[0]
-        self.assertEqual(word["url"], "https://togetherings.github.io/word-game/")
+        self.assertEqual(word["url"], "https://faya.togetherings.org/word-game/")
         self.assertEqual(word["inLanguage"], ["en", "en-GB", "fr"])
         self.assertEqual(word["version"], "1.1.0")
         self.assertEqual(word["timeRequired"], "PT5M")
@@ -129,11 +129,11 @@ class BuildTest(unittest.TestCase):
 
     def test_other_files(self):
         data = json.load(open(os.path.join(self.out, "catalogue.json"), encoding="utf-8"))
-        self.assertEqual(data["items"][0]["site"], "https://togetherings.github.io/word-game/")
+        self.assertEqual(data["items"][0]["site"], "https://faya.togetherings.org/word-game/")
         self.assertEqual(data["items"][0]["kolibri"]["categories"], ["reading_and_writing"])
         sitemap = open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read()
-        self.assertIn("<loc>https://togetherings.github.io/fr/</loc>", sitemap)
-        self.assertIn("<loc>https://togetherings.github.io/word-game/</loc>", sitemap)
+        self.assertIn("<loc>https://faya.togetherings.org/fr/</loc>", sitemap)
+        self.assertIn("<loc>https://faya.togetherings.org/word-game/</loc>", sitemap)
         self.assertIn("goatcounter.com/count", self.en)
 
     def test_no_placeholders_left(self):
