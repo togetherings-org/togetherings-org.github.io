@@ -8,6 +8,8 @@
 #   * when a game's release workflow sends a "game-released" repository_dispatch (needs a token
 #     with access to this repository, stored as a secret in the game: see README.md).
 #
+# After publishing, it tells the .github repository ("site-built"), whose profile page lists the same things.
+#
 # One-time setup:
 #   1. Settings > Pages > Source: GitHub Actions.
 #   2. To count visits with GoatCounter: Settings > Secrets and variables > Actions > Variables >
@@ -58,3 +60,32 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Tell the .github repository, whose profile page lists the same lessons, games, and tools (its "Profile lists"
+      # workflow writes them from this site's catalogue.json). Uses the organization's "Togetherings plans" app.
+      - name: Check the settings
+        id: ready
+        env:
+          CLIENT_ID: ${{ vars.PLANS_APP_CLIENT_ID }}
+          KEY: ${{ secrets.PLANS_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$CLIENT_ID" ] || [ -z "$KEY" ]; then
+            echo "::notice::The profile page wasn't told: the organization needs the PLANS_APP_CLIENT_ID variable and the PLANS_APP_PRIVATE_KEY secret."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Make a token for the .github repository
+        id: token
+        if: steps.ready.outputs.ok == 'true'
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ vars.PLANS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PLANS_APP_PRIVATE_KEY }}
+          owner: togetherings-org
+          repositories: .github
+          permission-contents: write
+      - name: Tell the profile page
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: gh api repos/togetherings-org/.github/dispatches -f event_type=site-built
