@@ -1,4 +1,4 @@
-/* The hub's look: the same colours as EduGame Kit's menus, light and dark. Text is 4.5:1 or more against its
+/* The hub's look: the same colours as Edugame Kit's menus, light and dark. Text is 4.5:1 or more against its
    background; each card's top edge is the game's own colour. */
 :root { --bg: #eef2f6; --card: #fff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; --accent: #2d5d8a;
         --on-accent: #fff; --link: #24527d; --chip: #e3ebf3; --head: #1c3557; --on-head: #fff; --flash: #fff3c4; }

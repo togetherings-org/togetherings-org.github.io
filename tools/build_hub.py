@@ -10,7 +10,7 @@ What comes from where:
 - catalogue.json: one entry per game, tool, or kit, with what the manifests don't have yet (subtitle,
   shelves, themes, Kolibri's labels, players, "try next" links). A manifest's own "catalogue" section, when
   it has one, replaces the entry's fields.
-- Each repository (main branch, or hub.json's "ref"): the manifest (edugame.json or kolibri-game.json) for
+- Each repository (main branch, or hub.json's "ref"): the manifest (edugame.json or edugame-hub.json) for
   the kind of game, languages, version, icon, and colour; lang/<code>.json for the title and description in
   each language; .github/workflows/pages.yml to know the game has its own site at /<repo>/.
 - GitHub's releases: the latest release, for the download link.
@@ -252,7 +252,7 @@ def load_item(entry, hub, source, warn):
             if data:
                 item["icon_bytes"] = data
                 item["icon"] = "icons/%s%s" % (item_id, os.path.splitext(icon)[1].lower())
-        # A game made with EduGame Kit that publishes its own site has it at /<repo>/.
+        # A game made with Edugame Kit that publishes its own site has it at /<repo>/.
         if item["type"] != "server" and source.read(repo, ".github/workflows/pages.yml") is not None:
             item["site"] = "/%s/" % repo
     else:
@@ -260,6 +260,9 @@ def load_item(entry, hub, source, warn):
         item["title"] = {c: text_of(entry.get("title"), c) for c in hub["languages"]}
         item["description"] = {c: text_of(entry.get("description"), c) for c in hub["languages"]}
         item["languages"] = []
+        # A kit or tool with its own site (docs, an example) has it at /<repo>/ too.
+        if source.read(repo, ".github/workflows/pages.yml") is not None:
+            item["site"] = "/%s/" % repo
 
     for key in ("shelves", "themes", "kolibri", "players", "minutes", "try_next"):
         if key in fields:
@@ -348,7 +351,7 @@ def card(item, code, words, hub, items_by_id, first_seen):
         first_seen.add(anchor)
     style = ' style="--c: %s"' % esc(item["color"]) if item.get("color") else ""
     lang_param = "" if code == "en" else "?lang=" + code
-    main_link = (item["site"] + lang_param) if item.get("site") else item["repo_url"]
+    main_link = (item["site"] + ("" if item["type"] == "kit" else lang_param)) if item.get("site") else item["repo_url"]
 
     if item.get("icon"):
         picture = '<img class="icon" src="%s%s" alt="" width="56" height="56">' % ("{root}", esc(item["icon"]))
@@ -383,7 +386,9 @@ def card(item, code, words, hub, items_by_id, first_seen):
             '<span class="chip">%s</span>' % esc(name_of("themes", t, code, hub)) for t in themes))
 
     links = []
-    if item.get("site"):
+    if item.get("site") and item["type"] == "kit":
+        links.append('<a class="button" href="%s">%s</a>' % (esc(item["site"]), esc(words["learn_more"])))
+    elif item.get("site"):
         links.append('<a class="button" href="%s">%s</a>' % (esc(item["site"] + lang_param), esc(words["play"])))
     if item.get("download"):
         word = words["get"] if item["type"] in ("server", "kit") else words["download"]

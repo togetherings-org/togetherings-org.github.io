@@ -10,6 +10,15 @@
       "players": "solo"
     },
     {
+      "repo": "digital-skills",
+      "shelves": ["computers"],
+      "themes": ["computers"],
+      "subtitle": {"en": "Phone and computer lessons", "fr": "Leçons sur le téléphone et l’ordinateur"},
+      "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]},
+      "players": "solo",
+      "try_next": ["lit"]
+    },
+    {
       "repo": "sparkle",
       "manifest": "game/edugame.json",
       "shelves": ["reading"],
@@ -28,9 +37,9 @@
       "try_next": ["sparkle"]
     },
     {
-      "repo": "kolibri-games",
+      "repo": "edugame-hub",
       "id": "wiki-blaze",
-      "manifest": "games/wiki-blaze/kolibri-game.json",
+      "manifest": "games/wiki-blaze/edugame-hub.json",
       "shelves": ["reading"],
       "themes": ["our-world"],
       "subtitle": {"en": "Wikipedia link race", "fr": "Course de liens sur Wikipédia"},
@@ -49,7 +58,7 @@
     },
     {
       "repo": "beacon-hunt",
-      "manifest": "game/kolibri-game.json",
+      "manifest": "game/edugame-hub.json",
       "shelves": ["geography"],
       "themes": ["our-world"],
       "subtitle": {"en": "Street photo guessing game", "fr": "Devinez le lieu d’une photo de rue"},
@@ -90,9 +99,9 @@
       "try_next": ["bobo-na-mi"]
     },
     {
-      "repo": "kolibri-games",
+      "repo": "edugame-hub",
       "id": "smoke-signals",
-      "manifest": "games/smoke-signals/kolibri-game.json",
+      "manifest": "games/smoke-signals/edugame-hub.json",
       "shelves": ["play"],
       "subtitle": {"en": "Drawing and guessing game", "fr": "Jeu de dessin et de devinettes"},
       "kolibri": {"categories": ["visual_art"], "activities": ["create"]},
@@ -101,7 +110,7 @@
     {
       "repo": "edugame-kit",
       "kind": "kit",
-      "title": {"en": "EduGame Kit", "fr": "EduGame Kit"},
+      "title": {"en": "Edugame Kit", "fr": "Edugame Kit"},
       "description": {
         "en": "Make a learning game once and play it in Kolibri, Moodle, RACHEL, Sugarizer, and Kiwix, with each learner's progress saved wherever they play.",
         "fr": "Créez un jeu éducatif une fois, et jouez-y dans Kolibri, Moodle, RACHEL, Sugarizer et Kiwix, avec la progression de chacun enregistrée là où il joue."
@@ -110,7 +119,7 @@
     {
       "repo": "edugame-template",
       "kind": "kit",
-      "title": {"en": "EduGame template", "fr": "Modèle EduGame"},
+      "title": {"en": "Edugame Template", "fr": "Edugame Template"},
       "description": {
         "en": "A starting point for your own game that you can change and publish on GitHub without installing anything.",
         "fr": "Un point de départ pour votre propre jeu, à modifier et publier sur GitHub sans rien installer."
@@ -118,12 +127,12 @@
       "release": false
     },
     {
-      "repo": "kolibri-games",
+      "repo": "edugame-hub",
       "kind": "kit",
-      "title": {"en": "Kolibri Games plugin", "fr": "Extension Kolibri Games"},
+      "title": {"en": "Edugame Hub", "fr": "Edugame Hub"},
       "description": {
-        "en": "Turns a Kolibri server into a home for learning games: scoreboards, challenges, and games that play together.",
-        "fr": "Fait d’un serveur Kolibri un lieu pour les jeux éducatifs : tableaux des scores, défis, et jeux à plusieurs."
+        "en": "A games page with scoreboards, challenges, and games that play together, in Kolibri or on its own, even on a Raspberry Pi.",
+        "fr": "Une page de jeux avec tableaux des scores, défis, et jeux à plusieurs, dans Kolibri ou toute seule, même sur un Raspberry Pi."
       }
     }
   ]

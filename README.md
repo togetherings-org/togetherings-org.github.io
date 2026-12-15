@@ -59,7 +59,7 @@ Links to the games' own sites (`/lit/` and so on) only work on the real site.
 2. To count visits: **Settings > Secrets and variables > Actions > Variables**, `GOATCOUNTER_CODE` = the same code
    the games use.
 3. **Settings > General > Pull Requests:** tick **Automatically delete head branches**.
-4. **Settings > Rules > Rulesets:** import `protect-main.json` from EduGame Kit's `docs/rulesets`. The check it
+4. **Settings > Rules > Rulesets:** import `protect-main.json` from Edugame Kit's `docs/rulesets`. The check it
    asks for, **Checks passed**, is in `.github/workflows/checks.yml`.
 
 ## A domain of your own

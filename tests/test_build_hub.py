@@ -18,7 +18,7 @@ REPOS = os.path.join(HERE, "fixtures", "repos")
 CATALOGUE = {"entries": [
     {"repo": "word-game", "shelves": ["reading"], "themes": ["our-world"],
      "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]}, "players": "solo"},
-    {"repo": "map-game", "manifest": "game/kolibri-game.json", "shelves": ["geography"],
+    {"repo": "map-game", "manifest": "game/edugame-hub.json", "shelves": ["geography"],
      "subtitle": {"en": "Map {nothing}"}, "players": "group", "try_next": ["word-game", "not-yet"]},
     {"repo": "later-game", "shelves": ["music"]},
     {"repo": "kit-repo", "kind": "kit", "title": {"en": "The kit", "fr": "Le kit"},
@@ -73,6 +73,11 @@ class BuildTest(unittest.TestCase):
         self.assertEqual([i["id"] for i in self.items], ["word-game", "map-game", "kit-repo"])
         self.assertTrue(any("later-game" in n for n in self.notes))
         self.assertTrue(any("not-yet" in n for n in self.notes))
+
+    def test_kit_with_a_site_links_to_it(self):
+        kit = [i for i in self.items if i["id"] == "kit-repo"][0]
+        self.assertEqual(kit["site"], "/kit-repo/")
+        self.assertIn('<a class="button" href="/kit-repo/">Learn more</a>', self.en)
 
     def test_words_come_from_the_lang_files(self):
         self.assertIn("Word game", self.en)
