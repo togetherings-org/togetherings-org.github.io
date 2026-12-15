@@ -7,25 +7,29 @@ The page is built from a catalogue, not written by hand, so it stays in step wit
 
 | File | What it holds |
 |---|---|
-| `hub.json` | The site's settings: its **name** (the suite name: change it here and nowhere else), its **maker** (the organization), its address, its languages, and the shelves (subjects) and themes |
-| `catalogue.json` | One entry per game, tool, or kit, with what the games' manifests don't have yet: a plain subtitle, shelves, themes, Kolibri's labels, players, and "try next" links. See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
+| `hub.json` | The site's settings: its **name** (the suite name: change it here and nowhere else), its **maker** (the organization), its address, its languages, the **categories** (lessons, games, tools), the **shelves** (subjects, each with the Kolibri categories that put a game on it), and the themes |
+| `catalogue.json` | The order things are shown in, and the listings with no manifest of their own (Edugame Hub, Calibre-Web, the kit, and the template). See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
 | `words/en.json`, `words/fr.json` | The page's own words |
 | `site/` | The page's style and script |
 | `tools/build_hub.py` | The build (Python, standard library only) |
 
-Everything else comes from each game's repository when the site is built: the title and description in each
-language (`lang/<code>.json`), the languages, version, icon, and colour (the manifest), whether it has its own site
-(`.github/workflows/pages.yml`), and the latest release (for the download link).
+Everything else comes from each game's repository when the site is built: the title, description, and subtitle in
+each language (`lang/<code>.json`), the languages, version, icon, and colour (the manifest), what it is and where it
+goes (the manifest's `catalogue` section: lesson, game, or tool, Kolibri's categories, themes, players), whether it
+has its own site (`.github/workflows/pages.yml`), and the latest release (for the download link).
 
 The build also writes:
-- **schema.org `LearningResource` descriptions** of every game in each page, as JSON-LD, for search engines;
+- **schema.org `LearningResource` descriptions** of every lesson, game, and tool in each page, as JSON-LD, with
+  `learningResourceType` (lesson, game, or tool), for search engines;
 - **`catalogue.json`** on the site, the same data in one file, for other tools (a Kolibri channel, the games page);
 - **`sitemap.xml`** and **`robots.txt`**, listing the hub and every game's site.
 
 ## Adding a game
 
-Add an entry to `catalogue.json` (see [docs/CATALOGUE.md](docs/CATALOGUE.md)) in a pull request. A game whose
-manifest isn't on its `main` branch yet is left out with a note, so it can be listed before it's ready.
+Nothing to do here: every public togetherings-org repository with an `edugame.json` (at the top, or in `game/`) is
+on the site, placed by its `catalogue` section. Without one it goes under "More". `"listed": false` in that section
+keeps a game off the site. Add it to `catalogue.json` only to choose where it comes in the order. A tool or kit with
+no manifest is a listing in `catalogue.json` (see [docs/CATALOGUE.md](docs/CATALOGUE.md)).
 
 ## Building it yourself
 

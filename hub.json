@@ -5,14 +5,19 @@
   "github": "togetherings-org",
   "ref": "main",
   "languages": ["en", "fr"],
+  "categories": [
+    {"id": "lesson", "en": "Lessons", "fr": "Leçons"},
+    {"id": "game", "en": "Games", "fr": "Jeux"},
+    {"id": "tool", "en": "Tools", "fr": "Outils"}
+  ],
   "shelves": [
-    {"id": "reading", "en": "Reading and writing", "fr": "Lecture et écriture"},
-    {"id": "geography", "en": "Geography", "fr": "Géographie"},
-    {"id": "maths", "en": "Maths and time", "fr": "Mathématiques et heure"},
-    {"id": "music", "en": "Music", "fr": "Musique"},
-    {"id": "computers", "en": "Computers", "fr": "Informatique"},
-    {"id": "money", "en": "Money and life skills", "fr": "Argent et vie quotidienne"},
-    {"id": "play", "en": "Art and play", "fr": "Art et jeux"}
+    {"id": "reading", "en": "Reading and writing", "fr": "Lecture et écriture", "kolibri": ["reading_and_writing", "reading_comprehension", "literacy", "literature", "writing"]},
+    {"id": "geography", "en": "Geography", "fr": "Géographie", "kolibri": ["social_sciences"]},
+    {"id": "maths", "en": "Maths and time", "fr": "Mathématiques et heure", "kolibri": ["mathematics", "numeracy", "arithmetic", "algebra", "geometry", "statistics", "calculus"]},
+    {"id": "music", "en": "Music", "fr": "Musique", "kolibri": ["music"]},
+    {"id": "computers", "en": "Computers", "fr": "Informatique", "kolibri": ["digital_literacy", "programming", "computer_science", "web_design", "tools_and_software_training"]},
+    {"id": "money", "en": "Money and life skills", "fr": "Argent et vie quotidienne", "kolibri": ["financial_literacy", "entrepreneurship", "daily_life"]},
+    {"id": "play", "en": "Art and play", "fr": "Art et jeux", "kolibri": ["visual_art", "arts", "logic_and_critical_thinking", "drama", "dance"]}
   ],
   "themes": [
     {"id": "sierra-leone", "en": "Sierra Leone", "fr": "Sierra Leone"},

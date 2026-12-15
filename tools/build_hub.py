@@ -61,11 +61,18 @@ KOLIBRI_LABELS = {
 }
 
 PLAYERS = ("solo", "group", "both")
-KINDS = ("game", "kit")
-ENTRY_KEYS = {"repo", "id", "manifest", "kind", "shelves", "themes", "subtitle", "kolibri", "players", "minutes",
-              "try_next", "title", "description", "release"}
+# "game": described by its manifest (edugame.json or edugame-hub.json). "listing": described here, in catalogue.json
+# (a tool or kit with no manifest). "kit" is the old name for a listing in "Make your own".
+KINDS = ("game", "listing", "kit")
+# What each thing is: hub.json's "categories" (lesson, game, tool), and "make" for things to make your own games with.
+MAKE = "make"
+ENTRY_KEYS = {"repo", "id", "manifest", "kind", "category", "shelves", "themes", "subtitle", "kolibri", "players",
+              "minutes", "try_next", "title", "description", "release", "listed"}
 # What a manifest's "catalogue" section may set (the rest comes from the manifest itself).
-MANIFEST_CATALOGUE_KEYS = {"shelves", "themes", "subtitle", "kolibri", "players", "minutes", "try_next"}
+MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "minutes", "try_next",
+                           "listed"}
+# Where a repository found on its own (not in catalogue.json) may have its manifest.
+MANIFEST_PATHS = ("edugame.json", "game/edugame.json")
 
 # Each language's name in itself. The cards list a game's languages once each (en and en-GB are English).
 AUTONYMS = {
@@ -89,6 +96,9 @@ class LocalSource:
         self.root = root
         path = os.path.join(root, "releases.json")
         self.releases = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+
+    def repos(self):
+        return sorted(d for d in os.listdir(self.root) if os.path.isdir(os.path.join(self.root, d)))
 
     def read(self, repo, path):
         full = os.path.join(self.root, repo, *path.split("/"))
@@ -121,6 +131,11 @@ class GitHubSource:
                 return None
             raise HubError("%s answered %s" % (url, e.code))
 
+    def repos(self):
+        """The organization's public repositories, without forks and archived ones."""
+        data = self._get("https://api.github.com/orgs/%s/repos?type=public&per_page=100" % self.owner, api=True)
+        return sorted(r["name"] for r in json.loads(data or b"[]") if not r.get("fork") and not r.get("archived"))
+
     def read(self, repo, path):
         return self._get("https://raw.githubusercontent.com/%s/%s/%s/%s" % (self.owner, repo, self.ref, path))
 
@@ -138,18 +153,22 @@ def load_json(path):
 
 def check_hub(hub):
     problems = []
-    for key in ("name", "maker", "url", "github", "languages", "shelves", "themes"):
+    for key in ("name", "maker", "url", "github", "languages", "categories", "shelves", "themes"):
         if key not in hub:
             problems.append("hub.json needs %r." % key)
     if problems:
         raise HubError("\n".join(problems))
     if not hub["url"].endswith("/"):
         problems.append("hub.json's url must end with /.")
-    for group in ("shelves", "themes"):
+    for group in ("categories", "shelves", "themes"):
         for item in hub[group]:
             for code in hub["languages"]:
                 if not item.get(code):
                     problems.append("hub.json: %s %r has no name in %s." % (group, item.get("id"), code))
+    for shelf in hub["shelves"]:
+        for name in shelf.get("kolibri", []):
+            if name not in KOLIBRI_LABELS["categories"]:
+                problems.append("hub.json: shelf %r: %r isn't one of Kolibri's categories." % (shelf["id"], name))
     if problems:
         raise HubError("\n".join(problems))
 
@@ -164,14 +183,21 @@ def check_entry(entry, hub, where):
             problems.append("%s: unknown field %r." % (where, key))
     if entry.get("kind", "game") not in KINDS:
         problems.append("%s: kind must be one of %s." % (where, ", ".join(KINDS)))
+    categories = [c["id"] for c in hub["categories"]] + [MAKE]
+    if "category" in entry and entry["category"] not in categories:
+        problems.append("%s: category must be one of %s." % (where, ", ".join(categories)))
+    if entry.get("kind") == "listing" and entry.get("category") not in categories:
+        problems.append("%s: a listing needs a category (%s)." % (where, ", ".join(categories)))
+    if "listed" in entry and not isinstance(entry["listed"], bool):
+        problems.append("%s: listed must be true or false." % where)
     for s in entry.get("shelves", []):
         if s not in shelves:
             problems.append("%s: no shelf %r in hub.json." % (where, s))
     for t in entry.get("themes", []):
         if t not in themes:
             problems.append("%s: no theme %r in hub.json." % (where, t))
-    if entry.get("kind", "game") == "game" and not entry.get("shelves"):
-        problems.append("%s: a game needs at least one shelf." % where)
+    if "shelves" in entry and not entry["shelves"]:
+        problems.append("%s: shelves can't be empty (leave it out: the subjects come from Kolibri's categories)." % where)
     for group, names in (entry.get("kolibri") or {}).items():
         if group not in KOLIBRI_LABELS:
             problems.append("%s: kolibri labels are %s, not %r." % (where, ", ".join(sorted(KOLIBRI_LABELS)), group))
@@ -207,9 +233,13 @@ def load_item(entry, hub, source, warn):
     repo = entry["repo"]
     item_id = entry.get("id") or repo
     kind = entry.get("kind", "game")
+    if kind == "kit":                    # the old name: a listing in "Make your own"
+        kind = "listing"
+        entry = dict(entry, category=entry.get("category", MAKE))
     item = {"id": item_id, "repo": repo, "kind": kind, "shelves": [], "themes": [], "kolibri": {},
             "try_next": [], "repo_url": "https://github.com/%s/%s" % (hub["github"], repo)}
     fields = dict(entry)
+    words_by_code = {}
 
     manifest = None
     if kind == "game":
@@ -229,6 +259,9 @@ def load_item(entry, hub, source, warn):
             problems += check_entry(fields, hub, where)
             if problems:
                 raise HubError("\n".join(problems))
+            if own.get("listed") is False:
+                warn("%s: its catalogue section says listed: false, so it isn't on the hub." % item_id)
+                return None
         folder = os.path.dirname(path)
         item["type"] = manifest.get("type", "saved")
         item["version"] = manifest.get("version")
@@ -238,7 +271,8 @@ def load_item(entry, hub, source, warn):
         item["languages"] = langs
         item["title"], item["description"] = {}, {}
         for code in hub["languages"]:
-            w = words_in(folder, source, repo, code) if "languages" in manifest else {}
+            w = words_in(folder, source, repo, code)        # {} when the game has no lang/<code>.json
+            words_by_code[code] = w
             item["title"][code] = w.get("title") or manifest.get("title") or entry.get("title", {}).get(code)
             item["description"][code] = w.get("description") or manifest.get("description") or ""
         if not item["title"]["en"]:
@@ -256,7 +290,7 @@ def load_item(entry, hub, source, warn):
         if item["type"] != "server" and source.read(repo, ".github/workflows/pages.yml") is not None:
             item["site"] = "/%s/" % repo
     else:
-        item["type"] = "kit"
+        item["type"] = "listing"
         item["title"] = {c: text_of(entry.get("title"), c) for c in hub["languages"]}
         item["description"] = {c: text_of(entry.get("description"), c) for c in hub["languages"]}
         item["languages"] = []
@@ -267,7 +301,14 @@ def load_item(entry, hub, source, warn):
     for key in ("shelves", "themes", "kolibri", "players", "minutes", "try_next"):
         if key in fields:
             item[key] = fields[key]
-    item["subtitle"] = {c: text_of(fields.get("subtitle"), c) for c in hub["languages"]}
+    item["category"] = fields.get("category") or (MAKE if kind == "listing" else "game")
+    # The subject: the shelves whose Kolibri categories the game has, unless it names its shelves itself.
+    if "shelves" not in fields and item["category"] != MAKE:
+        mine = set(item["kolibri"].get("categories", []))
+        item["shelves"] = [s["id"] for s in hub["shelves"] if mine & set(s.get("kolibri", []))]
+    # The subtitle: a "subtitle" word in the game's lang files, else the catalogue's.
+    item["subtitle"] = {c: words_by_code.get(c, {}).get("subtitle") or text_of(fields.get("subtitle"), c)
+                        for c in hub["languages"]}
     if entry.get("release", True):
         tag = source.latest_release(repo)
         if tag:
@@ -291,7 +332,8 @@ def load_catalogue(hub, catalogue, source, warn):
         ids.add(key)
     if problems:
         raise HubError("\n".join(problems))
-    items = [i for i in (load_item(e, hub, source, warn) for e in catalogue["entries"]) if i]
+    entries = list(catalogue["entries"]) + discover(catalogue, source, warn)
+    items = [i for i in (load_item(e, hub, source, warn) for e in entries) if i]
     games = {i["id"] for i in items if i["kind"] == "game"}
     for item in items:
         missing = [t for t in item["try_next"] if t not in games]
@@ -299,6 +341,28 @@ def load_catalogue(hub, catalogue, source, warn):
             warn("%s: try next %r isn't on the hub (yet), so it's left out." % (item["id"], t))
         item["try_next"] = [t for t in item["try_next"] if t in games and t != item["id"]]
     return items
+
+
+def discover(catalogue, source, warn):
+    """Entries for repositories that catalogue.json doesn't name but that have a manifest (a game made with the
+    kit): every new game of the organization's is on the hub without a change here."""
+    named = {e["repo"] for e in catalogue["entries"]}
+    found = []
+    for repo in source.repos():
+        if repo in named:
+            continue
+        for path in MANIFEST_PATHS:
+            data = source.read(repo, path)
+            if data is None:
+                continue
+            entry = {"repo": repo}
+            if path != "edugame.json":
+                entry["manifest"] = path
+            if not json.loads(data).get("catalogue"):
+                warn("%s: found on its own, with no catalogue section in %s yet, so it's under More." % (repo, path))
+            found.append(entry)
+            break
+    return found
 
 
 # ---------------------------------------------------------------- the pages
@@ -336,7 +400,7 @@ def plain(text):
     return "".join(c for c in text if unicodedata.category(c) != "Mn")
 
 
-def card(item, code, words, hub, items_by_id, first_seen):
+def card(item, code, words, hub, items_by_id, first_seen, level=3):
     title = item["title"][code]
     subtitle = item["subtitle"].get(code, "")
     themes = item["themes"]
@@ -345,13 +409,14 @@ def card(item, code, words, hub, items_by_id, first_seen):
                       + [name_of("themes", t, code, hub) for t in themes]
                       + language_names(item["languages"]))
     anchor = "g-" + item["id"]
-    attrs = ' data-themes="%s" data-search="%s"' % (esc(" ".join(themes)), esc(plain(search)))
+    attrs = ' data-themes="%s" data-shelves="%s" data-search="%s"' % (
+        esc(" ".join(themes)), esc(" ".join(item["shelves"])), esc(plain(search)))
     if anchor not in first_seen:
         attrs = ' id="%s"' % anchor + attrs
         first_seen.add(anchor)
     style = ' style="--c: %s"' % esc(item["color"]) if item.get("color") else ""
     lang_param = "" if code == "en" else "?lang=" + code
-    main_link = (item["site"] + ("" if item["type"] == "kit" else lang_param)) if item.get("site") else item["repo_url"]
+    main_link = (item["site"] + ("" if item["type"] == "listing" else lang_param)) if item.get("site") else item["repo_url"]
 
     if item.get("icon"):
         picture = '<img class="icon" src="%s%s" alt="" width="56" height="56">' % ("{root}", esc(item["icon"]))
@@ -359,7 +424,7 @@ def card(item, code, words, hub, items_by_id, first_seen):
         picture = '<span class="icon letter" aria-hidden="true">%s</span>' % esc(title[:1])
     out = ['<li class="card"%s%s>' % (attrs, style),
            '<div class="card-top">%s<div>' % picture,
-           '<h3><a href="%s">%s</a></h3>' % (esc(main_link), esc(title))]
+           '<h%d class="card-title"><a href="%s">%s</a></h%d>' % (level, esc(main_link), esc(title), level)]
     if subtitle:
         out.append('<p class="subtitle">%s</p>' % esc(subtitle))
     out.append('</div></div>')
@@ -386,12 +451,12 @@ def card(item, code, words, hub, items_by_id, first_seen):
             '<span class="chip">%s</span>' % esc(name_of("themes", t, code, hub)) for t in themes))
 
     links = []
-    if item.get("site") and item["type"] == "kit":
+    if item.get("site") and item["type"] == "listing":
         links.append('<a class="button" href="%s">%s</a>' % (esc(item["site"]), esc(words["learn_more"])))
     elif item.get("site"):
         links.append('<a class="button" href="%s">%s</a>' % (esc(item["site"] + lang_param), esc(words["play"])))
     if item.get("download"):
-        word = words["get"] if item["type"] in ("server", "kit") else words["download"]
+        word = words["get"] if item["type"] in ("server", "listing") else words["download"]
         cls = "button" if not item.get("site") else "button quiet"
         links.append('<a class="%s" href="%s">%s</a>' % (cls, esc(item["download"]), esc(word)))
     links.append('<a class="source" href="%s">%s</a>' % (esc(item["repo_url"]), esc(words["source"])))
@@ -412,16 +477,16 @@ def json_ld(items, code, words, hub):
               "inLanguage": code, "description": words["intro"]}]
     org = {"@type": "Organization", "name": hub["maker"], "url": "https://github.com/" + hub["github"]}
     for item in items:
-        if item["kind"] != "game":
+        if item["category"] == MAKE or item["kind"] != "game":
             continue
         thing = {
-            "@type": ["LearningResource", "Game"],
+            "@type": ["LearningResource", "Game"] if item["category"] == "game" else "LearningResource",
             "name": item["title"][code],
             "description": item["description"][code],
             "url": hub["url"].rstrip("/") + item["site"] if item.get("site") else item["repo_url"],
             "sameAs": item["repo_url"],
             "inLanguage": item["languages"],
-            "learningResourceType": "game",
+            "learningResourceType": item["category"],
             "interactivityType": "active",
             "isAccessibleForFree": True,
             "about": [name_of("shelves", s, code, hub) for s in item["shelves"]],
@@ -459,23 +524,46 @@ def tracker(code):
 def page(items, code, hub, words, goatcounter):
     root = "" if code == "en" else "../"
     items_by_id = {i["id"]: i for i in items}
-    games = [i for i in items if i["kind"] == "game"]
-    kits = [i for i in items if i["kind"] == "kit"]
+    listed = [i for i in items if i["category"] != MAKE]
+    kits = [i for i in items if i["category"] == MAKE]
     first_seen = set()
 
-    shelves_html = []
+    # Lessons, games, and tools, each by subject (the shelves); tools are few, so they're one list.
+    sections_html = []
     nav = []
-    for shelf in hub["shelves"]:
-        on_shelf = [g for g in games if shelf["id"] in g["shelves"]]
-        if not on_shelf:
+    for category in hub["categories"]:
+        mine = [i for i in listed if i["category"] == category["id"]]
+        if not mine:
             continue
-        nav.append('<li><a href="#s-%s">%s</a></li>' % (esc(shelf["id"]), esc(shelf[code])))
-        cards = "\n".join(card(g, code, words, hub, items_by_id, first_seen) for g in on_shelf)
-        shelves_html.append('<section class="shelf" id="s-%s" aria-labelledby="h-%s">\n<h2 id="h-%s">%s</h2>\n'
-                            '<ul class="cards">\n%s\n</ul>\n</section>'
-                            % (esc(shelf["id"]), esc(shelf["id"]), esc(shelf["id"]), esc(shelf[code]), cards))
+        cid = "c-" + category["id"]
+        nav.append('<li><a href="#%s">%s</a></li>' % (esc(cid), esc(category[code])))
+        groups = []
+        if category["id"] == "tool":
+            cards = "\n".join(card(i, code, words, hub, items_by_id, first_seen) for i in mine)
+            groups.append('<div class="shelf">\n<ul class="cards">\n%s\n</ul>\n</div>' % cards)
+        else:
+            for shelf in hub["shelves"] + [{"id": "more", code: words["more"]}]:
+                if shelf["id"] == "more":
+                    on_shelf = [i for i in mine if not i["shelves"]]
+                else:
+                    on_shelf = [i for i in mine if shelf["id"] in i["shelves"]]
+                if not on_shelf:
+                    continue
+                sid = "s-%s-%s" % (category["id"], shelf["id"])
+                cards = "\n".join(card(i, code, words, hub, items_by_id, first_seen, level=4) for i in on_shelf)
+                groups.append('<div class="shelf" id="%s" data-shelf="%s" aria-labelledby="h-%s">\n'
+                              '<h3 id="h-%s">%s</h3>\n<ul class="cards">\n%s\n</ul>\n</div>'
+                              % (sid, esc(shelf["id"]), sid, sid, esc(shelf[code]), cards))
+        sections_html.append('<section class="category" id="%s" aria-labelledby="h-%s">\n<h2 id="h-%s">%s</h2>\n%s\n'
+                             '</section>' % (cid, cid, cid, esc(category[code]), "\n".join(groups)))
+    if kits:
+        nav.append('<li><a href="#make">%s</a></li>' % esc(words["make_own"]))
 
-    used_themes = [t for t in hub["themes"] if any(t["id"] in g["themes"] for g in games)]
+    used_shelves = [sh for sh in hub["shelves"] if any(sh["id"] in i["shelves"] for i in listed)]
+    shelf_buttons = ['<button type="button" data-shelf="" aria-pressed="true">%s</button>' % esc(words["all"])]
+    shelf_buttons += ['<button type="button" data-shelf="%s" aria-pressed="false">%s</button>'
+                      % (esc(sh["id"]), esc(sh[code])) for sh in used_shelves]
+    used_themes = [t for t in hub["themes"] if any(t["id"] in i["themes"] for i in listed)]
     theme_buttons = ['<button type="button" data-theme="" aria-pressed="true">%s</button>' % esc(words["all"])]
     theme_buttons += ['<button type="button" data-theme="%s" aria-pressed="false">%s</button>'
                       % (esc(t["id"]), esc(t[code])) for t in used_themes]
@@ -515,12 +603,14 @@ def page(items, code, hub, words, goatcounter):
 </header>
 <main id="games" class="wrap">
 <nav class="browse" aria-label="{browse}">
-<h2 class="small">{by_subject}</h2>
 <ul class="subjects">
 {nav}
 </ul>
 <div class="tools" hidden>
-<div class="themes" role="group" aria-label="{themes_word}">
+<div class="themes subject-filter" role="group" aria-label="{by_subject}">
+<span class="small">{by_subject}:</span> {shelf_buttons}
+</div>
+<div class="themes theme-filter" role="group" aria-label="{themes_word}">
 <span class="small">{themes_word}:</span> {theme_buttons}
 </div>
 <div class="find">
@@ -532,7 +622,7 @@ def page(items, code, hub, words, goatcounter):
 </nav>
 <p id="nothing" class="nothing" hidden>{nothing}</p>
 {shelves}
-<section class="shelf kits" id="make" aria-labelledby="h-make">
+<section class="category kits" id="make" aria-labelledby="h-make">
 <h2 id="h-make">{make_own}</h2>
 <p>{make_own_intro}</p>
 <ul class="cards">
@@ -554,9 +644,10 @@ def page(items, code, hub, words, goatcounter):
         "skip": esc(words["skip"]), "other_language": esc(words["other_language"]), "switch": switch,
         "name": esc(hub["name"]), "heading": esc(words["title"]), "browse": esc(words["browse"]),
         "by_subject": esc(words["by_subject"]), "nav": "\n".join(nav), "themes_word": esc(words["themes"]),
+        "shelf_buttons": " ".join(shelf_buttons),
         "theme_buttons": " ".join(theme_buttons), "search": esc(words["search"]),
         "search_hint": esc(words["search_hint"]), "surprise": esc(words["surprise"]),
-        "nothing": esc(words["nothing"]), "shelves": "\n".join(shelves_html), "make_own": esc(words["make_own"]),
+        "nothing": esc(words["nothing"]), "shelves": "\n".join(sections_html), "make_own": esc(words["make_own"]),
         "make_own_intro": esc(words["make_own_intro"]), "kit_cards": kit_cards, "footer": footer,
     }
     # Fill the page in one pass, so text from the catalogue is never read as a {placeholder}.
@@ -592,7 +683,7 @@ def public_catalogue(items, hub):
     """catalogue.json on the site: the same data in one file, for other tools."""
     out = []
     for i in items:
-        entry = {k: i[k] for k in ("id", "repo", "kind", "type", "title", "subtitle", "description", "languages",
+        entry = {k: i[k] for k in ("id", "repo", "kind", "category", "type", "title", "subtitle", "description", "languages",
                                    "shelves", "themes", "kolibri", "try_next", "repo_url")}
         for k in ("players", "minutes", "version", "release", "color", "license"):
             if i.get(k):
@@ -603,7 +694,8 @@ def public_catalogue(items, hub):
         if i.get("download"):
             entry["download"] = i["download"]
         out.append(entry)
-    return {"name": hub["name"], "url": hub["url"], "shelves": hub["shelves"], "themes": hub["themes"],
+    return {"name": hub["name"], "url": hub["url"], "categories": hub["categories"], "shelves": hub["shelves"],
+            "themes": hub["themes"],
             "items": out}
 
 
@@ -661,8 +753,9 @@ def main(argv=None):
     except HubError as e:
         print(e, file=sys.stderr)
         return 1
-    print("Made the hub in %s: %d games and %d for making your own%s." % (
-        args.out, sum(i["kind"] == "game" for i in items), sum(i["kind"] == "kit" for i in items),
+    count = lambda c: sum(i["category"] == c for i in items)
+    print("Made the hub in %s: %d lessons, %d games, %d tools, and %d for making your own%s." % (
+        args.out, count("lesson"), count("game"), count("tool"), count(MAKE),
         " (counted with GoatCounter: %s)" % args.goatcounter if args.goatcounter else ""))
     return 0
 
