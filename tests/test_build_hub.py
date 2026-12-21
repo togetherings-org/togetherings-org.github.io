@@ -164,11 +164,16 @@ class BuildTest(unittest.TestCase):
         self.assertIn("<loc>https://faya.togetherings.org/word-game/</loc>", sitemap)
         self.assertIn("goatcounter.com/count", self.en)
 
-    def test_footer_links_to_the_visit_numbers(self):
-        self.assertIn('Source code on GitHub. <a href="https://togetherings.goatcounter.com/">Visit numbers</a></p></footer>',
-                      self.en)
-        self.assertIn('Code source sur GitHub. <a href="https://togetherings.goatcounter.com/">Nombre de visites</a></p></footer>',
-                      self.fr)
+    def test_footer_shows_this_pages_views(self):
+        self.assertIn('Source code on GitHub. <span id="gc-views" style="display:none">Views for this page: '
+                      '<span class="gc-views-n"></span> &middot; <a href="https://togetherings.goatcounter.com/">'
+                      'stats by GoatCounter</a></span></p></footer>', self.en)
+        self.assertIn('Code source sur GitHub. <span id="gc-views" style="display:none">Vues de cette page&nbsp;: '
+                      '<span class="gc-views-n"></span> &middot; <a href="https://togetherings.goatcounter.com/">'
+                      'statistiques par GoatCounter</a></span></p></footer>', self.fr)
+        for page in (self.en, self.fr):
+            self.assertIn('base + "counter/" + encodeURIComponent(path) + ".json"', page)
+            self.assertLess(page.index('id="gc-views"'), page.index('getElementById("gc-views")'))
 
     def test_no_placeholders_left(self):
         for page in (self.en, self.fr):
