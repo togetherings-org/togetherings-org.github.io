@@ -521,10 +521,44 @@ def tracker(code):
             % code)
 
 
-def visits_url(code):
-    """GoatCounter's public visit numbers. The website is the whole of faya.togetherings.org, so its link shows
-    every page (the games' and the roadmap's links are filtered to their own pages)."""
-    return "https://%s.goatcounter.com/" % code
+def views(code, words):
+    """The footer's line with this page's views, filled in and shown by VIEWS_SCRIPT once GoatCounter answers. The
+    words before the number end in a colon (with a no-break space before it in French)."""
+    label = esc(words["views_for_page"]).replace(" :", "&nbsp;:")
+    return (' <span id="gc-views" style="display:none">%s <span class="gc-views-n"></span> &middot; '
+            '<a href="https://%s.goatcounter.com/">%s</a></span>' % (label, code, esc(words["stats_by"])))
+
+
+VIEWS_SCRIPT = """<script>
+  // Shows this page's views from GoatCounter's public counter, with a link to this page on the dashboard.
+  // Stays hidden if the counter can't be read (no script, an ad blocker, or a page with no views yet).
+  (function () {
+    var box = document.getElementById("gc-views"), tries = 0;
+    if (!box || !window.XMLHttpRequest) return;
+    function show() {
+      var gc = window.goatcounter, tag = document.querySelector("script[data-goatcounter]");
+      if (!gc || !gc.get_data || !tag) {
+        if (++tries < 50) setTimeout(show, 200);
+        return;
+      }
+      var base = tag.getAttribute("data-goatcounter").replace(/count$/, ""), path = gc.get_data().p;
+      var x = new XMLHttpRequest();
+      x.open("GET", base + "counter/" + encodeURIComponent(path) + ".json");
+      x.onload = function () {
+        var n;
+        try { n = String(JSON.parse(x.responseText).count).replace(/[^0-9]/g, ""); } catch (e) { return; }
+        if (x.status !== 200 || !n) return;
+        var lang = document.documentElement.lang || "en";
+        box.querySelector(".gc-views-n").textContent = Number(n).toLocaleString(lang);
+        box.querySelector("a").href = base + "?filter=" + encodeURIComponent("at:start at:end in:path " + path);
+        box.style.display = "";
+      };
+      x.send();
+    }
+    show();
+  })();
+</script>
+"""
 
 
 def page(items, code, hub, words, goatcounter):
@@ -638,13 +672,13 @@ def page(items, code, hub, words, goatcounter):
 </main>
 <footer class="wrap foot"><p>{footer}</p></footer>
 <script src="{root}hub.js"></script>
-</body>
+{views_script}</body>
 </html>
 """
     footer = esc(words["footer"]).replace(
         "{name}", '<a href="https://github.com/%s">%s</a>' % (esc(hub["github"]), esc(hub["maker"])))
     if goatcounter:
-        footer += ' <a href="%s">%s</a>' % (esc(visits_url(goatcounter)), esc(words["visit_numbers"]))
+        footer += views(goatcounter, words)
     values = {
         "code": code, "title": esc(title), "intro": esc(words["intro"]), "where": esc(words["where"]),
         "canonical": hub["url"] + ("" if code == "en" else code + "/"), "alternates": alternates, "root": root,
@@ -657,6 +691,7 @@ def page(items, code, hub, words, goatcounter):
         "search_hint": esc(words["search_hint"]), "surprise": esc(words["surprise"]),
         "nothing": esc(words["nothing"]), "shelves": "\n".join(sections_html), "make_own": esc(words["make_own"]),
         "make_own_intro": esc(words["make_own_intro"]), "kit_cards": kit_cards, "footer": footer,
+        "views_script": VIEWS_SCRIPT if goatcounter else "",
     }
     # Fill the page in one pass, so text from the catalogue is never read as a {placeholder}.
     out = re.sub(r"\{(\w+)\}", lambda m: values[m.group(1)] if m.group(1) in values else m.group(0), body)
