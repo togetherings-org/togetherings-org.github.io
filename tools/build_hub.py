@@ -521,6 +521,12 @@ def tracker(code):
             % code)
 
 
+def visits_url(code):
+    """GoatCounter's public visit numbers. The website is the whole of faya.togetherings.org, so its link shows
+    every page (the games' and the roadmap's links are filtered to their own pages)."""
+    return "https://%s.goatcounter.com/" % code
+
+
 def page(items, code, hub, words, goatcounter):
     root = "" if code == "en" else "../"
     items_by_id = {i["id"]: i for i in items}
@@ -637,6 +643,8 @@ def page(items, code, hub, words, goatcounter):
 """
     footer = esc(words["footer"]).replace(
         "{name}", '<a href="https://github.com/%s">%s</a>' % (esc(hub["github"]), esc(hub["maker"])))
+    if goatcounter:
+        footer += ' <a href="%s">%s</a>' % (esc(visits_url(goatcounter)), esc(words["visit_numbers"]))
     values = {
         "code": code, "title": esc(title), "intro": esc(words["intro"]), "where": esc(words["where"]),
         "canonical": hub["url"] + ("" if code == "en" else code + "/"), "alternates": alternates, "root": root,

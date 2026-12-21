@@ -164,6 +164,12 @@ class BuildTest(unittest.TestCase):
         self.assertIn("<loc>https://faya.togetherings.org/word-game/</loc>", sitemap)
         self.assertIn("goatcounter.com/count", self.en)
 
+    def test_footer_links_to_the_visit_numbers(self):
+        self.assertIn('Source code on GitHub. <a href="https://togetherings.goatcounter.com/">Visit numbers</a></p></footer>',
+                      self.en)
+        self.assertIn('Code source sur GitHub. <a href="https://togetherings.goatcounter.com/">Nombre de visites</a></p></footer>',
+                      self.fr)
+
     def test_no_placeholders_left(self):
         for page in (self.en, self.fr):
             leftover = set(re.findall(r"\{[a-z_]+\}", page)) - {"{name}", "{nothing}"}
@@ -193,6 +199,14 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(self.problems(category="course"))
         self.assertTrue(self.problems(kind="listing"))              # a listing needs a category
         self.assertTrue(self.problems(listed="no"))
+
+    def test_no_goatcounter_code_no_counting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "s")
+            build_hub.build(out, build_hub.LocalSource(REPOS), None, warn=lambda m: None, catalogue=CATALOGUE)
+            for page in ("index.html", os.path.join("fr", "index.html")):
+                text = open(os.path.join(out, page), encoding="utf-8").read()
+                self.assertNotIn("goatcounter", text)
 
     def test_bad_goatcounter_code(self):
         with tempfile.TemporaryDirectory() as tmp:
