@@ -45,7 +45,7 @@ the game's own pull request.
   repository of the organization with an `edugame.json` at the top or in `game/`);
 - **where a manifest is** when it isn't `edugame.json` at the top (`game/edugame.json`, or a hub game's
   `games/wiki-blaze/edugame-hub.json`, with an `id`, since one repository holds several games);
-- **listings**, for things with no manifest of their own (Edugame Hub, Calibre-Web, the kit, and the template):
+- **listings**, for things with no manifest of their own (Edugame Hub, Calibre-Web, Faya Timetables, the kit, and the template):
 
 ```json
 {

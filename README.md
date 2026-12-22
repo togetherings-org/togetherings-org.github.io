@@ -8,7 +8,7 @@ The page is built from a catalogue, not written by hand, so it stays in step wit
 | File | What it holds |
 |---|---|
 | `hub.json` | The site's settings: its **name** (the suite name: change it here and nowhere else), its **maker** (the organization), its address, its languages, the **categories** (lessons, games, tools), the **shelves** (subjects, each with the Kolibri categories that put a game on it), and the themes |
-| `catalogue.json` | The order things are shown in, and the listings with no manifest of their own (Edugame Hub, Calibre-Web, the kit, and the template). See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
+| `catalogue.json` | The order things are shown in, and the listings with no manifest of their own (Edugame Hub, Calibre-Web, Faya Timetables, the kit, and the template). See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
 | `words/en.json`, `words/fr.json` | The page's own words |
 | `site/` | The page's style and script |
 | `tools/build_hub.py` | The build (Python, standard library only) |
