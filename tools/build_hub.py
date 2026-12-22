@@ -626,6 +626,9 @@ def page(items, code, hub, words, goatcounter):
 <meta name="description" content="{intro}">
 <link rel="canonical" href="{canonical}">
 {alternates}
+<link rel="icon" href="{root}brand/togetherings-small.svg" type="image/svg+xml">
+<link rel="icon" href="{root}brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{root}brand/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}hub.css">
 <script type="application/ld+json">
 {ld}
@@ -761,6 +764,9 @@ def build(out_dir, source, goatcounter=None, warn=None, catalogue=None):
                 f.write(item.pop("icon_bytes"))
     for name in ("hub.css", "hub.js"):
         shutil.copy(os.path.join(ROOT, "site", name), os.path.join(out_dir, name))
+    # The Togetherings mark, at /brand/ for this site and for anything that links to it there.
+    shutil.copytree(os.path.join(ROOT, "site", "brand"), os.path.join(out_dir, "brand"),
+                    ignore=shutil.ignore_patterns("*.md"))
     for code in hub["languages"]:
         folder = out_dir if code == "en" else os.path.join(out_dir, code)
         os.makedirs(folder, exist_ok=True)

@@ -164,6 +164,16 @@ class BuildTest(unittest.TestCase):
         self.assertIn("<loc>https://faya.togetherings.org/word-game/</loc>", sitemap)
         self.assertIn("goatcounter.com/count", self.en)
 
+    def test_the_mark_is_on_the_site_and_in_the_tab(self):
+        for name in ("togetherings.svg", "togetherings-square-512.png", "togetherings-small.svg"):
+            self.assertTrue(os.path.isfile(os.path.join(self.out, "brand", name)), name)
+        self.assertFalse(os.path.exists(os.path.join(self.out, "brand", "README.md")))
+        for folder, page in ((self.out, self.en), (os.path.join(self.out, "fr"), self.fr)):
+            links = re.findall(r'<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"', page)
+            self.assertEqual(len(links), 3)
+            for link in links:
+                self.assertTrue(os.path.isfile(os.path.join(folder, link)), link)
+
     def test_footer_shows_this_pages_views(self):
         self.assertIn('Source code on GitHub. <span id="gc-views" style="display:none">Views for this page: '
                       '<span class="gc-views-n"></span> &middot; <a href="https://togetherings.goatcounter.com/">'
