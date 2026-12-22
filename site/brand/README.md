@@ -2,7 +2,8 @@
 
 Six people around a fire. It's the mark of **Togetherings**, the maker of Faya Games. Each game has an icon of its own.
 
-These files are on the website at `https://faya.togetherings.org/brand/`, so a README, a page, or an app can link to
+These files are on the website at `https://faya.togetherings.org/brand/`, with a page that shows them and one zip of
+them all (`togetherings-brand.zip`), both made by the website's build. So a README, a page, or an app can link to
 them there, and they all follow when the mark changes. Keep the file names. Anything that must work without the
 internet needs a copy of its own.
 

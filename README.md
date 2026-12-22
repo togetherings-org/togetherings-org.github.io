@@ -11,7 +11,7 @@ The page is built from a catalogue, not written by hand, so it stays in step wit
 | `catalogue.json` | The order things are shown in, and the listings with no manifest of their own (Edugame Hub, Calibre-Web, Faya Timetables, the kit, and the template). See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
 | `words/en.json`, `words/fr.json` | The page's own words |
 | `site/` | The page's style and script |
-| `site/brand/` | The Togetherings mark, on the site at `/brand/` for anything that links to it: which file to use is in its [README](site/brand/README.md) |
+| `site/brand/` | The Togetherings mark, on the site at `/brand/` for anything that links to it, with a page about it and a zip (`write_brand` in the build): which file to use is in its [README](site/brand/README.md) |
 | `tools/build_hub.py` | The build (Python, standard library only) |
 
 Everything else comes from each game's repository when the site is built: the title, description, and subtitle in

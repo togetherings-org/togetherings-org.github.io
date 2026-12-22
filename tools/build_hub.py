@@ -31,6 +31,7 @@ import sys
 import unicodedata
 import urllib.error
 import urllib.request
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -561,6 +562,13 @@ VIEWS_SCRIPT = """<script>
 """
 
 
+def icon_links(root):
+    """The browser tab's icon and phones' home screen icon, for a page whose way back to the top is ``root``."""
+    return ('<link rel="icon" href="{0}brand/togetherings-small.svg" type="image/svg+xml">\n'
+            '<link rel="icon" href="{0}brand/favicon-32.png" sizes="32x32" type="image/png">\n'
+            '<link rel="apple-touch-icon" href="{0}brand/apple-touch-icon.png">\n').format(root)
+
+
 def page(items, code, hub, words, goatcounter):
     root = "" if code == "en" else "../"
     items_by_id = {i["id"]: i for i in items}
@@ -626,10 +634,7 @@ def page(items, code, hub, words, goatcounter):
 <meta name="description" content="{intro}">
 <link rel="canonical" href="{canonical}">
 {alternates}
-<link rel="icon" href="{root}brand/togetherings-small.svg" type="image/svg+xml">
-<link rel="icon" href="{root}brand/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{root}brand/apple-touch-icon.png">
-<link rel="stylesheet" href="{root}hub.css">
+{icons}<link rel="stylesheet" href="{root}hub.css">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -680,11 +685,13 @@ def page(items, code, hub, words, goatcounter):
 """
     footer = esc(words["footer"]).replace(
         "{name}", '<a href="https://github.com/%s">%s</a>' % (esc(hub["github"]), esc(hub["maker"])))
+    footer += ' <a href="brand/">%s</a>' % esc(words["brand_link"])
     if goatcounter:
         footer += views(goatcounter, words)
     values = {
         "code": code, "title": esc(title), "intro": esc(words["intro"]), "where": esc(words["where"]),
         "canonical": hub["url"] + ("" if code == "en" else code + "/"), "alternates": alternates, "root": root,
+        "icons": icon_links(root),
         "ld": json_ld(items, code, words, hub), "tracker": tracker(goatcounter) if goatcounter else "",
         "skip": esc(words["skip"]), "other_language": esc(words["other_language"]), "switch": switch,
         "name": esc(hub["name"]), "heading": esc(words["title"]), "browse": esc(words["browse"]),
@@ -699,6 +706,107 @@ def page(items, code, hub, words, goatcounter):
     # Fill the page in one pass, so text from the catalogue is never read as a {placeholder}.
     out = re.sub(r"\{(\w+)\}", lambda m: values[m.group(1)] if m.group(1) in values else m.group(0), body)
     return out.replace('src="{root}', 'src="%s' % root)
+
+
+BRAND_ZIP = "togetherings-brand.zip"
+# The logo's versions on the brand page: the file's name (each is an .svg and a -512.png), its words, and its size there.
+BRAND_VERSIONS = (("togetherings", "brand_rounded", 128), ("togetherings-square", "brand_square", 128),
+                  ("togetherings-small", "brand_small", 64), ("togetherings-small-square", "brand_small_square", 64))
+
+
+def brand_colours(folder):
+    """The logo's colours, in the order they're drawn: the background, the people, then the fire. Returned as the
+    page shows them: background, fire, people."""
+    with open(os.path.join(folder, "togetherings.svg"), encoding="utf-8") as f:
+        found = list(dict.fromkeys(re.findall(r'fill="(#[0-9a-fA-F]{6})"', f.read())))
+    return found[:1] + found[-2:] + found[1:-2]
+
+
+def brand_page(code, hub, words, goatcounter, colours):
+    """/brand/ (and /fr/brand/): the Togetherings logo's files, which to use, and one zip of them all."""
+    root = "../" if code == "en" else "../../"
+    fill = lambda key: esc(words[key]).replace("{maker}", esc(hub["maker"])).replace("{name}", esc(hub["name"]))
+    address = lambda c: hub["url"] + ("" if c == "en" else c + "/") + "brand/"
+    cards = "\n".join(
+        '<li class="card"><div class="logo"><img src="{f}{n}.svg" alt="" width="{s}" height="{s}"></div>\n'
+        '<h3 class="card-title">{t}</h3>\n<p>{u}</p>\n<p class="links"><a href="{f}{n}.svg" download>{svg}</a>\n'
+        '<a href="{f}{n}-512.png" download>{png}</a></p></li>'.format(
+            f=root + "brand/", n=name, s=size, t=esc(words[key]), u=esc(words[key + "_use"]),
+            svg=esc(words["brand_svg"]), png=esc(words["brand_png"])) for name, key, size in BRAND_VERSIONS)
+    swatches = "\n".join('<li><span class="swatch" style="background:%s"></span><code>%s</code></li>' % (c, c)
+                         for c in colours)
+    switch = " · ".join('<a href="%s%sbrand/" hreflang="%s" lang="%s">%s</a>'
+                        % (root, "" if c == "en" else c + "/", c, c, esc(load_words(c)["language_name"]))
+                        for c in hub["languages"] if c != code)
+    alternates = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (c, address(c)) for c in hub["languages"])
+    title = fill("brand_title")
+    footer = '<a href="../">%s</a>' % esc(words["brand_back"]) + (views(goatcounter, words) if goatcounter else "")
+    return """<!DOCTYPE html>
+<html lang="%(code)s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(title)s</title>
+<meta name="description" content="%(intro)s">
+<link rel="canonical" href="%(canonical)s">
+%(alternates)s
+%(icons)s<link rel="stylesheet" href="%(root)shub.css">
+%(tracker)s</head>
+<body>
+<header class="top">
+<div class="wrap">
+<p class="switch" aria-label="%(other_language)s">%(switch)s</p>
+<p class="back"><a href="../">← %(name)s</a></p>
+<h1>%(title)s</h1>
+<p class="intro">%(intro)s</p>
+</div>
+</header>
+<main class="wrap brand">
+<h2>%(files)s</h2>
+<p><a class="button" href="%(root)sbrand/%(zip)s" download>%(zip_words)s</a></p>
+<ul class="cards">
+%(cards)s
+</ul>
+<h2>%(colours)s</h2>
+<p>%(colours_what)s</p>
+<ul class="swatches">
+%(swatches)s
+</ul>
+<h2>%(linking)s</h2>
+<p>%(linking_how)s</p>
+<p><code>%(example)s</code></p>
+</main>
+<footer class="wrap foot"><p>%(footer)s</p></footer>
+%(views_script)s</body>
+</html>
+""" % {"code": code, "title": title, "intro": fill("brand_intro"), "canonical": address(code), "alternates": alternates,
+       "icons": icon_links(root), "root": root, "tracker": tracker(goatcounter) if goatcounter else "",
+       "other_language": esc(words["other_language"]), "switch": switch, "name": esc(hub["name"]),
+       "files": esc(words["brand_files"]), "zip": BRAND_ZIP, "zip_words": esc(words["brand_zip"]), "cards": cards,
+       "colours": esc(words["brand_colours"]), "colours_what": esc(words["brand_colours_what"]), "swatches": swatches,
+       "linking": esc(words["brand_linking"]), "linking_how": esc(words["brand_linking_how"]),
+       "example": esc(hub["url"] + "brand/togetherings.svg"), "footer": footer,
+       "views_script": VIEWS_SCRIPT if goatcounter else ""}
+
+
+def write_brand(out_dir, hub, goatcounter):
+    """/brand/: the logo's files, a zip of them, and a page about them in each language."""
+    source = os.path.join(ROOT, "site", "brand")
+    folder = os.path.join(out_dir, "brand")
+    shutil.copytree(source, folder, ignore=shutil.ignore_patterns("*.md"))
+    with zipfile.ZipFile(os.path.join(folder, BRAND_ZIP), "w", zipfile.ZIP_DEFLATED) as z:
+        for name in sorted(os.listdir(source)):
+            # A fixed date, so the same files always make the same zip.
+            info = zipfile.ZipInfo("togetherings-brand/" + name, (2020, 1, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            with open(os.path.join(source, name), "rb") as f:
+                z.writestr(info, f.read(), zipfile.ZIP_DEFLATED)
+    colours = brand_colours(source)
+    for code in hub["languages"]:
+        place = folder if code == "en" else os.path.join(out_dir, code, "brand")
+        os.makedirs(place, exist_ok=True)
+        with open(os.path.join(place, "index.html"), "w", encoding="utf-8") as f:
+            f.write(brand_page(code, hub, load_words(code), goatcounter, colours))
 
 
 _WORDS = {}
@@ -764,9 +872,8 @@ def build(out_dir, source, goatcounter=None, warn=None, catalogue=None):
                 f.write(item.pop("icon_bytes"))
     for name in ("hub.css", "hub.js"):
         shutil.copy(os.path.join(ROOT, "site", name), os.path.join(out_dir, name))
-    # The Togetherings mark, at /brand/ for this site and for anything that links to it there.
-    shutil.copytree(os.path.join(ROOT, "site", "brand"), os.path.join(out_dir, "brand"),
-                    ignore=shutil.ignore_patterns("*.md"))
+    # The Togetherings logo, at /brand/ for this site and for anything that links to it there.
+    write_brand(out_dir, hub, goatcounter)
     for code in hub["languages"]:
         folder = out_dir if code == "en" else os.path.join(out_dir, code)
         os.makedirs(folder, exist_ok=True)
@@ -775,7 +882,7 @@ def build(out_dir, source, goatcounter=None, warn=None, catalogue=None):
     with open(os.path.join(out_dir, "catalogue.json"), "w", encoding="utf-8") as f:
         json.dump(public_catalogue(items, hub), f, ensure_ascii=False, indent=1)
     # The sitemap lists the hub's pages and every game's own site, all under this address.
-    urls = [hub["url"] + ("" if c == "en" else c + "/") for c in hub["languages"]]
+    urls = [hub["url"] + ("" if c == "en" else c + "/") + p for p in ("", "brand/") for c in hub["languages"]]
     urls += [hub["url"].rstrip("/") + i["site"] for i in items if i.get("site")]
     with open(os.path.join(out_dir, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
