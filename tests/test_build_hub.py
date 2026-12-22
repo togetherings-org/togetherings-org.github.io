@@ -172,6 +172,7 @@ class BuildTest(unittest.TestCase):
         for folder, page in ((self.out, self.en), (os.path.join(self.out, "fr"), self.fr)):
             links = re.findall(r'<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"', page)
             self.assertEqual(len(links), 3)
+            self.assertIn("faya-mascot.svg", links[0])
             for link in links:
                 self.assertTrue(os.path.isfile(os.path.join(folder, link)), link)
 
@@ -182,16 +183,40 @@ class BuildTest(unittest.TestCase):
                 "togetherings-brand/" + n for n in os.listdir(os.path.join(ROOT, "site", "brand"))))
         for code, place in (("en", folder), ("fr", os.path.join(self.out, "fr", "brand"))):
             text = open(os.path.join(place, "index.html"), encoding="utf-8").read()
-            self.assertIn('<html lang="%s">' % code, text)
+            self.assertIn('<html lang="%s" class="teal">' % code, text)
             self.assertNotRegex(text, r"\{\w+\}")
             links = [u for u in re.findall(r'(?:href|src)="([^"]+)"', text) if not re.match(r"https?:|//", u)]
-            self.assertEqual(len([u for u in links if u.endswith("-512.png")]), 4)
+            shown = {u.rsplit("/", 1)[1] for u in links if u.endswith((".svg", "-512.png"))}
+            here = {n for n in os.listdir(os.path.join(ROOT, "site", "brand")) if n.endswith((".svg", "-512.png"))}
+            self.assertEqual(shown, here, "the page shows every logo")
             for link in links:   # every file and page it links to is on the site
                 path = os.path.join(place, link)
                 self.assertTrue(os.path.isfile(os.path.join(path, "index.html") if link.endswith("/") else path), link)
-            self.assertEqual(len(re.findall('class="swatch"', text)), 9)
+            self.assertEqual(len(re.findall('class="swatch"', text)), 9 + 9 + 3 + 2 * 13 * 2)
         self.assertIn('<a href="brand/">', self.en)
         self.assertIn("/fr/brand/</loc>", open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read())
+
+    def test_each_group_has_its_colours(self):
+        self.assertIn('<html lang="en" class="plum">', self.en)
+        self.assertRegex(self.en, r'<section class="[^"]*navy" id="make"')
+        page = open(os.path.join(self.out, "brand", "index.html"), encoding="utf-8").read()
+        self.assertIn('<html lang="en" class="teal">', page)
+        order = [page.index("<h2>" + t) for t in ("The Togetherings logo", "The Faya Games logo", "The mascot")]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(page.count('<table class="colours">'), 2)
+
+        def light(c):
+            parts = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            parts = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in parts]
+            return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+        for group in ("teal", "plum"):
+            colours = build_hub.site_colours(group)
+            for text, behind in (("ink", "bg"), ("ink", "card"), ("ink", "chip"), ("ink", "flash"), ("muted", "bg"),
+                                 ("muted", "card"), ("link", "bg"), ("link", "card"), ("on-accent", "accent"),
+                                 ("on-head", "head")):
+                for mode in (0, 1):
+                    a, b = sorted((light(colours[text][mode]), light(colours[behind][mode])))
+                    self.assertGreaterEqual((b + 0.05) / (a + 0.05), 4.5, (group, text, behind, mode))
 
     def test_footer_shows_this_pages_views(self):
         self.assertIn('Source code on GitHub. <a href="brand/">Logo files</a> <span id="gc-views" style="display:none">Views for this page: '
