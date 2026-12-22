@@ -80,3 +80,5 @@ a { color: var(--link); }
 .swatches { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
 .swatches li { display: flex; align-items: center; gap: .4rem; }
 .swatch { width: 2rem; height: 2rem; border-radius: 8px; border: 1px solid var(--line); }
+.brand h3:not(.card-title) { margin: 1.5rem 0 .25rem; }
+.brand .all { margin-top: 1.5rem; }

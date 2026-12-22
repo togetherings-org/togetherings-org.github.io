@@ -172,6 +172,7 @@ class BuildTest(unittest.TestCase):
         for folder, page in ((self.out, self.en), (os.path.join(self.out, "fr"), self.fr)):
             links = re.findall(r'<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"', page)
             self.assertEqual(len(links), 3)
+            self.assertIn("faya-mascot.svg", links[0])
             for link in links:
                 self.assertTrue(os.path.isfile(os.path.join(folder, link)), link)
 
@@ -185,11 +186,13 @@ class BuildTest(unittest.TestCase):
             self.assertIn('<html lang="%s">' % code, text)
             self.assertNotRegex(text, r"\{\w+\}")
             links = [u for u in re.findall(r'(?:href|src)="([^"]+)"', text) if not re.match(r"https?:|//", u)]
-            self.assertEqual(len([u for u in links if u.endswith("-512.png")]), 4)
+            shown = {u.rsplit("/", 1)[1] for u in links if u.endswith((".svg", "-512.png"))}
+            here = {n for n in os.listdir(os.path.join(ROOT, "site", "brand")) if n.endswith((".svg", "-512.png"))}
+            self.assertEqual(shown, here, "the page shows every logo")
             for link in links:   # every file and page it links to is on the site
                 path = os.path.join(place, link)
                 self.assertTrue(os.path.isfile(os.path.join(path, "index.html") if link.endswith("/") else path), link)
-            self.assertEqual(len(re.findall('class="swatch"', text)), 9)
+            self.assertEqual(len(re.findall('class="swatch"', text)), 8 + 9)
         self.assertIn('<a href="brand/">', self.en)
         self.assertIn("/fr/brand/</loc>", open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read())
 
