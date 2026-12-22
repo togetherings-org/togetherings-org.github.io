@@ -1,7 +1,7 @@
-# The logos
+# The logos and colours
 
-The logos of **Faya Games** and its mascot, and the logo of **Togetherings**, who make Faya Games. Each game has an icon
-of its own.
+The logos of **Togetherings**, who make Faya Games, and of **Faya Games** and its mascot, and the colours that go with
+them. Each game has an icon and a colour of its own.
 
 These files are on the website at `https://faya.togetherings.org/brand/`, with a page that shows them and one zip of
 them all (`togetherings-brand.zip`), both made by the website's build. So a README, a page, or an app can link to
@@ -10,6 +10,20 @@ internet needs a copy of its own.
 
 Each one is an `.svg` and a 512-pixel PNG (`-512.png`), for where SVG doesn't work. The ones named `-square` have no
 rounded corners, for places that round or cut the corners themselves: profile pictures and phones.
+
+## Togetherings
+
+Six people around a fire.
+
+| File | Use it for |
+|---|---|
+| `togetherings.svg` | The mark, with rounded corners: most places, at any size |
+| `togetherings-512.png` | The same, where SVG doesn't work |
+| `togetherings-square.svg`, `togetherings-square-512.png` | Places that round or cut the corners themselves: profile pictures (GitHub's is `togetherings-square-512.png`) and phones |
+| `togetherings-small.svg`, and the same three others | Without the white in the fire, for small sizes (about 64 pixels and under) |
+
+**Colours:** teal `#0f5257`, the fire `#fbbf24` and `#fff8ef`, and the people, clockwise from the top: `#f8695c`,
+`#f58a2c`, `#f3e04a`, `#4fc987`, `#4db8f0`, and `#b096f5`.
 
 ## Faya Games
 
@@ -25,19 +39,19 @@ rounded corners, for places that round or cut the corners themselves: profile pi
 **Colours:** plum `#66295a` for the background and symbols, the squares `#4fc987`, `#f8695c`, `#4db8f0`, `#f3e04a`, and
 (tiles) `#b096f5`, cream `#fff8ef`, and the mascot `#f59e0b` with its face in `#6b1d0c`.
 
-## Togetherings
+## Colours on the sites
 
-Six people around a fire.
+Each group has one colour, for its pages' headers, links, and buttons:
 
-| File | Use it for |
-|---|---|
-| `togetherings.svg` | The mark, with rounded corners: most places, at any size |
-| `togetherings-512.png` | The same, where SVG doesn't work |
-| `togetherings-square.svg`, `togetherings-square-512.png` | Places that round or cut the corners themselves: profile pictures (GitHub's is `togetherings-square-512.png`) and phones |
-| `togetherings-small.svg`, and the same three others | Without the white in the fire, for small sizes (about 64 pixels and under) |
+| Colour | Group | Where |
+|---|---|---|
+| Teal `#0f5257` | Togetherings: what's about everything | The brand page and the roadmap |
+| Plum `#66295a` | Faya Games: what Togetherings makes | The front page |
+| Navy `#1c3557` | Edugame: tools for others to build with (Edugame Kit, Hub, and Template) | "Make your own" on the front page |
 
-**Colours:** teal `#0f5257`, the fire `#fbbf24` and `#fff8ef`, and the people, clockwise from the top: `#f8695c`,
-`#f58a2c`, `#f3e04a`, `#4fc987`, `#4db8f0`, and `#b096f5`.
+Each game and tool keeps its own colour for its icon, its card, and its own pages. The background, cards, and text are
+the same everywhere. The brand page shows every colour, for light and dark: they're set in `hub.css`, and the page reads
+them from there.
 
 ## Changing them
 

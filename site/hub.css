@@ -1,10 +1,22 @@
-/* The hub's look: the same colours as Edugame Kit's menus, light and dark. Text is 4.5:1 or more against its
-   background; each card's top edge is the game's own colour. */
-:root { --bg: #eef2f6; --card: #fff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; --accent: #2d5d8a;
-        --on-accent: #fff; --link: #24527d; --chip: #e3ebf3; --head: #1c3557; --on-head: #fff; --flash: #fff3c4; }
+/* The website's look, light and dark. Text is 4.5:1 or more against its background.
+   Everything shares the colours in :root. Each group adds its own: teal for Togetherings (the brand page, and the
+   roadmap in the plans repository), plum for the games (the front page), and navy for what others build with. A game's
+   card has the game's own colour at the top.
+   The brand page's tables of colours are read from here (site_colours in tools/build_hub.py): keep each group to one
+   block for light and one for dark. */
+:root { --bg: #eef2f6; --card: #ffffff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; --flash: #fff3c4; }
+.teal { --head: #0f5257; --on-head: #ffffff; --accent: #0f5e64; --on-accent: #ffffff; --link: #0f5e64; --chip: #dcebeb;
+        --edge: #0f5257; }
+.plum { --head: #66295a; --on-head: #ffffff; --accent: #7a346c; --on-accent: #ffffff; --link: #7a346c; --chip: #f0e3ec;
+        --edge: #66295a; }
+.navy { --edge: #1c3557; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; --accent: #9cc9e6;
-          --on-accent: #12171d; --link: #9cc9e6; --chip: #2a3440; --head: #1c3557; --on-head: #e9edf1; --flash: #3d3518; }
+  :root { --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; --flash: #3d3518; }
+  .teal { --head: #0f5257; --on-head: #e9edf1; --accent: #8fd3cf; --on-accent: #12171d; --link: #8fd3cf; --chip: #263839;
+          --edge: #2a7f85; }
+  .plum { --head: #66295a; --on-head: #e9edf1; --accent: #e3a8d3; --on-accent: #12171d; --link: #e3a8d3; --chip: #392a36;
+          --edge: #a0508a; }
+  .navy { --edge: #4577a6; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -16,7 +28,9 @@ a { color: var(--link); }
 .top { background: var(--head); color: var(--on-head); padding: 1rem 0 2rem; }
 .top a { color: inherit; }
 .switch { margin: 0; text-align: right; font-size: .95rem; }
-.top h1 { margin: 1rem 0 .5rem; font-size: 2.2rem; line-height: 1.15; }
+.title { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 .5rem; }
+.title img { flex: none; width: 80px; height: 80px; }
+.top h1 { margin: 0; font-size: 2.2rem; line-height: 1.15; }
 .top h1 .what { display: block; font-size: 1.25rem; font-weight: normal; opacity: .9; }
 .intro { font-size: 1.15rem; max-width: 44rem; margin: .75rem 0; }
 .where { max-width: 44rem; margin: 0; opacity: .9; }
@@ -41,14 +55,14 @@ a { color: var(--link); }
 .kits > h2 + p { margin-top: 0; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem;
          grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
-.card { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c, #2d5d8a);
+.card { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c, var(--edge));
         border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .45rem; scroll-margin-top: 1rem; }
 .card.flash { background: var(--flash); }
 .card p { margin: 0; }
 .card-top { display: flex; gap: .8rem; align-items: center; }
 .icon { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: contain; }
 .icon.letter { display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold;
-               background: var(--c, #2d5d8a); color: #fff; }
+               background: var(--c, var(--edge)); color: #fff; }
 .card .card-title { margin: 0; font-size: 1.2rem; line-height: 1.25; }
 .card .card-title a { color: inherit; text-decoration: none; }
 .card .card-title a:hover, .card .card-title a:focus-visible { text-decoration: underline; }
@@ -69,7 +83,7 @@ a { color: var(--link); }
 
 .tools > .themes { width: 100%; }
 
-/* The logo page (/brand/) */
+/* The brand page (/brand/) */
 .back { margin: 0; }
 .brand h2 { margin: 2rem 0 .5rem; }
 .brand > p { max-width: 44rem; }
@@ -82,3 +96,14 @@ a { color: var(--link); }
 .swatch { width: 2rem; height: 2rem; border-radius: 8px; border: 1px solid var(--line); }
 .brand h3:not(.card-title) { margin: 1.5rem 0 .25rem; }
 .brand .all { margin-top: 1.5rem; }
+
+/* The colours used on the site: a table for each group, light and dark. */
+.colours { border-collapse: collapse; margin: .75rem 0; background: var(--card); }
+.colours th, .colours td { border: 1px solid var(--line); padding: .4rem .7rem; text-align: left; }
+.colours tbody th { font-weight: normal; }
+.colours .swatch { display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 6px; border-color: var(--muted);
+                   vertical-align: middle; margin-right: .4rem; }
+.colours code { white-space: nowrap; }
+@media (max-width: 30rem) { .title img { width: 56px; height: 56px; }
+                            .colours th, .colours td { padding: .35rem .4rem; font-size: .9rem; }
+                            .colours .swatch { display: block; } }
