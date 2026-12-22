@@ -6,6 +6,7 @@ import re
 import sys
 import tempfile
 import unittest
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -174,11 +175,29 @@ class BuildTest(unittest.TestCase):
             for link in links:
                 self.assertTrue(os.path.isfile(os.path.join(folder, link)), link)
 
+    def test_the_logo_page_and_zip(self):
+        folder = os.path.join(self.out, "brand")
+        with zipfile.ZipFile(os.path.join(folder, "togetherings-brand.zip")) as z:
+            self.assertEqual(sorted(z.namelist()), sorted(
+                "togetherings-brand/" + n for n in os.listdir(os.path.join(ROOT, "site", "brand"))))
+        for code, place in (("en", folder), ("fr", os.path.join(self.out, "fr", "brand"))):
+            text = open(os.path.join(place, "index.html"), encoding="utf-8").read()
+            self.assertIn('<html lang="%s">' % code, text)
+            self.assertNotRegex(text, r"\{\w+\}")
+            links = [u for u in re.findall(r'(?:href|src)="([^"]+)"', text) if not re.match(r"https?:|//", u)]
+            self.assertEqual(len([u for u in links if u.endswith("-512.png")]), 4)
+            for link in links:   # every file and page it links to is on the site
+                path = os.path.join(place, link)
+                self.assertTrue(os.path.isfile(os.path.join(path, "index.html") if link.endswith("/") else path), link)
+            self.assertEqual(len(re.findall('class="swatch"', text)), 9)
+        self.assertIn('<a href="brand/">', self.en)
+        self.assertIn("/fr/brand/</loc>", open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read())
+
     def test_footer_shows_this_pages_views(self):
-        self.assertIn('Source code on GitHub. <span id="gc-views" style="display:none">Views for this page: '
+        self.assertIn('Source code on GitHub. <a href="brand/">Logo files</a> <span id="gc-views" style="display:none">Views for this page: '
                       '<span class="gc-views-n"></span> &middot; <a href="https://togetherings.goatcounter.com/">'
                       'stats by GoatCounter</a></span></p></footer>', self.en)
-        self.assertIn('Code source sur GitHub. <span id="gc-views" style="display:none">Vues de cette page&nbsp;: '
+        self.assertIn('Code source sur GitHub. <a href="brand/">Fichiers du logo</a> <span id="gc-views" style="display:none">Vues de cette page&nbsp;: '
                       '<span class="gc-views-n"></span> &middot; <a href="https://togetherings.goatcounter.com/">'
                       'statistiques par GoatCounter</a></span></p></footer>', self.fr)
         for page in (self.en, self.fr):
