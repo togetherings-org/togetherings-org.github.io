@@ -37,6 +37,17 @@
       "release": false
     },
     {
+      "repo": "timetables",
+      "kind": "listing",
+      "category": "tool",
+      "title": {"en": "Faya Timetables", "fr": "Faya Timetables"},
+      "subtitle": {"en": "Built on FET", "fr": "Basé sur FET"},
+      "description": {
+        "en": "Make a school's timetables on a phone or a computer, with or without the internet: enter the week, subjects, teachers, and classes, share the classes out between the teachers, and save a file that FET can open. Making the timetables themselves comes next.",
+        "fr": "Faites les emplois du temps d'une école sur un téléphone ou un ordinateur, avec ou sans Internet : saisissez la semaine, les matières, les enseignants et les classes, répartissez les classes entre les enseignants, et enregistrez un fichier que FET sait ouvrir. La création des emplois du temps eux-mêmes viendra ensuite."
+      }
+    },
+    {
       "repo": "edugame-kit",
       "kind": "listing",
       "category": "make",
