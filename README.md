@@ -1,6 +1,6 @@
 # togetherings-org.github.io
 
-The website of **Faya Games**, every game, tool, and kit made by Togetherings: **https://faya.togetherings.org/** (and
+The website of **Faya Games**, every game, tool, and kit made by Togetherings: **https://faya.games/** (and
 `/fr/` in French). Each game's own site stays where it is, under this address (`/lit/`, `/singe/`, and so on).
 
 | Page | What it's for |

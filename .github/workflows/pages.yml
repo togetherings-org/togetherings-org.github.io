@@ -1,5 +1,5 @@
 # Builds the hub from the catalogue and every game's repository, and publishes it at
-# https://faya.togetherings.org/ (the games' own sites stay at /lit/, /singe/, and so on).
+# https://faya.games/ (the games' own sites stay at /lit/, /singe/, and so on).
 #
 # It runs:
 #   * when something is merged into main here;
