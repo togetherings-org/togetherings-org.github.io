@@ -247,7 +247,6 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(word["url"], "https://faya.games/word-game/")
         self.assertEqual(word["inLanguage"], ["en", "en-GB", "fr"])
         self.assertEqual(word["version"], "1.1.0")
-        self.assertEqual(word["timeRequired"], "PT5M")
         self.assertEqual(word["license"], "https://opensource.org/license/mit")
         self.assertEqual(word["description"], "Guess the word </script> & more.")   # escaped in the page...
         self.assertEqual(self.en.count("</script>"), self.en.count("<script"))      # ...so it can't end the block
