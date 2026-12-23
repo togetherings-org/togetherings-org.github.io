@@ -77,7 +77,7 @@ jobs:
       - name: Make a token for the .github repository
         id: token
         if: steps.ready.outputs.ok == 'true'
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.PLANS_APP_CLIENT_ID }}
           private-key: ${{ secrets.PLANS_APP_PRIVATE_KEY }}
