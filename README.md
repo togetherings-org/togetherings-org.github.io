@@ -42,7 +42,7 @@ The build also writes:
 ## Adding a game
 
 Nothing to do here: every public togetherings-org repository with an `edugame.json` (at the top, or in `game/`) is
-on the site, placed by its `catalogue` section. Without one it goes under "More". `"listed": false` in that section
+on the site, placed by its `catalogue` section. Without one it is a game with no subject. `"listed": false` in that section
 keeps a game off the site. Add it to `catalogue.json` only to choose where it comes in the order. A tool or kit with
 no manifest is a listing in `catalogue.json` (see [docs/CATALOGUE.md](docs/CATALOGUE.md)).
 

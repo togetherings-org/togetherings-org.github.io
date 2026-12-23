@@ -387,7 +387,7 @@ def discover(catalogue, source, warn):
             if path != "edugame.json":
                 entry["manifest"] = path
             if not json.loads(data).get("catalogue"):
-                warn("%s: found on its own, with no catalogue section in %s yet, so it's under More." % (repo, path))
+                warn("%s: found on its own, with no catalogue section in %s yet, so it's a game with no subject." % (repo, path))
             found.append(entry)
             break
     return found
