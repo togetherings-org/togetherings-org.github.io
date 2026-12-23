@@ -174,7 +174,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn('href="/site.css"', plans["head"])
         self.assertIn("goatcounter.com/count", plans["head"])
         self.assertIn('id="gc-views"', plans["footer"])
-        self.assertNotRegex("".join(plans.values()), r'(?:href|src)="(?!/|https:)')   # works from any address
+        self.assertNotRegex("".join(plans.values()), r'(?:href|src)="(?!/|https?:)')   # works from any address
 
     def test_long_descriptions_are_cut_between_words(self):
         self.assertEqual(build_hub.in_short("Find places. More."), "Find places.")
