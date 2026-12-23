@@ -39,6 +39,15 @@ The build also writes:
   change here reaches it the next time it's built;
 - **`sitemap.xml`** and **`robots.txt`**, listing the hub and every game's site.
 
+## Describing Faya Games
+
+The same words wherever we describe Faya Games in a line, here or anywhere else:
+
+- **Short:** Free learning games and tools.
+- **Long:** Free learning games, interactive lessons, and tools for education.
+
+Togetherings is the organization, Faya Games is its project, and any one game, lesson, or tool is a resource.
+
 ## Adding a game
 
 Nothing to do here: every public togetherings-org repository with an `edugame.json` (at the top, or in `game/`) is
