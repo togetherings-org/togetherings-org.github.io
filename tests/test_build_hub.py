@@ -113,10 +113,10 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(re.findall(r">([^<>\n]+)</a>", menu), names[code], (code, name))
             self.assertEqual(menu.count('aria-current="page"'), 1)
             foot = re.search(r'<footer class="foot">(.*?)</footer>', page, re.S).group(1)
-            for link in ("https://togetherings.org/", "https://github.com/togetherings-org",
+            for link in ("http://togetherings.org/", "https://github.com/togetherings-org",
                          "https://github.com/togetherings-org/plans/issues/new/choose"):
                 self.assertIn('href="%s"' % link, foot)
-            self.assertLess(foot.index("gc-views"), foot.index("https://togetherings.org/"))
+            self.assertLess(foot.index("gc-views"), foot.index("http://togetherings.org/"))
             self.assertEqual(page.count("goatcounter.com/count"), 1)
 
     def test_every_link_inside_the_site_works(self):
@@ -230,7 +230,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(self.en.count("</script>"), self.en.count("<script"))      # ...so it can't end the block
         self.assertEqual(ld_of(self.fr)["@graph"][1]["name"], "Jeu de mots")
         self.assertEqual(word["author"]["name"], "Togetherings")
-        self.assertEqual(word["author"]["url"], "https://togetherings.org/")
+        self.assertEqual(word["author"]["url"], "http://togetherings.org/")
 
     def test_other_files(self):
         data = json.load(open(os.path.join(self.out, "catalogue.json"), encoding="utf-8"))
