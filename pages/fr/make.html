@@ -1,0 +1,39 @@
+<h2>Les outils</h2>
+<ul class="cards">
+<li class="card"><div class="card-top"><img class="icon" src="{root}brand/edugame-template.svg" alt="" width="56" height="56"><h3>Edugame Template</h3></div>
+<p>Un petit jeu qui marche déjà, à copier et à modifier. Tout se fait sur GitHub : il n'y a rien à installer. Commencez ici.</p>
+<p class="links"><a class="button" href="{github}/edugame-template" hreflang="en">Utiliser le modèle</a></p></li>
+<li class="card"><div class="card-top"><img class="icon" src="{root}brand/edugame-kit.svg" alt="" width="56" height="56"><h3>Edugame Kit</h3></div>
+<p>Enregistre la progression, tient les scores, gère les langues et prépare les fichiers pour chaque plateforme.</p>
+<p class="links"><a class="button" href="{github}/edugame-kit/blob/main/docs/MAKING_GAMES.md" hreflang="en">Lire le guide (en anglais)</a> <a class="source" href="{github}/edugame-kit" hreflang="en">Source</a></p></li>
+<li class="card"><div class="card-top"><img class="icon" src="{root}brand/edugame-hub.svg" alt="" width="56" height="56"><h3>Edugame Hub</h3></div>
+<p>Une page de jeux avec tableaux des scores, défis et jeux à plusieurs, dans Kolibri ou toute seule.</p>
+<p class="links"><a class="button" href="/edugame-hub/" hreflang="en">En savoir plus</a> <a class="source" href="{github}/edugame-hub" hreflang="en">Source</a></p></li>
+</ul>
+
+<h2>Comment ça marche</h2>
+<ol class="steps">
+<li><b>Copiez le modèle</b> GitHub vous donne votre propre copie, avec un jeu qui marche déjà.</li>
+<li><b>Modifiez le jeu</b> C'est du HTML, du CSS et du JavaScript ordinaires. Les mots sont à part : il est facile à traduire.</li>
+<li><b>Publiez-le</b> GitHub le vérifie, prépare les fichiers et donne à votre jeu sa propre page web.</li>
+</ol>
+
+<h2>Où votre jeu fonctionnera</h2>
+<p class="chips"><span class="chip">Kolibri</span> <span class="chip">Moodle et autres plateformes</span> <span class="chip">RACHEL</span> <span class="chip">Sugarizer</span> <span class="chip">Kiwix</span> <span class="chip">Sa propre page web</span></p>
+<p>Le kit détecte où le jeu est ouvert, et y enregistre la progression de la meilleure façon.</p>
+
+<div class="two">
+<section>
+<h2>Sur votre ordinateur</h2>
+<p>Si vous préférez ne pas travailler sur GitHub, il vous faut Python 3.8 ou plus récent :</p>
+<pre tabindex="0">pip install git+{github}/edugame-kit
+edugame new my-game --type saved
+edugame preview my-game</pre>
+</section>
+<section>
+<h2>Votre jeu est à vous</h2>
+<p>Les jeux que vous créez vous appartiennent. Ils n'ont pas à mentionner {name} ou {maker}, et vous choisissez la licence.</p>
+<h2>Exemples</h2>
+<p>Essayez <a href="/edugame-kit/">Number Hunt</a>, regardez <a href="{github}/edugame-kit/tree/main/examples" hreflang="en">le code des exemples</a>, ou voyez comment est fait <a href="{home}">l'un de nos jeux</a>.</p>
+</section>
+</div>

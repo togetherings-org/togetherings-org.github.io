@@ -1,7 +1,9 @@
 # The catalogue
 
-Everything on the site is a **lesson**, a **game**, or a **tool**, and lessons and games are grouped by **subject**
-(the shelves) inside them. Things for making your own games come last ("Make your own").
+Everything on the front page is a **lesson**, a **game**, or a **tool**, with one or more **subjects** (the shelves) to
+choose from. Something in two subjects has one card, and shows for either. A tool may have no subject. Things for making
+your own games (`make`) have their own page, and stay in the site's `catalogue.json`, which the organization's GitHub page
+is made from.
 
 - A **lesson** teaches something new, step by step, with practice and a check (LIT, Faya Digital Skills, Flame Music,
   WICK).
@@ -28,7 +30,7 @@ Everything on the site is a **lesson**, a **game**, or a **tool**, and lessons a
 |---|---|
 | `category` | `lesson`, `game`, or `tool` (above). Without it, `game`. |
 | `kolibri` | Kolibri's own labels (below). **The subject comes from `categories`**: `hub.json` says which Kolibri categories belong on each shelf. |
-| `themes` | Themes that cross subjects, from `hub.json` |
+| `themes` | Themes that cross subjects, from `hub.json`: the search box finds them |
 | `players` | `solo`, `group`, or `both` |
 | `minutes` | Roughly how long one round or lesson takes |
 | `try_next` | Other games to try next (their name on the hub) |
@@ -67,6 +69,7 @@ the game's own pull request.
 | `kind` | `game` (the default: described by its manifest) or `listing` (described here) |
 | `category` | For a listing: `tool`, or `make` for "Make your own" |
 | `title`, `subtitle`, `description` | For a listing, in each language |
+| `icon`, `color` | For a listing: a picture on this site (`brand/edugame-hub.svg`), and its colour |
 | `release` | `false` to leave out the download link |
 
 A game's manifest section wins over the same settings here.
@@ -87,5 +90,5 @@ lower case:
   `tagged_pdf`
 
 Kolibri has no geography category: geography games use `social_sciences`, which `hub.json` puts on the Geography
-shelf. A category no shelf lists leaves the game under "More" until `hub.json` gives it a shelf. A channel made with
+shelf. A category no shelf lists leaves the game with no subject until `hub.json` gives it a shelf. A channel made with
 ricecooker can use these names as they are, and `levels` become `educationalLevel` in the schema.org descriptions.

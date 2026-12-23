@@ -1,7 +1,10 @@
 # The logos and colours
 
-The logos of **Togetherings**, who make Faya Games, and of **Faya Games** and its mascot, and the colours that go with
-them. Each game has an icon and a colour of its own.
+The logos of **Togetherings**, who make Faya Games, of **Faya Games** and its mascot, and of **Edugame**, and the colours
+that go with them. Each game has an icon and a colour of its own.
+
+**What you may do with them:** use them to link to our projects or write about them, but not as the logo of something else.
+The MIT licence of this repository's code doesn't cover them.
 
 These files are on the website at `https://faya.togetherings.org/brand/`, with a page that shows them and one zip of
 them all (`togetherings-brand.zip`), both made by the website's build. So a README, a page, or an app can link to
@@ -9,7 +12,8 @@ them there, and they all follow when a logo changes. Keep the file names. Anythi
 internet needs a copy of its own.
 
 Each one is an `.svg` and a 512-pixel PNG (`-512.png`), for where SVG doesn't work. The ones named `-square` have no
-rounded corners, for places that round or cut the corners themselves: profile pictures and phones.
+rounded corners, for places that round or cut the corners themselves: profile pictures and phones. The ones named `-clear`
+have no background, for coloured or dark places (their cream parts fade on white).
 
 ## Togetherings
 
@@ -30,8 +34,10 @@ Six people around a fire.
 | File | Use it for |
 |---|---|
 | `faya-games`, `faya-games-square` | The main logo: most places |
+| `faya-games-clear` | The same with no background: the website's menu |
 | `faya-games-small`, `faya-games-small-square` | Small sizes (about 64 pixels and under): no symbols, and a bigger mascot |
 | `faya-games-tiles`, `faya-games-tiles-square` | Another version, with a big mascot and a book as well |
+| `faya-games-tiles-clear` | The same with no background: the front page's header |
 | `faya-mascot` | The mascot on its own, with nothing behind it |
 | `faya-mascot-circle`, `faya-mascot-rounded`, `faya-mascot-square` | The mascot on cream |
 | `favicon-32.png`, `apple-touch-icon.png` | This website's favicon (the mascot, with `faya-mascot.svg`) and phones' home screen icon (the main logo) |
@@ -39,18 +45,35 @@ Six people around a fire.
 **Colours:** plum `#66295a` for the background and symbols, the squares `#4fc987`, `#f8695c`, `#4db8f0`, `#f3e04a`, and
 (tiles) `#b096f5`, cream `#fff8ef`, and the mascot `#f59e0b` with its face in `#6b1d0c`.
 
+## Edugame
+
+A book that's also a game controller: the d-pad on one page, and four buttons on the other, in the main Faya Games logo's
+order turned an eighth to the right. Each tool has a badge.
+
+| File | Use it for |
+|---|---|
+| `edugame`, `edugame-square` | Edugame as a whole |
+| `edugame-clear` | The same with no background: the Make your own page's header |
+| `edugame-template`, `edugame-template-square` | Edugame Template: pages to copy |
+| `edugame-kit`, `edugame-kit-square` | Edugame Kit: tools to build with |
+| `edugame-hub`, `edugame-hub-square` | Edugame Hub: people playing together on a screen |
+
+**Colours:** navy `#1f4480` for the background and symbols (light enough to show on dark pages without an edge), cream
+`#fff8ef`, green `#4fc987` (Hub), red `#f8695c` (Kit), golden yellow `#fbbf24` (the paler yellow fades on cream), and blue
+`#4db8f0` (Template).
+
 ## Colours on the sites
 
 Each group has one colour, for its pages' headers, links, and buttons:
 
 | Colour | Group | Where |
 |---|---|---|
-| Teal `#0f5257` | Togetherings: what's about everything | The brand page and the roadmap |
-| Plum `#66295a` | Faya Games: what Togetherings makes | The front page |
-| Navy `#1c3557` | Edugame: tools for others to build with (Edugame Kit, Hub, and Template) | "Make your own" on the front page |
+| Teal `#0f5257` | Togetherings: what's about everything | The About page, the brand page, and the roadmap |
+| Plum `#66295a` | Faya Games: what Togetherings makes | The front page and Use offline |
+| Navy `#1f4480` | Edugame: tools for others to build with (Edugame Kit, Hub, and Template) | Make your own |
 
 Each game and tool keeps its own colour for its icon, its card, and its own pages. The background, cards, and text are
-the same everywhere. The brand page shows every colour, for light and dark: they're set in `hub.css`, and the page reads
+the same everywhere. The brand page shows every colour, for light and dark: they're set in `site.css`, and the page reads
 them from there.
 
 ## Changing them

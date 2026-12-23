@@ -1,8 +1,11 @@
 {
   "name": "Faya Games",
   "maker": "Togetherings",
+  "maker_url": "https://togetherings.org/",
+  "email": "togetherings.org@gmail.com",
   "url": "https://faya.togetherings.org/",
   "github": "togetherings-org",
+  "feedback": "https://github.com/togetherings-org/plans/issues/new/choose",
   "ref": "main",
   "languages": ["en", "fr"],
   "categories": [
@@ -11,7 +14,7 @@
     {"id": "tool", "en": "Tools", "fr": "Outils"}
   ],
   "shelves": [
-    {"id": "reading", "en": "Reading and writing", "fr": "Lecture et écriture", "kolibri": ["reading_and_writing", "reading_comprehension", "literacy", "literature", "writing"]},
+    {"id": "reading", "en": "Reading and writing", "fr": "Lecture et écriture", "kolibri": ["reading_and_writing", "reading_comprehension", "literacy", "literature", "writing", "language_learning"]},
     {"id": "geography", "en": "Geography", "fr": "Géographie", "kolibri": ["social_sciences"]},
     {"id": "maths", "en": "Maths and time", "fr": "Mathématiques et heure", "kolibri": ["mathematics", "numeracy", "arithmetic", "algebra", "geometry", "statistics", "calculus"]},
     {"id": "music", "en": "Music", "fr": "Musique", "kolibri": ["music"]},

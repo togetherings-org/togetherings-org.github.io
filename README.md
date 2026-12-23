@@ -1,28 +1,42 @@
 # togetherings-org.github.io
 
-The front page of **Faya Games**, every game, tool, and kit made by Togetherings: **https://faya.togetherings.org/** (and
+The website of **Faya Games**, every game, tool, and kit made by Togetherings: **https://faya.togetherings.org/** (and
 `/fr/` in French). Each game's own site stays where it is, under this address (`/lit/`, `/singe/`, and so on).
 
-The page is built from a catalogue, not written by hand, so it stays in step with the games:
+| Page | What it's for |
+|---|---|
+| `/` | Every lesson, game, and tool: small cards on a computer, tiles on a phone |
+| `/offline/` | Getting the games, from their latest releases, and adding them to Kolibri, Moodle, RACHEL, and the rest |
+| `/make/` | Making your own games, with Edugame |
+| `/plans/` | The roadmap, built by [plans](https://github.com/togetherings-org/plans) with this site's menu and footer |
+| `/about/` | Who makes the games, how to help, and what people may do with our work |
+| `/brand/` | The logos and colours |
+
+They all have the same menu and footer. The lists of games are built from a catalogue, not written by hand, so they stay
+in step with the games:
 
 | File | What it holds |
 |---|---|
-| `hub.json` | The site's settings: its **name** (the suite name: change it here and nowhere else), its **maker** (the organization), its address, its languages, the **categories** (lessons, games, tools), the **shelves** (subjects, each with the Kolibri categories that put a game on it), and the themes |
+| `hub.json` | The site's settings: its **name** (the suite name: change it here and nowhere else), its **maker** (the organization, its website, and its email), its address, where to report problems, its languages, the **categories** (lessons, games, tools), the **shelves** (subjects, each with the Kolibri categories that put a game on it), and the themes |
 | `catalogue.json` | The order things are shown in, and the listings with no manifest of their own (Edugame Hub, Calibre-Web, Faya Timetables, the kit, and the template). See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
-| `words/en.json`, `words/fr.json` | The page's own words |
-| `site/` | The page's style and script |
-| `site/brand/` | The Faya Games logos, the mascot, and the Togetherings logo, on the site at `/brand/` for anything that links to them, with a page about them and a zip (`write_brand` in the build): which file to use is in its [README](site/brand/README.md) |
+| `words/en.json`, `words/fr.json` | The words of the menu, the footer, the front page, and the brand page |
+| `pages/en/`, `pages/fr/` | The Use offline, Make your own, and About pages. The French ones keep the same parts and links, in the same order (a test checks). `{name}`, `{email}`, and so on come from `hub.json` |
+| `site/` | The styles and script: `site.css` is what every page and the roadmap share (colours, menu, header, footer), and `hub.css` the rest |
+| `site/brand/` | The logos of Togetherings, Faya Games and its mascot, and Edugame, on the site at `/brand/` for anything that links to them, with a page about them and a zip (`write_brand` in the build): which file to use is in its [README](site/brand/README.md) |
 | `tools/build_hub.py` | The build (Python, standard library only) |
 
 Everything else comes from each game's repository when the site is built: the title, description, and subtitle in
 each language (`lang/<code>.json`), the languages, version, icon, and colour (the manifest), what it is and where it
 goes (the manifest's `catalogue` section: lesson, game, or tool, Kolibri's categories, themes, players), whether it
-has its own site (`.github/workflows/pages.yml`), and the latest release (for the download link).
+has its own site (`.github/workflows/pages.yml`), and the latest release and its files (for the download links: a game with a Kiwix file in
+its release gets a Kiwix button, and the page's Kiwix steps appear).
 
 The build also writes:
 - **schema.org `LearningResource` descriptions** of every lesson, game, and tool in each page, as JSON-LD, with
   `learningResourceType` (lesson, game, or tool), for search engines;
 - **`catalogue.json`** on the site, the same data in one file, for other tools (a Kolibri channel, the games page);
+- **`shared.json`**, the menu, footer, and visit counter for the roadmap, which the plans repository puts in its page. A
+  change here reaches it the next time it's built;
 - **`sitemap.xml`** and **`robots.txt`**, listing the hub and every game's site.
 
 ## Adding a game

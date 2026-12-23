@@ -1,63 +1,62 @@
-/* The website's look, light and dark. Text is 4.5:1 or more against its background.
-   Everything shares the colours in :root. Each group adds its own: teal for Togetherings (the brand page, and the
-   roadmap in the plans repository), plum for the games (the front page), and navy for what others build with. A game's
-   card has the game's own colour at the top.
-   The brand page's tables of colours are read from here (site_colours in tools/build_hub.py): keep each group to one
-   block for light and one for dark. */
-:root { --bg: #eef2f6; --card: #ffffff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; --flash: #fff3c4; }
-.teal { --head: #0f5257; --on-head: #ffffff; --accent: #0f5e64; --on-accent: #ffffff; --link: #0f5e64; --chip: #dcebeb;
-        --edge: #0f5257; }
-.plum { --head: #66295a; --on-head: #ffffff; --accent: #7a346c; --on-accent: #ffffff; --link: #7a346c; --chip: #f0e3ec;
-        --edge: #66295a; }
-.navy { --edge: #1c3557; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; --flash: #3d3518; }
-  .teal { --head: #0f5257; --on-head: #e9edf1; --accent: #8fd3cf; --on-accent: #12171d; --link: #8fd3cf; --chip: #263839;
-          --edge: #2a7f85; }
-  .plum { --head: #66295a; --on-head: #e9edf1; --accent: #e3a8d3; --on-accent: #12171d; --link: #e3a8d3; --chip: #392a36;
-          --edge: #a0508a; }
-  .navy { --edge: #4577a6; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: var(--link); }
-.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: .5rem 1rem; z-index: 2; }
+/* The website's own pages. What they share with the roadmap (the colours, the menu, the header, and the footer) is in
+   site.css, which every page loads first. */
 
-.top { background: var(--head); color: var(--on-head); padding: 1rem 0 2rem; }
-.top a { color: inherit; }
-.switch { margin: 0; text-align: right; font-size: .95rem; }
-.title { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 .5rem; }
-.title img { flex: none; width: 80px; height: 80px; }
-.top h1 { margin: 0; font-size: 2.2rem; line-height: 1.15; }
-.top h1 .what { display: block; font-size: 1.25rem; font-weight: normal; opacity: .9; }
-.intro { font-size: 1.15rem; max-width: 44rem; margin: .75rem 0; }
-.where { max-width: 44rem; margin: 0; opacity: .9; }
-
-.browse { margin: 1.5rem 0 .5rem; }
-.small { font-size: .95rem; font-weight: bold; color: var(--muted); margin: 0 .3rem 0 0; }
-.subjects { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .4rem 0 1rem; }
-.subjects a { display: inline-block; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px;
-              background: var(--card); text-decoration: none; font-weight: 600; }
-.tools { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: center; }
-.themes button, .find button { font: inherit; font-size: .95rem; padding: .3rem .8rem; border-radius: 999px;
-                               border: 2px solid var(--accent); background: var(--card); color: var(--ink); cursor: pointer; }
-.themes button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.find { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
-.find label { font-weight: bold; color: var(--muted); font-size: .95rem; }
-.find input { font: inherit; padding: .3rem .6rem; border: 1px solid var(--muted); border-radius: 8px;
-              background: var(--card); color: var(--ink); min-width: 12rem; }
+/* The front page: what to show (only when hub.js runs), then every lesson, game, and tool. */
+.tools { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin: 1.4rem 0 0; }
+.types { display: inline-flex; border: 2px solid var(--accent); border-radius: 999px; overflow: hidden; background: var(--card); }
+.types button { font: inherit; font-weight: 600; border: 0; background: none; color: var(--ink); padding: .35rem 1rem; cursor: pointer; }
+.types button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.types button:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
+.types button[aria-pressed="true"]:focus-visible { outline-color: var(--on-accent); }
+.tools select, .tools input { font: inherit; padding: .4rem .7rem; border: 1px solid var(--muted); border-radius: 10px;
+                              background: var(--card); color: var(--ink); max-width: 100%; }
+.tools input { flex: 1; min-width: 10rem; }
+.tools .everything, .nothing button { font: inherit; background: none; border: 0; padding: .3rem 0; color: var(--link); text-decoration: underline; cursor: pointer; }
 .nothing { padding: 1rem; background: var(--card); border-radius: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.category > h2 { margin: 2.25rem 0 .25rem; font-size: 1.75rem; }
-.shelf h3 { margin: 1.25rem 0 .75rem; font-size: 1.3rem; }
-.kits > h2 + p { margin-top: 0; }
+.category h2 { margin: 1.7rem 0 .7rem; font-size: 1.6rem; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr)); }
+.list:has(details[open]) { align-items: start; }          /* an open card doesn't stretch the ones beside it */
+.item { position: relative; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c, var(--edge));
+        border-radius: 12px; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .45rem; scroll-margin-top: 1rem; }
+.item.flash { background: var(--flash); }
+.item p { margin: 0; }
+.item .card-title { margin: 0; font-size: 1.15rem; line-height: 1.2; }
+.item .card-title a { color: inherit; text-decoration: none; }
+.item .card-title a:hover, .item .card-title a:focus-visible { text-decoration: underline; }
+.item .icon { width: 48px; height: 48px; }
+.subject, .subtitle { color: var(--muted); font-size: .92rem; line-height: 1.3; }
+.item.has-subject .subtitle { display: none; }
+.actions { margin-top: auto; padding-top: .2rem; display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; font-size: .95rem; }
+.actions .button { padding: .15rem .95rem; }
+.actions .langs { margin-left: auto; font-size: .85rem; color: var(--muted); order: 1; }
+.actions details[open] { flex-basis: 100%; order: 2; }
+.actions summary { color: var(--link); text-decoration: underline; cursor: pointer; width: max-content; list-style: none; }
+.actions summary::-webkit-details-marker { display: none; }
+.actions details p { margin: .45rem 0 0; }
+.needs { color: var(--muted); font-size: .92rem; }
+/* On a phone each one is a tile: its icon, its name, and what it is, and the whole tile opens it. */
+@media (max-width: 40rem) {
+  .list { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .75rem; }
+  .item { border-left: 1px solid var(--line); padding: .8rem .6rem; }
+  .item .card-top { flex-direction: column; text-align: center; gap: .55rem; }
+  .item .icon { width: 56px; height: 56px; }
+  .item .card-title { font-size: 1.05rem; overflow-wrap: anywhere; }
+  .item .card-title a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+  .item .card-title a:focus-visible::after { outline: 3px solid var(--accent); }
+  .item.has-subject .subtitle { display: block; }
+  .subject, .short, .actions { display: none; }
+  .needs { text-align: center; font-size: .85rem; }
+  .types button { padding: .35rem .75rem; }
+  .tools input { flex-basis: 100%; }
+}
+
+/* Cards on the other pages, and buttons. */
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem;
          grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
-.card { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c, var(--edge));
+.card { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--edge);
         border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .45rem; scroll-margin-top: 1rem; }
-.card.flash { background: var(--flash); }
 .card p { margin: 0; }
 .card-top { display: flex; gap: .8rem; align-items: center; }
 .icon { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: contain; }
@@ -66,9 +65,6 @@ a { color: var(--link); }
 .card .card-title { margin: 0; font-size: 1.2rem; line-height: 1.25; }
 .card .card-title a { color: inherit; text-decoration: none; }
 .card .card-title a:hover, .card .card-title a:focus-visible { text-decoration: underline; }
-.subtitle { color: var(--muted); font-weight: 600; }
-.facts, .langs, .next { font-size: .92rem; color: var(--muted); }
-.label { font-weight: bold; }
 .chips { display: flex; flex-wrap: wrap; gap: .3rem; }
 .chip { font-size: .8rem; padding: .05rem .55rem; border-radius: 999px; background: var(--chip); }
 .links { margin-top: auto !important; padding-top: .4rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
@@ -76,18 +72,43 @@ a { color: var(--link); }
           font-weight: bold; text-decoration: none; border: 2px solid var(--accent); }
 .button.quiet { background: transparent; color: var(--link); }
 .source { font-size: .92rem; }
-.kits > p { max-width: 44rem; }
-.foot { padding: 2rem 1rem 3rem; color: var(--muted); }
-[hidden] { display: none !important; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-.tools > .themes { width: 100%; }
+/* Pages of words: Use offline, Make your own, and About. */
+.words h2 { margin: 2.1rem 0 .3rem; font-size: 1.6rem; }
+.words > p, .words section > p { max-width: 46rem; }
+.words .cards { margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); }
+.words .card h3 { margin: 0; font-size: 1.2rem; }
+.saves { font-size: .92rem; color: var(--muted); }
+.card .saves { margin-top: auto; }
+.card .saves + .links { margin-top: 0 !important; }
+.two { display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.steps { padding: 0; margin: .8rem 0; list-style: none; counter-reset: step; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.steps li { counter-increment: step; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+.steps li::before { content: counter(step); display: flex; width: 2rem; height: 2rem; margin-bottom: .5rem; border-radius: 50%;
+                    align-items: center; justify-content: center; background: var(--head); color: var(--on-head); font-weight: 800; }
+.steps b { display: block; }
+.get { list-style: none; padding: 0; margin: 1rem 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+.get li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; padding: .6rem 1rem; border-top: 1px solid var(--line); }
+.get li:first-child { border-top: 0; }
+.get img { width: 40px; height: 40px; border-radius: 9px; }
+.get b { flex: 1 1 9rem; }
+.get span { color: var(--muted); font-size: .95rem; }
+.get .button { padding: .2rem .9rem; }
+.fold { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: .6rem 0; padding: 0 1.1rem; scroll-margin-top: 1rem; }
+.fold summary { font-weight: 700; font-size: 1.1rem; padding: .8rem 0; cursor: pointer; }
+.fold ol { margin: .2rem 0 1rem; padding-left: 1.4rem; }
+.fold li { margin: .35rem 0; }
+.fold code { overflow-wrap: anywhere; }
+.words pre { background: #12171d; color: #e9edf1; border: 1px solid var(--line); padding: 1rem; border-radius: 12px; overflow: auto; font-size: .95rem; }
+.facts-table { border-collapse: collapse; background: var(--card); margin: 1rem 0; width: 100%; max-width: 52rem; }
+.facts-table th, .facts-table td { border: 1px solid var(--line); padding: .5rem .8rem; text-align: left; vertical-align: top; }
+.facts-table th { width: 34%; }
 
 /* The brand page (/brand/) */
-.back { margin: 0; }
 .brand h2 { margin: 2rem 0 .5rem; }
 .brand > p { max-width: 44rem; }
 .brand .cards { margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); }
+.logo.on-colour { background: var(--head); border-radius: 10px; }
 .logo { height: 144px; display: flex; align-items: center; justify-content: center; }
 .brand .links { gap: .3rem 1rem; }
 .brand code { overflow-wrap: anywhere; }

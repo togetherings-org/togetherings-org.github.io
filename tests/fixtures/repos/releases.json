@@ -1,1 +1,12 @@
-{"word-game": "v1.1.0", "kit-repo": "v0.5.1"}
+{
+  "word-game": {
+    "tag": "v1.1.0",
+    "files": {
+      "word-game-all-languages-1.1.0.zip": 2097152,
+      "word-game-en-1.1.0.zip": 1048576,
+      "word-game-standalone-1.1.0.zip": 1500000,
+      "word-game-1.1.0-icons.zip": 5000
+    }
+  },
+  "kit-repo": "v0.5.1"
+}
