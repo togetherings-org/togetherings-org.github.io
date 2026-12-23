@@ -46,7 +46,8 @@ The same words wherever we describe Faya Games in a line, here or anywhere else:
 - **Short:** Free learning games and tools.
 - **Long:** Free learning games, interactive lessons, and tools for education.
 
-Togetherings is the organization, Faya Games is its project, and any one game, lesson, or tool is a resource.
+Togetherings is the organization. Faya Games is one of its projects, and any one game, lesson, or tool in it is a
+resource. Faya Spot is a separate project.
 
 ## Adding a game
 
