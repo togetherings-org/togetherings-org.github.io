@@ -59,8 +59,8 @@ Links to the games' own sites (`/lit/` and so on) only work on the real site.
 ## When it's rebuilt
 
 - When a pull request is merged here.
-- From the Actions tab: **GitHub Pages > Run workflow**. Do this after a game's release, until the games do it
-  themselves (below).
+- Once a day, so new releases of the games show up by themselves.
+- From the Actions tab: **GitHub Pages > Run workflow**, to see a game's release straight away.
 - When a game's release sends it a signal. To set that up, make a fine-grained personal access token (or a GitHub
   App) with **Contents: read and write** on this repository only, store it as a secret `HUB_TOKEN` in the game's
   repository (or once for the organization), and add a step to the game's release workflow:
