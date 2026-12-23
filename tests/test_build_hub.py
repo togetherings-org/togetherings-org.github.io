@@ -20,9 +20,9 @@ CATALOGUE = {"entries": [
     {"repo": "word-game", "shelves": ["reading"], "themes": ["our-world"],
      "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]}, "players": "solo"},
     {"repo": "map-game", "manifest": "game/edugame-hub.json", "shelves": ["geography"],
-     "subtitle": {"en": "Map {nothing}"}, "players": "group", "try_next": ["word-game", "not-yet"]},
+     "subtitle": {"en": "Map {nothing}"}, "players": "group"},
     {"repo": "later-game", "shelves": ["music"]},
-    {"repo": "kit-repo", "kind": "kit", "title": {"en": "The kit", "fr": "Le kit"},
+    {"repo": "kit-repo", "kind": "listing", "category": "make", "title": {"en": "The kit", "fr": "Le kit"},
      "description": {"en": "Make games.", "fr": "Créez des jeux."}},
 ]}
 
@@ -200,7 +200,6 @@ class BuildTest(unittest.TestCase):
     def test_manifest_catalogue_section_wins(self):
         word = self.items[0]
         self.assertEqual(word["subtitle"]["fr"], "Jeu de mots")
-        self.assertEqual(word["minutes"], 5)
         self.assertNotIn("try_next", word)                     # an old setting: allowed, and not used
 
     def test_links(self):
@@ -353,7 +352,7 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(self.problems(kolibri={"categories": ["geography"]}))
         self.assertTrue(self.problems(kolibri={"subjects": ["music"]}))
         self.assertTrue(self.problems(players="many"))
-        self.assertTrue(self.problems(minutes="ten"))
+        self.assertTrue(self.problems(minutes=10))
         self.assertTrue(self.problems(colour="#fff"))
         self.assertTrue(self.problems(subtitle="Plain text"))
         self.assertTrue(self.problems(category="course"))

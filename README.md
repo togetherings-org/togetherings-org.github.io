@@ -1,4 +1,4 @@
-# togetherings-org.github.io
+# <img src="site/brand/faya-games-small.svg" alt="" width="32" height="32"> The Faya Games website
 
 The website of **Faya Games**, every game, tool, and kit made by Togetherings: **https://faya.games/** (and
 `/fr/` in French). Each game's own site stays where it is, under this address (`/lit/`, `/singe/`, and so on).
@@ -95,3 +95,7 @@ Links to the games' own sites (`/lit/` and so on) only work on the real site.
 
 Set it on this repository (**Settings > Pages > Custom domain**) and change `url` in `hub.json`. GitHub then serves
 every game's site under that domain too (`yourdomain/lit/`), with nothing to change in the games.
+
+---
+
+The website of [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).

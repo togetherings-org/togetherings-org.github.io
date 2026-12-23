@@ -20,8 +20,7 @@ is made from.
   "category": "lesson",
   "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]},
   "themes": ["computers"],
-  "players": "solo",
-  "minutes": 10
+  "players": "solo"
 }
 ```
 
@@ -31,7 +30,6 @@ is made from.
 | `kolibri` | Kolibri's own labels (below). **The subject comes from `categories`**: `hub.json` says which Kolibri categories belong on each shelf. |
 | `themes` | Themes that cross subjects, from `hub.json`: the search box finds them |
 | `players` | `solo`, `group`, or `both` |
-| `minutes` | Roughly how long one round or lesson takes |
 | `shelves` | Only when the subject worked out from Kolibri's categories is wrong: the shelves to use instead |
 | `listed` | `false` keeps it off the site for now |
 | `subtitle` | Only for a manifest with no `lang/` files (the hub's games): `{"en": "...", "fr": "..."}` |
