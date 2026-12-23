@@ -245,7 +245,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual([g["learningResourceType"] for g in games], ["game", "game", "lesson"])
         self.assertEqual(games[2]["@type"], "LearningResource")
         word = games[0]
-        self.assertEqual(word["url"], "https://faya.togetherings.org/word-game/")
+        self.assertEqual(word["url"], "https://faya.games/word-game/")
         self.assertEqual(word["inLanguage"], ["en", "en-GB", "fr"])
         self.assertEqual(word["version"], "1.1.0")
         self.assertEqual(word["timeRequired"], "PT5M")
@@ -258,12 +258,12 @@ class BuildTest(unittest.TestCase):
 
     def test_other_files(self):
         data = json.load(open(os.path.join(self.out, "catalogue.json"), encoding="utf-8"))
-        self.assertEqual(data["items"][0]["site"], "https://faya.togetherings.org/word-game/")
+        self.assertEqual(data["items"][0]["site"], "https://faya.games/word-game/")
         self.assertEqual(data["items"][0]["kolibri"]["categories"], ["reading_and_writing"])
         sitemap = open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read()
-        self.assertIn("<loc>https://faya.togetherings.org/fr/</loc>", sitemap)
-        self.assertIn("<loc>https://faya.togetherings.org/word-game/</loc>", sitemap)
-        self.assertIn("<loc>https://faya.togetherings.org/fr/make/</loc>", sitemap)
+        self.assertIn("<loc>https://faya.games/fr/</loc>", sitemap)
+        self.assertIn("<loc>https://faya.games/word-game/</loc>", sitemap)
+        self.assertIn("<loc>https://faya.games/fr/make/</loc>", sitemap)
         self.assertEqual(sitemap.count("/plans/</loc>"), 1)
 
     def test_the_mark_is_on_the_site_and_in_the_tab(self):

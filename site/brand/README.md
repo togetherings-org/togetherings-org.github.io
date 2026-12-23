@@ -6,7 +6,7 @@ that go with them. Each game has an icon and a colour of its own.
 **What you may do with them:** use them to link to our projects or write about them, but not as the logo of something else.
 The MIT licence of this repository's code doesn't cover them.
 
-These files are on the website at `https://faya.togetherings.org/brand/`, with a page that shows them and one zip of
+These files are on the website at `https://faya.games/brand/`, with a page that shows them and one zip of
 them all (`togetherings-brand.zip`), both made by the website's build. So a README, a page, or an app can link to
 them there, and they all follow when a logo changes. Keep the file names. Anything that must work without the
 internet needs a copy of its own.
