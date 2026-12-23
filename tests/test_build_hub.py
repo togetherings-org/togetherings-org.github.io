@@ -65,6 +65,11 @@ class BuildTest(unittest.TestCase):
                                     warn=cls.notes.append, catalogue=CATALOGUE)
         cls.en = open(os.path.join(cls.out, "index.html"), encoding="utf-8").read()
         cls.fr = open(os.path.join(cls.out, "fr", "index.html"), encoding="utf-8").read()
+        cls.pages = {}
+        for code, top in (("en", cls.out), ("fr", os.path.join(cls.out, "fr"))):
+            for name in ("", "offline", "make", "about", "brand"):
+                with open(os.path.join(top, name, "index.html"), encoding="utf-8") as f:
+                    cls.pages[code, name] = f.read()
 
     @classmethod
     def tearDownClass(cls):
@@ -80,25 +85,102 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(found["category"], "lesson")
         self.assertEqual(found["shelves"], ["music"])               # from Kolibri's "music" category
         self.assertEqual(found["subtitle"]["en"], "Music lessons")   # the subtitle word in lang/en.json
-        self.assertIn('id="s-lesson-music"', self.en)
+        self.assertIn('id="g-found-game" data-type="lesson" data-shelves="music"', self.en)
         # listed: false keeps a game off the hub, with a note.
         self.assertNotIn("hidden-game", [i["id"] for i in self.items])
         self.assertTrue(any("hidden-game" in n and "listed: false" in n for n in self.notes))
 
-    def test_categories_are_sections_and_subjects_are_inside(self):
-        self.assertIn('<h2 id="h-c-lesson">Lessons</h2>', self.en)
-        self.assertIn('<h2 id="h-c-game">Games</h2>', self.en)
+    def test_categories_are_sections_with_one_list_each(self):
+        self.assertIn('<h2 id="c-lesson">Lessons</h2>', self.en)
+        self.assertIn('<h2 id="c-game">Games</h2>', self.en)
+        self.assertIn('<h2 id="c-lesson">Leçons</h2>', self.fr)
         self.assertNotIn('id="c-tool"', self.en)                     # no tools in this catalogue
+        self.assertNotIn('data-type="tool"', self.en)
         self.assertLess(self.en.index('id="c-lesson"'), self.en.index('id="c-game"'))
-        self.assertIn('<h2 id="h-c-lesson">Leçons</h2>'.replace("h-c-lesson", "h-c-lesson"), self.fr)
-        self.assertIn('data-shelf="music"', self.en)                 # the subject filter
-        self.assertIn('<h4 class="card-title">', self.en)            # cards under a subject heading
-        self.assertIn('<h3 class="card-title">', self.en)            # cards in "Make your own"
+        self.assertEqual(self.en.count('<ul class="list">'), 2)
+        self.assertNotIn('id="g-kit-repo"', self.en)                 # things to make games with have their own page
 
-    def test_kit_with_a_site_links_to_it(self):
-        kit = [i for i in self.items if i["id"] == "kit-repo"][0]
-        self.assertEqual(kit["site"], "/kit-repo/")
-        self.assertIn('<a class="button" href="/kit-repo/">Learn more</a>', self.en)
+    def test_subjects_say_how_many(self):
+        self.assertIn('<option value="music" data-name="Music">Music (1)</option>', self.en)
+        self.assertIn('<option value="reading" data-name="Lecture et écriture">Lecture et écriture (1)</option>', self.fr)
+        self.assertNotIn('<option value="maths"', self.en)           # nothing in it
+
+    def test_every_page_has_the_same_menu_and_footer(self):
+        names = {"en": ["Games and tools", "Use offline", "Make your own", "Plans", "About", "Logos", "Français"],
+                 "fr": ["Jeux et outils", "Hors ligne", "Créer un jeu", "Projets (en anglais)", "À propos", "Logos", "English"]}
+        for (code, name), page in self.pages.items():
+            menu = re.search(r'<ul id="menu-links">(.*?)</ul>', page, re.S).group(1)
+            self.assertEqual(re.findall(r">([^<>\n]+)</a>", menu), names[code], (code, name))
+            self.assertEqual(menu.count('aria-current="page"'), 1)
+            foot = re.search(r'<footer class="foot">(.*?)</footer>', page, re.S).group(1)
+            for link in ("https://togetherings.org/", "https://github.com/togetherings-org",
+                         "https://github.com/togetherings-org/plans/issues/new/choose"):
+                self.assertIn('href="%s"' % link, foot)
+            self.assertLess(foot.index("gc-views"), foot.index("https://togetherings.org/"))
+            self.assertEqual(page.count("goatcounter.com/count"), 1)
+
+    def test_every_link_inside_the_site_works(self):
+        games = re.compile(r"^/(word-game|kit-repo|found-game|edugame-hub|edugame-kit|plans)/")
+        for (code, name), page in self.pages.items():
+            place = os.path.join(self.out, "" if code == "en" else code, name)
+            ids = set(re.findall(r'\bid="([^"]+)"', page))
+            for link in re.findall(r'(?:href|src)="([^"]+)"', page):
+                if re.match(r"https?:|//|mailto:", link) or games.match(link) or link.endswith("plans/"):
+                    continue
+                path, _, part = link.partition("#")
+                if not path:
+                    self.assertIn(part, ids, (code, name))
+                    continue
+                full = os.path.normpath(os.path.join(place, path))
+                self.assertTrue(os.path.isfile(os.path.join(full, "index.html") if os.path.isdir(full) else full),
+                                (code, name, link))
+
+    def test_both_languages_have_the_same_pages(self):
+        """The French pages have the same parts and links as the English ones, in the same order (bold words apart)."""
+        folder = os.path.join(ROOT, "pages")
+        self.assertEqual(sorted(os.listdir(os.path.join(folder, "en"))), sorted(os.listdir(os.path.join(folder, "fr"))))
+        shape = {}
+        for code in ("en", "fr"):
+            for name in ("offline", "make", "about"):
+                with open(os.path.join(folder, code, name + ".html"), encoding="utf-8") as f:
+                    text = f.read()
+                shape[code, name] = re.findall(r"<(?!/|b>)(\w+)|href=\"([^\"]+)\"|(\{\w+\})|(<!-- \w+)", text)
+        for name in ("offline", "make", "about"):
+            self.assertEqual(shape["en", name], shape["fr", name], name)
+
+    def test_downloads_come_from_the_release(self):
+        page, fr = self.pages["en", "offline"], self.pages["fr", "offline"]
+        base = "https://github.com/togetherings-org/word-game/releases/download/v1.1.0/"
+        self.assertIn('href="%sword-game-all-languages-1.1.0.zip"' % base, page)
+        self.assertIn('href="%sword-game-standalone-1.1.0.zip"' % base, page)
+        self.assertIn("2.0 MB", page)
+        self.assertIn("2,0&nbsp;Mo", fr)
+        self.assertNotIn("icons.zip", page)
+        self.assertIn("Download coming soon", page)                  # found-game has no release
+        self.assertNotIn("Map {nothing}", page)                      # a Server Game isn't in the list
+        # Kiwix is "coming soon" until a game's release has a Kiwix file.
+        self.assertIn("Coming soon", page)
+        self.assertNotIn('id="kiwix"', page)
+        self.assertNotIn("<!--", re.sub(r"<!-- Visits.*?-->", "", page))
+        files = {"a-1.0.zip": 5, "a-1.0-icons.zip": 1, "a_1.0.zim": 9}
+        found = build_hub.release_files(files, "https://x/", "a")
+        self.assertEqual({k: v["url"] for k, v in found.items()}, {"zip": "https://x/a-1.0.zip", "zim": "https://x/a_1.0.zim"})
+
+    def test_the_roadmaps_menu_and_footer(self):
+        with open(os.path.join(self.out, "shared.json"), encoding="utf-8") as f:
+            plans = json.load(f)["plans"]
+        self.assertIn('<a href="/plans/" aria-current="page">Plans</a>', plans["menu"])
+        self.assertIn('href="/make/"', plans["menu"])
+        self.assertIn('href="/site.css"', plans["head"])
+        self.assertIn("goatcounter.com/count", plans["head"])
+        self.assertIn('id="gc-views"', plans["footer"])
+        self.assertNotRegex("".join(plans.values()), r'(?:href|src)="(?!/|https:)')   # works from any address
+
+    def test_long_descriptions_are_cut_between_words(self):
+        self.assertEqual(build_hub.in_short("Find places. More."), "Find places.")
+        short = build_hub.in_short("word " * 40)
+        self.assertLess(len(short), 97)
+        self.assertTrue(short.endswith("word…"))
 
     def test_words_come_from_the_lang_files(self):
         self.assertIn("Word game", self.en)
@@ -119,6 +201,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn('href="/word-game/"', self.en)          # its own site
         self.assertIn('href="/word-game/?lang=fr"', self.fr)
         self.assertIn('https://github.com/togetherings-org/word-game/releases/latest', self.en)
+        self.assertIn('<p class="needs">Needs Edugame Hub</p>', self.en)
         self.assertNotIn("/map-game/", self.en)                # a Server Game has no site
         self.assertNotIn("map-game/releases", self.en)         # and no release yet
         self.assertIn('href="#g-word-game"', self.en)          # try next
@@ -129,13 +212,6 @@ class BuildTest(unittest.TestCase):
     def test_languages_listed_once_each(self):
         self.assertIn("English, Français", self.en)
         self.assertNotIn("English, English", self.en)
-
-    def test_empty_shelves_and_unused_themes_are_left_out(self):
-        self.assertNotIn('id="s-game-music"', self.en)
-        self.assertIn('id="s-game-reading"', self.en)
-        self.assertNotIn('data-shelf="maths"', self.en)
-        self.assertIn('data-theme="our-world"', self.en)
-        self.assertNotIn('data-theme="money"', self.en)
 
     def test_json_ld(self):
         graph = ld_of(self.en)["@graph"]
@@ -154,7 +230,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(self.en.count("</script>"), self.en.count("<script"))      # ...so it can't end the block
         self.assertEqual(ld_of(self.fr)["@graph"][1]["name"], "Jeu de mots")
         self.assertEqual(word["author"]["name"], "Togetherings")
-        self.assertIn('>Togetherings</a>', self.en)
+        self.assertEqual(word["author"]["url"], "https://togetherings.org/")
 
     def test_other_files(self):
         data = json.load(open(os.path.join(self.out, "catalogue.json"), encoding="utf-8"))
@@ -163,7 +239,8 @@ class BuildTest(unittest.TestCase):
         sitemap = open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read()
         self.assertIn("<loc>https://faya.togetherings.org/fr/</loc>", sitemap)
         self.assertIn("<loc>https://faya.togetherings.org/word-game/</loc>", sitemap)
-        self.assertIn("goatcounter.com/count", self.en)
+        self.assertIn("<loc>https://faya.togetherings.org/fr/make/</loc>", sitemap)
+        self.assertEqual(sitemap.count("/plans/</loc>"), 1)
 
     def test_the_mark_is_on_the_site_and_in_the_tab(self):
         for name in ("togetherings.svg", "togetherings-square-512.png", "togetherings-small.svg"):
@@ -185,31 +262,33 @@ class BuildTest(unittest.TestCase):
             text = open(os.path.join(place, "index.html"), encoding="utf-8").read()
             self.assertIn('<html lang="%s" class="teal">' % code, text)
             self.assertNotRegex(text, r"\{\w+\}")
-            links = [u for u in re.findall(r'(?:href|src)="([^"]+)"', text) if not re.match(r"https?:|//", u)]
+            links = [u for u in re.findall(r'(?:href|src)="([^"]+)"', text.split("<main", 1)[1])
+                     if not re.match(r"https?:|//", u)]
             shown = {u.rsplit("/", 1)[1] for u in links if u.endswith((".svg", "-512.png"))}
             here = {n for n in os.listdir(os.path.join(ROOT, "site", "brand")) if n.endswith((".svg", "-512.png"))}
             self.assertEqual(shown, here, "the page shows every logo")
             for link in links:   # every file and page it links to is on the site
                 path = os.path.join(place, link)
                 self.assertTrue(os.path.isfile(os.path.join(path, "index.html") if link.endswith("/") else path), link)
-            self.assertEqual(len(re.findall('class="swatch"', text)), 9 + 9 + 3 + 2 * 13 * 2)
-        self.assertIn('<a href="brand/">', self.en)
+            self.assertEqual(len(re.findall('class="swatch"', text)), 9 + 9 + 3 + 6 + 3 * 13 * 2)
+        self.assertIn('<a href="brand/">Logos</a>', self.en)
         self.assertIn("/fr/brand/</loc>", open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read())
 
     def test_each_group_has_its_colours(self):
         self.assertIn('<html lang="en" class="plum">', self.en)
-        self.assertRegex(self.en, r'<section class="[^"]*navy" id="make"')
+        self.assertIn('<html lang="en" class="navy">', self.pages["en", "make"])
         page = open(os.path.join(self.out, "brand", "index.html"), encoding="utf-8").read()
         self.assertIn('<html lang="en" class="teal">', page)
-        order = [page.index("<h2>" + t) for t in ("The Togetherings logo", "The Faya Games logo", "The mascot")]
+        order = [page.index("<h2>" + t) for t in ("The Togetherings logo", "The Faya Games logo", "The mascot",
+                                                       "The Edugame logos")]
         self.assertEqual(order, sorted(order))
-        self.assertEqual(page.count('<table class="colours">'), 2)
+        self.assertEqual(page.count('<table class="colours">'), 3)
 
         def light(c):
             parts = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
             parts = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in parts]
             return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
-        for group in ("teal", "plum"):
+        for group in ("teal", "plum", "navy"):
             colours = build_hub.site_colours(group)
             for text, behind in (("ink", "bg"), ("ink", "card"), ("ink", "chip"), ("ink", "flash"), ("muted", "bg"),
                                  ("muted", "card"), ("link", "bg"), ("link", "card"), ("on-accent", "accent"),
@@ -219,18 +298,16 @@ class BuildTest(unittest.TestCase):
                     self.assertGreaterEqual((b + 0.05) / (a + 0.05), 4.5, (group, text, behind, mode))
 
     def test_footer_shows_this_pages_views(self):
-        self.assertIn('Source code on GitHub. <a href="brand/">Logo files</a> <span id="gc-views" style="display:none">Views for this page: '
-                      '<span class="gc-views-n"></span> &middot; <a href="https://togetherings.goatcounter.com/">'
-                      'stats by GoatCounter</a></span></p></footer>', self.en)
-        self.assertIn('Code source sur GitHub. <a href="brand/">Fichiers du logo</a> <span id="gc-views" style="display:none">Vues de cette page&nbsp;: '
-                      '<span class="gc-views-n"></span> &middot; <a href="https://togetherings.goatcounter.com/">'
-                      'statistiques par GoatCounter</a></span></p></footer>', self.fr)
-        for page in (self.en, self.fr):
+        self.assertIn('<p id="gc-views" style="display:none">Views for this page: <span class="gc-views-n"></span> &middot; '
+                      '<a href="https://togetherings.goatcounter.com/">Stats by GoatCounter</a></p>', self.en)
+        self.assertIn('<p id="gc-views" style="display:none">Vues de cette page&nbsp;: <span class="gc-views-n"></span> '
+                      '&middot; <a href="https://togetherings.goatcounter.com/">Statistiques par GoatCounter</a></p>', self.fr)
+        for page in self.pages.values():
             self.assertIn('base + "counter/" + encodeURIComponent(path) + ".json"', page)
             self.assertLess(page.index('id="gc-views"'), page.index('getElementById("gc-views")'))
 
     def test_no_placeholders_left(self):
-        for page in (self.en, self.fr):
+        for page in self.pages.values():
             leftover = set(re.findall(r"\{[a-z_]+\}", page)) - {"{name}", "{nothing}"}
             self.assertEqual(leftover, set())
 
@@ -266,6 +343,7 @@ class CheckTest(unittest.TestCase):
             for page in ("index.html", os.path.join("fr", "index.html")):
                 text = open(os.path.join(out, page), encoding="utf-8").read()
                 self.assertNotIn("goatcounter", text)
+                self.assertNotIn("gc-views", text)
 
     def test_bad_goatcounter_code(self):
         with tempfile.TemporaryDirectory() as tmp:

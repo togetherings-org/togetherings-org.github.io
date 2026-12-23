@@ -17,6 +17,8 @@
       "repo": "edugame-hub",
       "kind": "listing",
       "category": "tool",
+      "icon": "brand/edugame-hub.svg",
+      "color": "#1f4480",
       "title": {"en": "Edugame Hub", "fr": "Edugame Hub"},
       "subtitle": {"en": "Games page with scoreboards", "fr": "Page de jeux avec tableaux des scores"},
       "description": {
@@ -28,6 +30,7 @@
       "repo": "calibre-web",
       "kind": "listing",
       "category": "tool",
+      "kolibri": {"categories": ["reading_and_writing", "literature"], "activities": ["read", "listen"]},
       "title": {"en": "Calibre-Web with Talking Pages", "fr": "Calibre-Web avec Talking Pages"},
       "subtitle": {"en": "E-book library for a server", "fr": "Bibliothèque de livres pour un serveur"},
       "description": {
@@ -51,6 +54,8 @@
       "repo": "edugame-kit",
       "kind": "listing",
       "category": "make",
+      "icon": "brand/edugame-kit.svg",
+      "color": "#1f4480",
       "title": {"en": "Edugame Kit", "fr": "Edugame Kit"},
       "description": {
         "en": "Make a learning game once and play it in Kolibri, Moodle, RACHEL, Sugarizer, and Kiwix, with each learner's progress saved wherever they play.",
@@ -61,6 +66,8 @@
       "repo": "edugame-template",
       "kind": "listing",
       "category": "make",
+      "icon": "brand/edugame-template.svg",
+      "color": "#1f4480",
       "title": {"en": "Edugame Template", "fr": "Edugame Template"},
       "description": {
         "en": "A starting point for your own game that you can change and publish on GitHub without installing anything.",
