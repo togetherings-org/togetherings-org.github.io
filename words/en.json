@@ -20,6 +20,7 @@
   "source": "Source",
   "version": "Version {v}",
   "languages": "Languages",
+  "based_on": "Based on {name}",
   "whats_next": "What's next",
   "kind_scored": "Keeps scores",
   "kind_saved": "Saves your progress",
