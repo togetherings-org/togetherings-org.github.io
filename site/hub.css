@@ -20,7 +20,6 @@
 .list:has(details[open]) { align-items: start; }          /* an open card doesn't stretch the ones beside it */
 .item { position: relative; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c, var(--edge));
         border-radius: 12px; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .45rem; scroll-margin-top: 1rem; }
-.item.flash { background: var(--flash); }
 .item p { margin: 0; }
 .item .card-title { margin: 0; font-size: 1.15rem; line-height: 1.2; }
 .item .card-title a { color: inherit; text-decoration: none; }
@@ -36,6 +35,13 @@
 .actions summary::-webkit-details-marker { display: none; }
 .actions details p { margin: .45rem 0 0; }
 .needs { color: var(--muted); font-size: .92rem; }
+/* Opening Details finishes the description, where it was cut, and lists every language, so the short list goes.
+   A browser that can't tell shows all of it. */
+@supports selector(:has(a)) {
+  .item:has(details[open]) .langs { display: none; }
+  .item:not(:has(details[open])) .rest, .item:has(details[open]) .cut { display: none; }
+}
+@supports not selector(:has(a)) { .cut { display: none; } }
 /* On a phone each one is a tile: its icon, its name, and what it is, and the whole tile opens it. */
 @media (max-width: 40rem) {
   .list { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .75rem; }
@@ -46,7 +52,7 @@
   .item .card-title a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
   .item .card-title a:focus-visible::after { outline: 3px solid var(--accent); }
   .item.has-subject .subtitle { display: block; }
-  .subject, .short, .actions { display: none; }
+  .subject, .about, .actions { display: none; }
   .needs { text-align: center; font-size: .85rem; }
   .types button { padding: .35rem .75rem; }
   .tools input { flex-basis: 100%; }

@@ -5,7 +5,7 @@
    for what's about everything Togetherings makes, plum for the games, and navy for Edugame, what others build with. The
    brand page's tables of colours are read from here (site_colours in tools/build_hub.py): keep each group to one block
    for light and one for dark. */
-:root { --bg: #eef2f6; --card: #ffffff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; --flash: #fff3c4; }
+:root { --bg: #eef2f6; --card: #ffffff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; }
 .teal { --head: #0f5257; --on-head: #ffffff; --accent: #0f5e64; --on-accent: #ffffff; --link: #0f5e64; --chip: #dcebeb;
         --edge: #0f5257; }
 .plum { --head: #66295a; --on-head: #ffffff; --accent: #7a346c; --on-accent: #ffffff; --link: #7a346c; --chip: #f0e3ec;
@@ -13,7 +13,7 @@
 .navy { --head: #1f4480; --on-head: #ffffff; --accent: #2857a0; --on-accent: #ffffff; --link: #2857a0; --chip: #e0e9f7;
         --edge: #1f4480; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; --flash: #3d3518; }
+  :root { --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; }
   .teal { --head: #0f5257; --on-head: #e9edf1; --accent: #8fd3cf; --on-accent: #12171d; --link: #8fd3cf; --chip: #263839;
           --edge: #2a7f85; }
   .plum { --head: #66295a; --on-head: #e9edf1; --accent: #e3a8d3; --on-accent: #12171d; --link: #e3a8d3; --chip: #392a36;

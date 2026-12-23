@@ -84,14 +84,4 @@
   });
   // A browser may put back what was chosen before the page was left.
   window.addEventListener("pageshow", update);
-
-  // "Try next" links: if the game is hidden, show everything first.
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest && e.target.closest('a[href^="#g-"]');
-    var target = link && document.getElementById(link.getAttribute("href").slice(1));
-    if (!target) return;
-    if (target.hidden) showEverything();
-    all(".item.flash").forEach(function (c) { c.classList.remove("flash"); });
-    target.classList.add("flash");
-  });
 })();
