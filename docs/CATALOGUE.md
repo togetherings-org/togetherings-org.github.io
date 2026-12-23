@@ -21,8 +21,7 @@ is made from.
   "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]},
   "themes": ["computers"],
   "players": "solo",
-  "minutes": 10,
-  "try_next": ["lit"]
+  "minutes": 10
 }
 ```
 
@@ -33,7 +32,6 @@ is made from.
 | `themes` | Themes that cross subjects, from `hub.json`: the search box finds them |
 | `players` | `solo`, `group`, or `both` |
 | `minutes` | Roughly how long one round or lesson takes |
-| `try_next` | Other games to try next (their name on the hub) |
 | `shelves` | Only when the subject worked out from Kolibri's categories is wrong: the shelves to use instead |
 | `listed` | `false` keeps it off the site for now |
 | `subtitle` | Only for a manifest with no `lang/` files (the hub's games): `{"en": "...", "fr": "..."}` |
@@ -65,12 +63,13 @@ the game's own pull request.
 |---|---|
 | `repo` | The repository, in the togetherings-org organization |
 | `manifest` | Where the manifest is, if not `edugame.json` at the top |
-| `id` | The name on the hub (for `try_next` and its address, `#g-<id>`), when it isn't the repository's name |
+| `id` | The name on the hub (its address, `#g-<id>`, and its row on the plans page), when it isn't the repository's name |
 | `kind` | `game` (the default: described by its manifest) or `listing` (described here) |
 | `category` | For a listing: `tool`, or `make` for "Make your own" |
 | `title`, `subtitle`, `description` | For a listing, in each language |
 | `icon`, `color` | For a listing: a picture on this site (`brand/edugame-hub.svg`), and its colour |
 | `release` | `false` to leave out the download link |
+| `plans` | `false` to leave out the "What's next" link to its row on the plans page, for something with no issues of its own |
 
 A game's manifest section wins over the same settings here.
 

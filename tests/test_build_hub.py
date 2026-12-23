@@ -78,7 +78,6 @@ class BuildTest(unittest.TestCase):
     def test_missing_manifest_is_left_out_with_a_note(self):
         self.assertEqual([i["id"] for i in self.items], ["word-game", "map-game", "kit-repo", "found-game"])
         self.assertTrue(any("later-game" in n for n in self.notes))
-        self.assertTrue(any("not-yet" in n for n in self.notes))
 
     def test_a_game_not_in_the_catalogue_is_found(self):
         found = [i for i in self.items if i["id"] == "found-game"][0]
@@ -125,7 +124,7 @@ class BuildTest(unittest.TestCase):
             place = os.path.join(self.out, "" if code == "en" else code, name)
             ids = set(re.findall(r'\bid="([^"]+)"', page))
             for link in re.findall(r'(?:href|src)="([^"]+)"', page):
-                if re.match(r"https?:|//|mailto:", link) or games.match(link) or link.endswith("plans/"):
+                if re.match(r"https?:|//|mailto:", link) or games.match(link) or re.search(r"plans/(#[\w-]+)?$", link):
                     continue
                 path, _, part = link.partition("#")
                 if not path:
@@ -178,6 +177,13 @@ class BuildTest(unittest.TestCase):
 
     def test_long_descriptions_are_cut_between_words(self):
         self.assertEqual(build_hub.in_short("Find places. More."), "Find places.")
+        # A card has each word of the description once: opening Details shows the rest in place of the "…".
+        self.assertEqual(build_hub.about_text("Find <places>."), '<p class="about">Find &lt;places&gt;.</p>')
+        self.assertEqual(build_hub.about_text("Find places. More."),
+                         '<p class="about">Find places.<span class="rest"> More.</span></p>')
+        long = build_hub.about_text("word " * 40 + "end.")
+        self.assertRegex(long, r'^<p class="about">(word )+word<span class="cut">…</span><span class="rest"> word.* end\.</span></p>$')
+        self.assertEqual(long.count("word"), 40)
         short = build_hub.in_short("word " * 40)
         self.assertLess(len(short), 97)
         self.assertTrue(short.endswith("word…"))
@@ -195,7 +201,7 @@ class BuildTest(unittest.TestCase):
         word = self.items[0]
         self.assertEqual(word["subtitle"]["fr"], "Jeu de mots")
         self.assertEqual(word["minutes"], 5)
-        self.assertEqual(word["try_next"], ["map-game"])
+        self.assertNotIn("try_next", word)                     # an old setting: allowed, and not used
 
     def test_links(self):
         self.assertIn('href="/word-game/"', self.en)          # its own site
@@ -204,7 +210,9 @@ class BuildTest(unittest.TestCase):
         self.assertIn('<p class="needs">Needs Edugame Hub</p>', self.en)
         self.assertNotIn("/map-game/", self.en)                # a Server Game has no site
         self.assertNotIn("map-game/releases", self.en)         # and no release yet
-        self.assertIn('href="#g-word-game"', self.en)          # try next
+        self.assertNotIn("Try next", self.en)
+        self.assertIn('<a href="plans/#word-game">What&#x27;s next</a>', self.en)
+        self.assertIn('<a href="../plans/#word-game" hreflang="en">La suite (en anglais)</a>', self.fr)
         self.assertIn('href="../hub.css"', self.fr)
         self.assertIn('src="../icons/word-game.svg"', self.fr)
         self.assertTrue(os.path.exists(os.path.join(self.out, "icons", "word-game.svg")))
@@ -270,7 +278,7 @@ class BuildTest(unittest.TestCase):
             for link in links:   # every file and page it links to is on the site
                 path = os.path.join(place, link)
                 self.assertTrue(os.path.isfile(os.path.join(path, "index.html") if link.endswith("/") else path), link)
-            self.assertEqual(len(re.findall('class="swatch"', text)), 9 + 9 + 3 + 6 + 3 * 13 * 2)
+            self.assertEqual(len(re.findall('class="swatch"', text)), 9 + 9 + 3 + 6 + 3 * 12 * 2)
         self.assertIn('<a href="brand/">Logos</a>', self.en)
         self.assertIn("/fr/brand/</loc>", open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read())
 
@@ -290,7 +298,7 @@ class BuildTest(unittest.TestCase):
             return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
         for group in ("teal", "plum", "navy"):
             colours = build_hub.site_colours(group)
-            for text, behind in (("ink", "bg"), ("ink", "card"), ("ink", "chip"), ("ink", "flash"), ("muted", "bg"),
+            for text, behind in (("ink", "bg"), ("ink", "card"), ("ink", "chip"), ("muted", "bg"),
                                  ("muted", "card"), ("link", "bg"), ("link", "card"), ("on-accent", "accent"),
                                  ("on-head", "head")):
                 for mode in (0, 1):

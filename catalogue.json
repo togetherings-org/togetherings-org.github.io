@@ -37,7 +37,8 @@
         "en": "An e-book library for your own server, a version of Calibre-Web that turns e-books and their narration into read-along books with Talking Pages.",
         "fr": "Une bibliothèque de livres numériques pour votre propre serveur, une version de Calibre-Web qui fait de livres et de leur lecture enregistrée des livres lus à voix haute avec Talking Pages."
       },
-      "release": false
+      "release": false,
+      "plans": false
     },
     {
       "repo": "timetables",
@@ -87,7 +88,8 @@
         "en": "A starting point for your own game that you can change and publish on GitHub without installing anything.",
         "fr": "Un point de départ pour votre propre jeu, à modifier et publier sur GitHub sans rien installer."
       },
-      "release": false
+      "release": false,
+      "plans": false
     }
   ]
 }
