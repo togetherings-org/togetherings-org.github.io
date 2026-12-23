@@ -217,6 +217,22 @@ class BuildTest(unittest.TestCase):
         self.assertIn('src="../icons/word-game.svg"', self.fr)
         self.assertTrue(os.path.exists(os.path.join(self.out, "icons", "word-game.svg")))
 
+    def test_what_a_listing_is_based_on(self):
+        hub, words = build_hub.load_json(os.path.join(ROOT, "hub.json")), build_hub.load_words("fr")
+        entry = {"repo": "ours", "kind": "listing", "category": "tool", "title": {"en": "Ours"}, "icon": "others/calibre-web.png",
+                 "based_on": {"name": "Theirs", "url": "https://example.org/theirs"}, "release": False}
+        self.assertEqual(build_hub.check_entry(entry, hub, "x"), [])
+        item = build_hub.load_item(entry, hub, build_hub.LocalSource(REPOS), None)
+        self.assertIn('<a href="https://example.org/theirs">Basé sur Theirs</a>', build_hub.card(item, "fr", words, hub, "../"))
+        self.assertIn("based_on must be", build_hub.check_entry(dict(entry, based_on="Theirs"), hub, "x")[0])
+        self.assertTrue(os.path.isfile(os.path.join(self.out, "others", "calibre-web.png")))
+        self.assertFalse(os.path.exists(os.path.join(self.out, "others", "README.md")))      # only the pictures
+        # Every picture there says whose it is.
+        with open(os.path.join(ROOT, "site", "others", "README.md"), encoding="utf-8") as f:
+            credits = f.read()
+        for name in os.listdir(os.path.join(self.out, "others")):
+            self.assertIn("`%s`" % name, credits)
+
     def test_languages_listed_once_each(self):
         self.assertIn("English, Français", self.en)
         self.assertNotIn("English, English", self.en)

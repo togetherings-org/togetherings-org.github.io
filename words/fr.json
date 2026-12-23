@@ -20,6 +20,7 @@
   "source": "Code source",
   "version": "Version {v}",
   "languages": "Langues",
+  "based_on": "Basé sur {name}",
   "whats_next": "La suite (en anglais)",
   "kind_scored": "Garde les scores",
   "kind_saved": "Enregistre votre progression",

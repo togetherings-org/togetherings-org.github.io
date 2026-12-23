@@ -68,6 +68,7 @@ the game's own pull request.
 | `category` | For a listing: `tool`, or `make` for "Make your own" |
 | `title`, `subtitle`, `description` | For a listing, in each language |
 | `icon`, `color` | For a listing: a picture on this site (`brand/edugame-hub.svg`) or on the project's own site under it (`timetables/icon.svg`), and its colour |
+| `based_on` | For our version of someone else's project: its name and address, for a "Based on" link |
 | `release` | `false` to leave out the download link |
 | `plans` | `false` to leave out the "What's next" link to its row on the plans page, for something with no issues of its own |
 

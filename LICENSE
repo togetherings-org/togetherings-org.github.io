@@ -25,3 +25,6 @@ SOFTWARE.
 The MIT licence above covers the code and the words. It does NOT cover the
 logos and the mascot in site/brand/: you may use them to link to the projects
 or write about them, but not as the logo of something else.
+
+It doesn't cover the pictures in site/others/ either. They belong to other
+projects, and site/others/README.md says whose each one is.

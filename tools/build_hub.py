@@ -70,7 +70,8 @@ KINDS = ("game", "listing", "kit")
 # What each thing is: hub.json's "categories" (lesson, game, tool), and "make" for things to make your own games with.
 MAKE = "make"
 ENTRY_KEYS = {"repo", "id", "manifest", "kind", "category", "shelves", "themes", "subtitle", "kolibri", "players",
-              "minutes", "try_next", "title", "description", "release", "listed", "icon", "color", "plans"}
+              "minutes", "try_next", "title", "description", "release", "listed", "icon", "color", "plans",
+              "based_on"}
 # What a manifest's "catalogue" section may set (the rest comes from the manifest itself). "try_next" is from before the
 # site was one page of small cards: older manifests may still have it, and nothing uses it.
 MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "minutes", "try_next",
@@ -219,6 +220,8 @@ def check_entry(entry, hub, where):
         problems.append("%s: players must be one of %s." % (where, ", ".join(PLAYERS)))
     if "minutes" in entry and not (isinstance(entry["minutes"], int) and 0 < entry["minutes"] < 600):
         problems.append("%s: minutes must be a whole number of minutes." % where)
+    if "based_on" in entry and (not isinstance(entry["based_on"], dict) or set(entry["based_on"]) != {"name", "url"}):
+        problems.append('%s: based_on must be like {"name": "...", "url": "https://..."}.' % where)
     for key in ("subtitle", "title", "description"):
         if key in entry and not isinstance(entry[key], dict):
             problems.append('%s: %s must be like {"en": "...", "fr": "..."}.' % (where, key))
@@ -304,7 +307,7 @@ def load_item(entry, hub, source, warn):
         item["title"] = {c: text_of(entry.get("title"), c) for c in hub["languages"]}
         item["description"] = {c: text_of(entry.get("description"), c) for c in hub["languages"]}
         item["languages"] = []
-        for key in ("icon", "color"):        # a listing's icon is one of this site's own files, like brand/edugame-kit.svg
+        for key in ("icon", "color", "based_on"):        # a listing's icon is one of this site's own files, like brand/edugame-kit.svg
             if key in entry:
                 item[key] = entry[key]
         # A kit or tool with its own site (docs, an example) has it at /<repo>/ too.
@@ -495,6 +498,8 @@ def card(item, code, words, hub, root):
     links = ['<a href="%s">%s</a>' % (esc(item["repo_url"]), esc(words["source"]))]
     if item.get("download"):
         links.insert(0, '<a href="%s">%s</a>' % (esc(item["download"]), esc(words["download"])))
+    if item.get("based_on"):             # someone else's project that this is a version of
+        links.append('<a href="%s">%s</a>' % (esc(item["based_on"]["url"]), esc(fill(words["based_on"], name=item["based_on"]["name"]))))
     if item.get("plans"):
         links.append('<a href="%s"%s>%s</a>' % (esc(item["plans"].replace(hub["url"], root, 1)),
                                                 '' if code == "en" else ' hreflang="en"', esc(words["whats_next"])))
@@ -976,6 +981,8 @@ def build(out_dir, source, goatcounter=None, warn=None, catalogue=None):
         shutil.copy(os.path.join(ROOT, "site", name), os.path.join(out_dir, name))
     # The logos, at /brand/ for this site and for anything that links to it there.
     write_brand(out_dir, hub, goatcounter)
+    # Icons of the projects that ours are versions of (site/others/README.md says whose they are).
+    shutil.copytree(os.path.join(ROOT, "site", "others"), os.path.join(out_dir, "others"), ignore=shutil.ignore_patterns("*.md"))
     for code in hub["languages"]:
         folder = out_dir if code == "en" else os.path.join(out_dir, code)
         os.makedirs(folder, exist_ok=True)
