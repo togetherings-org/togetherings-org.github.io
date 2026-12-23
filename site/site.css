@@ -30,8 +30,9 @@ a { color: var(--link); }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-/* The menu: the same on every page, in the page's own colour. Without JavaScript its links are all shown. */
-.menu { background: var(--head); color: var(--on-head); border-bottom: 1px solid rgba(255, 255, 255, .25); }
+/* The menu: the same on every page, in the page's own colour, with no line under it, so it and the header are one.
+   Without JavaScript its links are all shown. */
+.menu { background: var(--head); color: var(--on-head); }
 .menu .wrap { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; }
 .menu a { color: inherit; text-decoration: none; }
 .menu a:hover { text-decoration: underline; }

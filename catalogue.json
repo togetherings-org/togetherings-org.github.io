@@ -51,6 +51,20 @@
       }
     },
     {
+      "repo": "faya-spot",
+      "kind": "listing",
+      "category": "tool",
+      "icon": "brand/faya-mascot-rounded.svg",
+      "color": "#f59e0b",
+      "title": {"en": "Faya Spot", "fr": "Faya Spot"},
+      "subtitle": {"en": "Games and books over Wi-Fi", "fr": "Jeux et livres par Wi-Fi"},
+      "description": {
+        "en": "Turns an Internet-in-a-Box into a Faya Spot: a small computer that shares games, books, and lessons over its own Wi-Fi, with no internet needed.",
+        "fr": "Transforme un Internet-in-a-Box en Faya Spot : un petit ordinateur qui partage des jeux, des livres et des leçons par son propre Wi-Fi, sans Internet."
+      },
+      "release": false
+    },
+    {
       "repo": "edugame-kit",
       "kind": "listing",
       "category": "make",
