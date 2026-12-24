@@ -5,10 +5,13 @@
    for what's about everything Togetherings makes, plum for the games, navy for Edugame, what others build with, and sun
    for Faya Spot (the same colours as faya.spot). The
    brand page's tables of colours are read from here (site_colours in tools/build_hub.py): keep each group to one block
-   for light and one for dark. */
-:root { --bg: #eef2f6; --card: #ffffff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; }
+   for light and one for dark. Teal has its own background in light, a pale tint of its header (also on togetherings.org).
+
+   Dark colours go only in dark @media rules like the one below, never inside another rule: the theme chooser in the
+   footer turns them on or off (THEME_SCRIPT in tools/build_hub.py). */
+:root { color-scheme: light; --bg: #eef2f6; --card: #ffffff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; }
 .teal { --head: #0f5257; --on-head: #ffffff; --accent: #0f5e64; --on-accent: #ffffff; --link: #0f5e64; --chip: #dcebeb;
-        --edge: #0f5257; }
+        --edge: #0f5257; --bg: #f3f9f8; }
 .plum { --head: #66295a; --on-head: #ffffff; --accent: #7a346c; --on-accent: #ffffff; --link: #7a346c; --chip: #f0e3ec;
         --edge: #66295a; }
 .navy { --head: #1f4480; --on-head: #ffffff; --accent: #2857a0; --on-accent: #ffffff; --link: #2857a0; --chip: #e0e9f7;
@@ -16,9 +19,9 @@
 .sun { --head: #ffb020; --on-head: #3a0f06; --accent: #8f2308; --on-accent: #ffffff; --link: #8f2308; --chip: #ffecc7;
        --edge: #ffb020; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; }
+  :root { color-scheme: dark; --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; }
   .teal { --head: #0f5257; --on-head: #e9edf1; --accent: #8fd3cf; --on-accent: #12171d; --link: #8fd3cf; --chip: #263839;
-          --edge: #2a7f85; }
+          --edge: #2a7f85; --bg: #12171d; }
   .plum { --head: #66295a; --on-head: #e9edf1; --accent: #e3a8d3; --on-accent: #12171d; --link: #e3a8d3; --chip: #392a36;
           --edge: #a0508a; }
   .navy { --head: #1f4480; --on-head: #e9edf1; --accent: #a5c4f4; --on-accent: #12171d; --link: #a5c4f4; --chip: #26344b;
@@ -78,3 +81,10 @@ a { color: var(--link); }
 /* The footer: the same on every page. */
 .foot { margin-top: 2.5rem; border-top: 1px solid var(--line); padding: 1.3rem 0 2rem; color: var(--muted); }
 .foot p { margin: .3rem 0; }
+/* The theme chooser: at the right of the first line (whichever that is: the views only show once they're counted), or a
+   line of its own above the others on a phone. */
+.foot .theme { float: right; margin: -.3rem 0 0 2rem; }
+@media (max-width: 40rem) { .foot .theme { float: none; margin: 0 0 .5rem; } }
+.foot select { font: inherit; padding: .25rem .5rem; margin-left: .3rem; border: 1px solid var(--muted); border-radius: 8px;
+               background: var(--card); color: var(--ink); }
+.foot select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
