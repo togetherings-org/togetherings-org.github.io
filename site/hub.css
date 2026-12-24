@@ -125,7 +125,8 @@
 .brand .all { margin-top: 1.5rem; }
 
 /* The colours used on the site: a table for each group, light and dark. */
-.colours { border-collapse: collapse; margin: .75rem 0; background: var(--card); }
+.colours { border-collapse: collapse; margin: .75rem 0 1.1rem; background: var(--card); }
+.brand .fold { max-width: 44rem; margin: 1.2rem 0 0; }
 .colours th, .colours td { border: 1px solid var(--line); padding: .4rem .7rem; text-align: left; }
 .colours tbody th { font-weight: normal; }
 .colours .swatch { display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 6px; border-color: var(--muted);

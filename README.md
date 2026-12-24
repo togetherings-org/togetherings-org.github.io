@@ -22,7 +22,7 @@ in step with the games:
 | `words/en.json`, `words/fr.json` | The words of the menu, the footer, the front page, and the brand page |
 | `pages/en/`, `pages/fr/` | The Use offline, Make your own, and About pages. The French ones keep the same parts and links, in the same order (a test checks). `{name}`, `{email}`, and so on come from `hub.json` |
 | `site/` | The styles and script: `site.css` is what every page and the roadmap share (colours, menu, header, footer), and `hub.css` the rest |
-| `site/brand/` | The logos of Togetherings, Faya Games and its mascot, and Edugame, on the site at `/brand/` for anything that links to them, with a page about them and a zip (`write_brand` in the build): which file to use is in its [README](site/brand/README.md) |
+| `site/brand/` | The logos of Togetherings, Faya Games, Faya Spot, and Edugame, on the site at `/brand/` for anything that links to them, with a page about them and a zip (`write_brand` in the build): which file to use is in its [README](site/brand/README.md) |
 | `tools/build_hub.py` | The build (Python, standard library only) |
 
 Everything else comes from each game's repository when the site is built: the title, description, and subtitle in
