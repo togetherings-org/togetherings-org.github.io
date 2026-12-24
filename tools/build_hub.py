@@ -835,29 +835,28 @@ def shared_parts(hub, goatcounter):
 
 BRAND_ZIP = "togetherings-brand.zip"
 # The brand page's sections: the words' key, its colours in site.css (a class), the versions (the file's name, which is an
-# .svg and a -512.png, its words, and its size on the page), and whether to show the site's colours in a table
-# (SITE_COLOURS). A version named -clear has no background: the page shows it on the group's colour.
+# .svg and a -512.png, its words, and its size on the page). The site's colours for each (SITE_COLOURS)
+# are in a folded table. A version named -clear has no background: the page shows it on the group's colour.
 BRAND_SETS = (
     ("brand_maker", "teal", (("togetherings", "brand_rounded", 128), ("togetherings-square", "brand_square", 128),
                              ("togetherings-small", "brand_small", 64),
-                             ("togetherings-small-square", "brand_small_square", 64)), True),
+                             ("togetherings-small-square", "brand_small_square", 64))),
     ("brand_suite", "plum", (("faya-games", "brand_main", 128), ("faya-games-square", "brand_main_square", 128),
                              ("faya-games-clear", "brand_clear", 112),
                              ("faya-games-small", "brand_plain", 64),
                              ("faya-games-small-square", "brand_plain_square", 64),
                              ("faya-games-tiles", "brand_tiles", 128),
                              ("faya-games-tiles-square", "brand_tiles_square", 128),
-                             ("faya-games-tiles-clear", "brand_tiles_clear", 112)), True),
-    ("brand_mascot", "plum", (("faya-mascot", "brand_mascot_alone", 128),
-                              ("faya-mascot-circle", "brand_mascot_circle", 128),
-                              ("faya-mascot-rounded", "brand_mascot_rounded", 128),
-                              ("faya-mascot-square", "brand_mascot_square", 128)), False),
+                             ("faya-games-tiles-clear", "brand_tiles_clear", 112))),
+    ("brand_spot", "sun", (("faya-mascot", "brand_mascot_alone", 128), ("faya-mascot-circle", "brand_mascot_circle", 128),
+                           ("faya-mascot-rounded", "brand_mascot_rounded", 128),
+                           ("faya-mascot-square", "brand_mascot_square", 128))),
     ("brand_edugame", "navy", (("edugame", "brand_edugame_logo", 128), ("edugame-square", "brand_edugame_square", 128),
                                ("edugame-clear", "brand_edugame_clear", 112),
                                ("edugame-template", "brand_template", 128),
                                ("edugame-template-square", "brand_template_square", 128),
                                ("edugame-kit", "brand_kit", 128), ("edugame-kit-square", "brand_kit_square", 128),
-                               ("edugame-hub", "brand_hub", 128), ("edugame-hub-square", "brand_hub_square", 128)), True),
+                               ("edugame-hub", "brand_hub", 128), ("edugame-hub-square", "brand_hub_square", 128))),
 )
 # What each of the site's colours is for (words: "colour_head" and so on), in the tables' order.
 SITE_COLOURS = ("head", "on-head", "bg", "card", "edge", "ink", "muted", "line", "link", "accent", "on-accent", "chip")
@@ -889,7 +888,7 @@ def brand_colours(folder, names):
 
 
 def brand_page(code, hub, words, goatcounter, colours):
-    """/brand/ (and /fr/brand/): the logos' files (the maker, the suite, its mascot, and Edugame) and colours,
+    """/brand/ (and /fr/brand/): the logos' files (the maker, the suite, Faya Spot, and Edugame) and colours,
     which to use, and one zip of them all."""
     root = "../" if code == "en" else "../../"
     fill = lambda key: esc(words[key]).replace("{maker}", esc(hub["maker"])).replace("{name}", esc(hub["name"]))
@@ -901,21 +900,22 @@ def brand_page(code, hub, words, goatcounter, colours):
             t=esc(words[key]), u=esc(words[key + "_use"]), svg=esc(words["brand_svg"]), png=esc(words["brand_png"])))
     sections = []
     swatch = lambda c: '<span class="swatch" style="background:%s"></span><code>%s</code>' % (c, c)
-    for key, group, versions, table in BRAND_SETS:
+    for key, group, versions in BRAND_SETS:
         sections.append('<section class="%s">' % group)
         sections.append('<h2>%s</h2>\n<p>%s</p>\n<ul class="cards">\n%s\n</ul>'
                         % (fill(key), fill(key + "_what"), "\n".join(card_of(*v) for v in versions)))
         sections.append('<h3>%s</h3>\n<p>%s</p>\n<ul class="swatches">\n%s\n</ul>' % (
             esc(words["brand_colours"]), esc(words[key + "_colours"]),
             "\n".join("<li>%s</li>" % swatch(c) for c in colours[key])))
-        sections.append('<h3>%s</h3>\n<p>%s</p>' % (esc(words["brand_site_colours"]), fill(key + "_site")))
-        if table:
-            rows = "\n".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>'
-                             % (esc(words["colour_" + role]), swatch(light), swatch(dark))
-                             for role, (light, dark) in site_colours(group).items())
-            sections.append('<table class="colours">\n<thead><tr><th scope="col">%s</th><th scope="col">%s</th>'
-                            '<th scope="col">%s</th></tr></thead>\n<tbody>\n%s\n</tbody>\n</table>'
-                            % (esc(words["colour_for"]), esc(words["colour_light"]), esc(words["colour_dark"]), rows))
+        rows = "\n".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>'
+                         % (esc(words["colour_" + role]), swatch(light), swatch(dark))
+                         for role, (light, dark) in site_colours(group).items())
+        # The tables are long, so each one is folded.
+        sections.append('<details class="fold">\n<summary>%s</summary>\n<p>%s</p>\n'
+                        '<table class="colours">\n<thead><tr><th scope="col">%s</th><th scope="col">%s</th>'
+                        '<th scope="col">%s</th></tr></thead>\n<tbody>\n%s\n</tbody>\n</table>\n</details>'
+                        % (esc(words["brand_site_colours"]), fill(key + "_site"), esc(words["colour_for"]),
+                           esc(words["colour_light"]), esc(words["colour_dark"]), rows))
         sections.append("</section>")
     title = fill("brand_title")
     header = ('<div class="title"><img src="%sbrand/togetherings.svg" alt="" width="88" height="88">\n<h1>%s</h1></div>\n'
@@ -929,7 +929,7 @@ def brand_page(code, hub, words, goatcounter, colours):
 <p><code>%s</code></p>
 </main>""" % (root, BRAND_ZIP, esc(words["brand_zip"]), esc(words["brand_rules"]), "\n".join(sections),
              esc(words["brand_linking"]), esc(words["brand_linking_how"]), esc(hub["url"] + "brand/faya-games.svg"))
-    return whole_page("brand", code, hub, words, goatcounter, html.unescape(title), html.unescape(fill("brand_intro")),
+    return whole_page("brand", code, hub, words, goatcounter, "%s: %s" % (hub["name"], html.unescape(title)), html.unescape(fill("brand_intro")),
                       header, main)
 
 
@@ -945,7 +945,7 @@ def write_brand(out_dir, hub, goatcounter):
             info.external_attr = 0o644 << 16
             with open(os.path.join(source, name), "rb") as f:
                 z.writestr(info, f.read(), zipfile.ZIP_DEFLATED)
-    colours = {key: brand_colours(source, [v[0] for v in versions]) for key, group, versions, table in BRAND_SETS}
+    colours = {key: brand_colours(source, [v[0] for v in versions]) for key, group, versions in BRAND_SETS}
     for code in hub["languages"]:
         place = folder if code == "en" else os.path.join(out_dir, code, "brand")
         os.makedirs(place, exist_ok=True)

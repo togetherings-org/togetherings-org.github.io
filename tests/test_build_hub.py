@@ -291,7 +291,8 @@ class BuildTest(unittest.TestCase):
             for link in links:   # every file and page it links to is on the site
                 path = os.path.join(place, link)
                 self.assertTrue(os.path.isfile(os.path.join(path, "index.html") if link.endswith("/") else path), link)
-            self.assertEqual(len(re.findall('class="swatch"', text)), 9 + 9 + 3 + 6 + 3 * 12 * 2)
+            self.assertEqual(len(re.findall('class="swatch"', text)), 9 + 9 + 3 + 6 + 4 * 12 * 2)
+            self.assertEqual(len(re.findall(r'<details class="fold">\n<summary>[^<]+</summary>\n<p>[^<]+</p>\n<table', text)), 4)
         self.assertIn('<a href="brand/">Logos</a>', self.en)
         self.assertIn("/fr/brand/</loc>", open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read())
 
@@ -300,16 +301,16 @@ class BuildTest(unittest.TestCase):
         self.assertIn('<html lang="en" class="navy">', self.pages["en", "make"])
         page = open(os.path.join(self.out, "brand", "index.html"), encoding="utf-8").read()
         self.assertIn('<html lang="en" class="teal">', page)
-        order = [page.index("<h2>" + t) for t in ("The Togetherings logo", "The Faya Games logo", "The mascot",
+        order = [page.index("<h2>" + t) for t in ("The Togetherings logo", "The Faya Games logo", "The Faya Spot logo",
                                                        "The Edugame logos")]
         self.assertEqual(order, sorted(order))
-        self.assertEqual(page.count('<table class="colours">'), 3)
+        self.assertEqual(page.count('<table class="colours">'), 4)
 
         def light(c):
             parts = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
             parts = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in parts]
             return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
-        for group in ("teal", "plum", "navy"):
+        for group in ("teal", "plum", "navy", "sun"):
             colours = build_hub.site_colours(group)
             for text, behind in (("ink", "bg"), ("ink", "card"), ("ink", "chip"), ("muted", "bg"),
                                  ("muted", "card"), ("link", "bg"), ("link", "card"), ("on-accent", "accent"),

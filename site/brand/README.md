@@ -1,7 +1,7 @@
 # The logos and colours
 
-The logos of **Togetherings**, who make Faya Games, of **Faya Games** and its mascot, and of **Edugame**, and the colours
-that go with them. Each game has an icon and a colour of its own.
+The logos of **Togetherings**, who make Faya Games, of **Faya Games**, of **Faya Spot**, and of **Edugame**, and the
+colours that go with them. Each game has an icon and a colour of its own.
 
 **What you may do with them:** use them to link to our projects or write about them, but not as the logo of something else.
 The MIT licence of this repository's code doesn't cover them.
@@ -38,12 +38,21 @@ Six people around a fire.
 | `faya-games-small`, `faya-games-small-square` | Small sizes (about 64 pixels and under): no symbols, and a bigger mascot |
 | `faya-games-tiles`, `faya-games-tiles-square` | Another version, with a big mascot and a book as well |
 | `faya-games-tiles-clear` | The same with no background: the front page's header |
-| `faya-mascot` | The mascot on its own, with nothing behind it |
-| `faya-mascot-circle`, `faya-mascot-rounded`, `faya-mascot-square` | The mascot on cream |
 | `favicon-32.png`, `apple-touch-icon.png` | This website's favicon (the mascot, with `faya-mascot.svg`) and phones' home screen icon (the main logo) |
 
 **Colours:** plum `#66295a` for the background and symbols, the squares `#4fc987`, `#f8695c`, `#4db8f0`, `#f3e04a`, and
 (tiles) `#b096f5`, cream `#fff8ef`, and the mascot `#f59e0b` with its face in `#6b1d0c`.
+
+## Faya Spot
+
+The friendly flame, who is also the mascot in the Faya Games logo (so the files are named `faya-mascot`).
+
+| File | Use it for |
+|---|---|
+| `faya-mascot` | On its own, with nothing behind it: plain backgrounds, light or dark |
+| `faya-mascot-circle`, `faya-mascot-rounded`, `faya-mascot-square` | On cream |
+
+**Colours:** the flame `#f59e0b`, its face `#6b1d0c`, and cream `#fff8ef`.
 
 ## Edugame
 
@@ -69,7 +78,8 @@ Each group has one colour, for its pages' headers, links, and buttons:
 | Colour | Group | Where |
 |---|---|---|
 | Teal `#0f5257` | Togetherings: what's about everything | The About page, the brand page, and the roadmap |
-| Plum `#66295a` | Faya Games: what Togetherings makes | The front page and Use offline |
+| Plum `#66295a` | Faya Games: what Togetherings makes | The front page |
+| Orange `#ffb020`, with dark red `#8f2308` | Faya Spot | Use offline, and the box's own page at faya.spot |
 | Navy `#1f4480` | Edugame: tools for others to build with (Edugame Kit, Hub, and Template) | Make your own |
 
 Each game and tool keeps its own colour for its icon, its card, and its own pages. The cards and text are the same
