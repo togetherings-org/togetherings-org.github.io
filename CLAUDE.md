@@ -12,6 +12,8 @@ describes the catalogue's fields.
   schools".
 - Every page has the same menu and footer (`menu` and `footer` in the build), and the roadmap in the plans repository uses
   them too, from `shared.json` and `site.css`: change them here only, and keep `site.css` to what they share.
+- Dark colours go only in `@media (prefers-color-scheme: dark)` rules at the top level of a stylesheet: the theme chooser
+  turns those on or off (`THEME_SCRIPT`), on the roadmap too. The `faya-theme` setting is the website's: games have their own.
 - `pages/en/` and `pages/fr/` keep the same parts and links in the same order (a test checks): change both together.
 - English and French only; never add another language to `words/` or `hub.json` without the owner's say-so.
 - Use existing standards (schema.org, Kolibri's le-utils labels) rather than inventing fields.

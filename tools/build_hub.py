@@ -619,6 +619,54 @@ MENU_SCRIPT = """<script>
 """
 
 
+# The theme: auto (the device's, as without JavaScript), light, or dark, kept in this browser. It turns the stylesheets' dark
+# rules on or off, so each colour is listed once. It comes first in the body: after every stylesheet, and before anything
+# shows, so a page never flashes the other theme. The chooser is in the footer.
+THEME_SCRIPT = """<script>
+  (function () {
+    var KEY = "faya-theme", dark = [];
+    function each(list, use) { Array.prototype.forEach.call(list || [], use); }
+    each(document.styleSheets, function (sheet) {
+      try {
+        each(sheet.cssRules, function (rule) {
+          if (rule.media && /prefers-color-scheme: *dark/.test(rule.media.mediaText)) dark.push([rule, rule.media.mediaText]);
+        });
+      } catch (e) { /* a stylesheet that can't be read keeps the device's theme */ }
+    });
+    function saved() {
+      try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; }
+    }
+    function show(theme) {
+      dark.forEach(function (d) { d[0].media.mediaText = theme === "dark" ? "all" : theme === "light" ? "not all" : d[1]; });
+    }
+    show(saved());
+    window.fayaTheme = function (select) {
+      function update() { select.value = saved(); if (!select.value) select.value = "auto"; show(select.value); }
+      update();
+      select.addEventListener("change", function () {
+        show(select.value);
+        try {
+          if (select.value === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, select.value);
+        } catch (e) { /* not kept, but this page still changes */ }
+      });
+      // Changed in another tab, or on the page someone came back from.
+      window.addEventListener("storage", update);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) update(); });
+    };
+  })();
+</script>
+"""
+
+
+def theme_chooser(words):
+    """The footer's list of themes. It only shows once its script runs."""
+    return ('<p class="theme" hidden><label for="theme">%s</label> <select id="theme" autocomplete="off">%s</select></p>\n' % (
+                esc(words["theme"]), "".join('<option value="%s">%s</option>' % (k, esc(words[w])) for k, w in (
+                    ("auto", "theme_auto"), ("light", "colour_light"), ("dark", "colour_dark")))),
+            '<script>\n  document.querySelector(".theme").hidden = false;\n'
+            '  fayaTheme(document.getElementById("theme"));\n</script>\n')
+
+
 def folder_of(name, code):
     """A page's folder on the site, from its top: "fr/make/"."""
     return ("" if code == "en" else code + "/") + dict((n, f) for n, f, group in PAGES)[name]
@@ -636,7 +684,7 @@ def menu(current, code, hub, words, root):
     if current != "plans":
         links += ['<li class="language"><a href="%s" hreflang="%s" lang="%s">%s</a></li>'
                   % (address(current, c), c, c, esc(load_words(c)["language_name"])) for c in hub["languages"] if c != code]
-    return ('<nav class="menu" aria-label="{label}"><div class="wrap">\n'
+    return THEME_SCRIPT + ('<nav class="menu" aria-label="{label}"><div class="wrap">\n'
             '<a class="home" href="{home}"><img src="{root}brand/faya-games-clear.svg" alt="" width="36" height="36">{name}</a>\n'
             '<button type="button" aria-expanded="false" aria-controls="menu-links" data-open="{open}" data-close="{close}">'
             '{open}</button>\n<ul id="menu-links">\n{links}\n</ul>\n</div></nav>\n').format(
@@ -645,13 +693,14 @@ def menu(current, code, hub, words, root):
 
 
 def footer(hub, words, goatcounter):
-    """The footer every page has: this page's views, then who makes the site, its code, and how to reach them."""
+    """The footer every page has: this page's views, who makes the site, its code, and how to reach them, then the theme."""
+    chooser, script = theme_chooser(words)
     maker = '<a href="%s">%s</a>' % (esc(hub["maker_url"]), esc(hub["maker"]))
     return ('<footer class="foot"><div class="wrap">\n%s<p>%s · <a href="https://github.com/%s">%s</a> · '
-            '<a href="%s">%s</a></p>\n</div></footer>\n%s') % (
+            '<a href="%s">%s</a></p>\n%s</div></footer>\n%s%s') % (
                 views(goatcounter, words) if goatcounter else "", esc(words["made_by"]).replace("{maker}", maker),
                 esc(hub["github"]), esc(words["source_code"]), esc(hub["feedback"]), esc(words["feedback"]),
-                VIEWS_SCRIPT if goatcounter else "")
+                chooser, script, VIEWS_SCRIPT if goatcounter else "")
 
 
 def whole_page(current, code, hub, words, goatcounter, title, about, header, main, head="", scripts=()):

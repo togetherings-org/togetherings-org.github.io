@@ -12,7 +12,7 @@ The website of **Faya Games**, every game, tool, and kit made by Togetherings: *
 | `/about/` | Who makes the games, how to help, and what people may do with our work |
 | `/brand/` | The logos and colours |
 
-They all have the same menu and footer. The lists of games are built from a catalogue, not written by hand, so they stay
+They all have the same menu and footer, with a theme chooser (auto, light, or dark) in the footer. The lists of games are built from a catalogue, not written by hand, so they stay
 in step with the games:
 
 | File | What it holds |

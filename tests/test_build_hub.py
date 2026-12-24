@@ -318,6 +318,30 @@ class BuildTest(unittest.TestCase):
                     a, b = sorted((light(colours[text][mode]), light(colours[behind][mode])))
                     self.assertGreaterEqual((b + 0.05) / (a + 0.05), 4.5, (group, text, behind, mode))
 
+    def test_every_page_has_the_theme_chooser(self):
+        for (code, name), page in self.pages.items():
+            self.assertEqual(page.count('id="theme"'), 1)
+            self.assertIn('<label for="theme">%s</label>' % {"en": "Theme", "fr": "Thème"}[code], page)
+            # The theme is set after the last stylesheet and before anything shows.
+            self.assertLess(page.rindex('rel="stylesheet"'), page.index("window.fayaTheme"))
+            self.assertLess(page.index("window.fayaTheme"), page.index('<nav class="menu"'))
+            self.assertLess(page.index('id="theme"'), page.index('fayaTheme(document'))
+        with open(os.path.join(self.out, "shared.json"), encoding="utf-8") as f:
+            plans = json.load(f)["plans"]
+        self.assertIn("window.fayaTheme", plans["menu"])
+        self.assertIn('id="theme"', plans["footer"])
+
+    def test_dark_colours_are_where_the_chooser_finds_them(self):
+        for name in ("site.css", "hub.css"):
+            with open(os.path.join(ROOT, "site", name), encoding="utf-8") as f:
+                css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S)
+            self.assertEqual(css.count("prefers-color-scheme"), css.count("\n@media (prefers-color-scheme: dark) {"), name)
+
+    def test_teal_has_its_own_background(self):
+        teal, plum = build_hub.site_colours("teal"), build_hub.site_colours("plum")
+        self.assertNotEqual(teal["bg"][0], plum["bg"][0])
+        self.assertEqual(teal["bg"][1], plum["bg"][1])
+
     def test_footer_shows_this_pages_views(self):
         self.assertIn('<p id="gc-views" style="display:none">Views for this page: <span class="gc-views-n"></span> &middot; '
                       '<a href="https://togetherings.goatcounter.com/">Stats by GoatCounter</a></p>', self.en)

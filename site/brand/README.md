@@ -72,8 +72,8 @@ Each group has one colour, for its pages' headers, links, and buttons:
 | Plum `#66295a` | Faya Games: what Togetherings makes | The front page and Use offline |
 | Navy `#1f4480` | Edugame: tools for others to build with (Edugame Kit, Hub, and Template) | Make your own |
 
-Each game and tool keeps its own colour for its icon, its card, and its own pages. The background, cards, and text are
-the same everywhere. The brand page shows every colour, for light and dark: they're set in `site.css`, and the page reads
+Each game and tool keeps its own colour for its icon, its card, and its own pages. The cards and text are the same
+everywhere, and so is the background, except that teal pages have a pale teal one (`#f3f9f8`) in the light theme. The brand page shows every colour, for light and dark: they're set in `site.css`, and the page reads
 them from there.
 
 ## Changing them
