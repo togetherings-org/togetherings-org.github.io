@@ -46,6 +46,20 @@ class RealFilesTest(unittest.TestCase):
             self.assertIn("repo", entry)
         self.assertEqual(problems, [])
 
+    def test_english_has_american_spelling(self):
+        british = re.compile(r"\b\w*(colour|licence|maths\b|centre|metre\b|favourite|behaviour|programme|catalogue|grey\b|"
+                             r"(organi|recogni|customi|speciali)s(e|ing|ation)|(label|travel|cancel)l(ed|ing))\w*", re.I)
+        words = [w for key, w in build_hub.load_json(os.path.join(ROOT, "words", "en.json")).items()]
+        hub = build_hub.load_json(os.path.join(ROOT, "hub.json"))
+        words += [c["en"] for group in ("categories", "shelves", "themes") for c in hub[group]]
+        for entry in build_hub.load_json(os.path.join(ROOT, "catalogue.json"))["entries"]:
+            words += [entry[key]["en"] for key in ("title", "subtitle", "description") if key in entry]
+        for name in os.listdir(os.path.join(ROOT, "pages", "en")):
+            with open(os.path.join(ROOT, "pages", "en", name), encoding="utf-8") as f:
+                words.append(re.sub(r"<[^>]+>|\{\w+\}", " ", f.read()))
+        for text in words:
+            self.assertNotRegex(text, british)
+
     def test_every_language_has_every_subtitle(self):
         hub = build_hub.load_json(os.path.join(ROOT, "hub.json"))
         for entry in build_hub.load_json(os.path.join(ROOT, "catalogue.json"))["entries"]:
