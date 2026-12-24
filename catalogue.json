@@ -70,6 +70,20 @@
       }
     },
     {
+      "repo": "bentopdf-offline",
+      "kind": "listing",
+      "category": "tool",
+      "icon": "others/bentopdf-offline.svg",
+      "color": "#6366f1",
+      "based_on": {"name": "BentoPDF", "url": "https://github.com/alam00000/bentopdf"},
+      "title": {"en": "BentoPDF offline", "fr": "BentoPDF hors ligne"},
+      "subtitle": {"en": "PDF tools for a server", "fr": "Outils PDF pour un serveur"},
+      "description": {
+        "en": "Merge, split, edit, sign, and fill in PDFs in a browser, from your own server, with no internet needed. Our own build of BentoPDF, not the official app.",
+        "fr": "Fusionnez, divisez, modifiez, signez et remplissez des PDF dans un navigateur, depuis votre propre serveur, sans Internet. Notre propre version de BentoPDF, et non l'application officielle."
+      }
+    },
+    {
       "repo": "faya-spot",
       "kind": "listing",
       "category": "tool",
