@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kolibri dark theme">
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="#1f2433" stroke="#6b78a8" stroke-width="2"/>
+  <path d="M35 8a13 13 0 1 0 12 18a11 11 0 0 1-12-18z" fill="#fbbf24"/>
+  <path d="M32 42c-6-5-14-6-23-5v15c9-1 17 0 23 4c6-4 14-5 23-4V37c-9-1-17 0-23 5z" fill="#e2e8f0"/>
+  <path d="M32 42v14" stroke="#1f2433" stroke-width="2.5"/>
+</svg>

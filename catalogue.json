@@ -27,6 +27,19 @@
       }
     },
     {
+      "repo": "kolibri-dark-theme",
+      "kind": "listing",
+      "category": "tool",
+      "icon": "others/kolibri-dark-theme.svg",
+      "color": "#6b78a8",
+      "title": {"en": "Kolibri dark theme", "fr": "Thème sombre pour Kolibri"},
+      "subtitle": {"en": "Plugin for a Kolibri server", "fr": "Module pour un serveur Kolibri"},
+      "description": {
+        "en": "A light, dark, or auto theme for Kolibri, chosen by each person and kept with their account. Made by Togetherings, not by the makers of Kolibri.",
+        "fr": "Un thème clair, sombre ou automatique pour Kolibri, choisi par chaque personne et gardé avec son compte. Créé par Togetherings, et non par les auteurs de Kolibri."
+      }
+    },
+    {
       "repo": "calibre-web",
       "kind": "listing",
       "category": "tool",
