@@ -693,14 +693,14 @@ def menu(current, code, hub, words, root):
 
 
 def footer(hub, words, goatcounter):
-    """The footer every page has: this page's views, who makes the site, its code, and how to reach them, then the theme."""
+    """The footer every page has: the theme, this page's views, then who makes the site, its code, and how to reach them."""
     chooser, script = theme_chooser(words)
     maker = '<a href="%s">%s</a>' % (esc(hub["maker_url"]), esc(hub["maker"]))
-    return ('<footer class="foot"><div class="wrap">\n%s<p>%s · <a href="https://github.com/%s">%s</a> · '
-            '<a href="%s">%s</a></p>\n%s</div></footer>\n%s%s') % (
-                views(goatcounter, words) if goatcounter else "", esc(words["made_by"]).replace("{maker}", maker),
+    return ('<footer class="foot"><div class="wrap">\n%s%s<p>%s · <a href="https://github.com/%s">%s</a> · '
+            '<a href="%s">%s</a></p>\n</div></footer>\n%s%s') % (
+                chooser, views(goatcounter, words) if goatcounter else "", esc(words["made_by"]).replace("{maker}", maker),
                 esc(hub["github"]), esc(words["source_code"]), esc(hub["feedback"]), esc(words["feedback"]),
-                chooser, script, VIEWS_SCRIPT if goatcounter else "")
+                script, VIEWS_SCRIPT if goatcounter else "")
 
 
 def whole_page(current, code, hub, words, goatcounter, title, about, header, main, head="", scripts=()):
