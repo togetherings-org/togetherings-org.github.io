@@ -47,10 +47,11 @@
       flakes.length = many;
       flakes.forEach(function (f) { if (f.y > tall + 8) f.y = Math.random() * tall; });
     }
-    // Half a screen of snow is ready above and below, and the canvas moves before the reader reaches its edge.
+    // Half a screen of snow is ready above and below, and the canvas moves before the reader reaches its edge. At the top
+    // of the page there's nothing above, so it goes all the way up.
     function place(always) {
       var want = Math.max(0, Math.round(window.pageYOffset - view / 2));
-      if (!always && Math.abs(want - top) < view / 4) return false;
+      if (!always && (want === top || (want > 0 && Math.abs(want - top) < view / 4))) return false;
       top = want; canvas.style.top = top + "px";
       return true;
     }
