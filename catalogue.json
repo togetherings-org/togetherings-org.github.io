@@ -31,7 +31,7 @@
       "kind": "listing",
       "category": "tool",
       "icon": "others/kolibri-dark-theme.svg",
-      "color": "#4368f5",
+      "color": "#ffcb00",
       "title": {"en": "Kolibri dark theme", "fr": "Thème sombre pour Kolibri"},
       "subtitle": {"en": "Plugin for a Kolibri server", "fr": "Module pour un serveur Kolibri"},
       "description": {
