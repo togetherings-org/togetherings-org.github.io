@@ -1,5 +1,30 @@
 <h2>Choisissez où jouer</h2>
+<section class="spot" id="faya-spot" aria-labelledby="spot-title">
+<div class="spot-words">
+<div class="spot-name"><img src="{root}brand/faya-mascot.svg" alt="" width="72" height="72"><h3 id="spot-title">Faya Spot</h3></div>
+<p class="big">Tout dans un seul boîtier, avec son propre Wi-Fi et sans Internet.</p>
+<p>Notre propre projet, construit sur Internet-in-a-Box. Il peut faire tourner Kolibri, Moodle, Kiwix et les modules de RACHEL, avec d'autres choses en plus.</p>
+<details><summary>Ce qu'il contient</summary>
+<ul>
+<li><b>Apprendre et jouer :</b> des leçons dans Kolibri, des jeux avec des tableaux des scores et des jeux à plusieurs, comme {server_games}.</li>
+<li><b>Lire et regarder :</b> des livres, des vidéos, Wikipédia, une encyclopédie médicale et un dictionnaire.</li>
+<li><b>Travailler ensemble :</b> des fichiers partagés, et des e-mails entre les personnes connectées au boîtier.</li>
+<li><b>Un seul compte :</b> connectez-vous avec Kolibri, et utilisez-le aussi pour les livres, les vidéos et les fichiers.</li>
+</ul></details>
+<p class="links"><a class="button" href="https://github.com/togetherings-org/faya-spot" hreflang="en">Voir comment il est fait</a> <a class="button quiet" href="/plans/#faya-spot" hreflang="en">La suite</a></p>
+</div>
+<div class="stack" role="img" aria-label="Faya Spot est construit sur Internet-in-a-Box, qui fait tourner Kolibri, Moodle, Kiwix et les modules de RACHEL.">
+<div class="layer top-layer"><b>Faya Spot ajoute</b><span>Jeux</span><span>Livres</span><span>Vidéos</span><span>Fichiers partagés</span><span>Un seul compte</span></div>
+<div class="layer"><b>Construit sur Internet-in-a-Box</b><span>Kolibri</span><span>Moodle</span><span>Kiwix</span><span>Modules RACHEL</span></div>
+<div class="layer base">Un petit ordinateur, comme un Raspberry Pi</div>
+</div>
+</section>
+
 <ul class="cards">
+<li class="card"><h3>HTML sur votre ordinateur</h3>
+<p>Rien à installer : décompressez le jeu et ouvrez-le dans un navigateur. Certains jeux ont un téléchargement pour cela.</p>
+<p class="saves"><b>La progression est enregistrée</b> dans le navigateur de cet ordinateur.</p>
+<p class="links"><a href="#computer">Utiliser un jeu sur votre ordinateur</a></p></li>
 <li class="card"><h3>Kolibri</h3>
 <p>Une plateforme éducative gratuite qui partage des leçons avec les téléphones et les ordinateurs à proximité. Le meilleur choix si chaque élève a un compte.</p>
 <p class="saves"><b>La progression est enregistrée</b> dans le compte de chaque élève.</p>
@@ -8,14 +33,10 @@
 <p>Pour les cours que vous donnez déjà dans Moodle, ou dans une autre plateforme qui accepte les paquets SCORM.</p>
 <p class="saves"><b>La progression est enregistrée</b> dans la tentative de chaque élève, avec les scores dans le carnet de notes.</p>
 <p class="links"><a href="#moodle">Ajouter les jeux à Moodle</a></p></li>
-<li class="card"><h3>RACHEL ou Internet-in-a-Box</h3>
+<li class="card"><h3>RACHEL</h3>
 <p>Un petit serveur qui partage une bibliothèque par son propre Wi-Fi. Les jeux apparaissent sur sa page d'accueil.</p>
 <p class="saves"><b>La progression est enregistrée</b> dans le navigateur de chaque appareil.</p>
-<p class="links"><a href="#rachel">Ajouter les jeux à un serveur</a></p></li>
-<li class="card"><h3>Un seul ordinateur</h3>
-<p>Rien à installer : décompressez le jeu et ouvrez-le dans un navigateur. Certains jeux ont un téléchargement pour cela.</p>
-<p class="saves"><b>La progression est enregistrée</b> dans le navigateur de cet ordinateur.</p>
-<p class="links"><a href="#computer">Utiliser un jeu sur un ordinateur</a></p></li>
+<p class="links"><a href="#rachel">Ajouter les jeux à RACHEL</a></p></li>
 <li class="card"><h3>Kiwix</h3>
 <p>Une application qui ouvre des sites entiers en un seul fichier, sur un téléphone ou un ordinateur, ou depuis un serveur.</p>
 <p class="saves"><b>La progression est enregistrée</b> dans l'application ou le navigateur de cet appareil.</p>
@@ -24,10 +45,10 @@
 <!-- else -->
 <p class="links"><span class="chip">Bientôt disponible</span></p></li>
 <!-- end -->
-<li class="card"><h3>Faya Spot</h3>
-<p>Notre propre boîtier : Internet-in-a-Box avec ces jeux, des livres et des vidéos déjà dessus.</p>
-<p class="saves"><b>La progression est enregistrée</b> dans le compte Kolibri de chaque élève, ou dans le navigateur.</p>
-<p class="links"><span class="chip">Encore en construction</span></p></li>
+<li class="card"><h3>Internet-in-a-Box</h3>
+<p>Un petit serveur qui peut faire tourner Kolibri, Moodle, Kiwix et les modules de RACHEL côte à côte, par son propre Wi-Fi.</p>
+<p class="saves"><b>La progression est enregistrée</b> là où cette application l'enregistre.</p>
+<p class="links"><a href="#iiab">Ajouter les jeux à Internet-in-a-Box</a></p></li>
 </ul>
 
 <h2 id="get">Télécharger les jeux</h2>
@@ -36,6 +57,11 @@
 
 <h2>Comment les ajouter</h2>
 <p>Un jeu avec beaucoup de leçons ou de cartes contient un fichier zip pour chacune : vous pouvez n'ajouter que celles que vous voulez. Décompressez d'abord le téléchargement : s'il contient d'autres fichiers zip, ce sont eux qu'il faut ajouter.</p>
+<details class="fold" id="computer"><summary>HTML sur votre ordinateur</summary>
+<ol>
+<li>Choisissez <b>HTML pour votre ordinateur</b> à côté d'un jeu ci-dessus. Tous les jeux ne l'ont pas encore.</li>
+<li>Décompressez-le, et ouvrez <code>index.html</code> dans un navigateur.</li>
+</ol></details>
 <details class="fold" id="kolibri"><summary>Kolibri</summary>
 <ol>
 <li>Dans <a href="https://studio.learningequality.org/">Kolibri Studio</a>, ouvrez votre chaîne, ou créez-en une. Choisissez <b>Ajouter</b>, puis <b>Téléverser des fichiers</b>.</li>
@@ -50,16 +76,11 @@
 <li>Dans la gestion des tentatives, n'obligez pas une nouvelle tentative à chaque visite : les élèves reprendront là où ils se sont arrêtés.</li>
 <li>Enregistrez. Les autres plateformes acceptent le même fichier zip comme paquet SCORM 1.2.</li>
 </ol></details>
-<details class="fold" id="rachel"><summary>RACHEL ou Internet-in-a-Box</summary>
+<details class="fold" id="rachel"><summary>RACHEL</summary>
 <ol>
 <li>Décompressez le jeu ou la leçon dans un dossier qui porte sa langue et son nom, comme <code>fr-wick</code>.</li>
-<li>Copiez ce dossier dans le dossier des modules du serveur : en général <code>/var/www/modules/</code> sur RACHEL, et <code>/library/www/html/modules/</code> sur Internet-in-a-Box.</li>
-<li>Ouvrez la page d'accueil de RACHEL : le jeu y est. Si votre serveur a une page d'administration des modules, activez-y d'abord le jeu.</li>
-</ol></details>
-<details class="fold" id="computer"><summary>Un seul ordinateur</summary>
-<ol>
-<li>Choisissez <b>Pour un seul ordinateur</b> à côté d'un jeu ci-dessus. Tous les jeux ne l'ont pas encore.</li>
-<li>Décompressez-le, et ouvrez <code>index.html</code> dans un navigateur.</li>
+<li>Copiez ce dossier dans le dossier des modules du serveur : en général <code>/var/www/modules/</code>.</li>
+<li>Ouvrez la page d'accueil de RACHEL : le jeu y est. S'il y a une page d'administration des modules, activez-y d'abord le jeu.</li>
 </ol></details>
 <!-- if zim -->
 <details class="fold" id="kiwix"><summary>Kiwix</summary>
@@ -69,6 +90,12 @@
 </ol></details>
 <!-- else -->
 <!-- end -->
-
-<h2>Jouer ensemble</h2>
-<p>{server_games} ont besoin d'un serveur qui fait tourner le jeu pour tout le monde. C'est ce que fait <a href="/edugame-hub/" hreflang="en">Edugame Hub</a>, dans Kolibri ou tout seul.</p>
+<details class="fold" id="iiab"><summary>Internet-in-a-Box</summary>
+<p>Choisissez l'application que vos élèves utilisent, et suivez ses étapes :</p>
+<ul>
+<li><b><a href="#kolibri">Kolibri</a></b> si chaque élève a un compte. C'est le meilleur choix dans la plupart des cas.</li>
+<li><b><a href="#moodle">Moodle</a></b> pour les cours avec un carnet de notes.</li>
+<li><b><a href="#rachel">Les modules de RACHEL</a></b> pour mettre les jeux sur la page d'accueil du serveur. Sur Internet-in-a-Box, le dossier est <code>/library/www/html/modules/</code>.</li>
+<li><b>Kiwix</b> pour mettre les jeux à côté de Wikipédia.</li>
+</ul>
+<p>{server_games} sont des jeux à plusieurs : ils ont besoin d'un serveur qui les fait tourner pour tout le monde. C'est ce que fait <a href="/edugame-hub/" hreflang="en">Edugame Hub</a>, dans Kolibri ou tout seul.</p></details>

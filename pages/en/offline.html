@@ -1,5 +1,30 @@
 <h2>Choose where to play</h2>
+<section class="spot" id="faya-spot" aria-labelledby="spot-title">
+<div class="spot-words">
+<div class="spot-name"><img src="{root}brand/faya-mascot.svg" alt="" width="72" height="72"><h3 id="spot-title">Faya Spot</h3></div>
+<p class="big">Everything in one box, with its own Wi-Fi and no internet needed.</p>
+<p>Our own project, built on Internet-in-a-Box. It can run Kolibri, Moodle, Kiwix, and RACHEL's modules, with more added on top.</p>
+<details><summary>What's on it</summary>
+<ul>
+<li><b>Learn and play:</b> lessons in Kolibri, games with scoreboards, and games to play together, like {server_games}.</li>
+<li><b>Read and watch:</b> books, videos, Wikipedia, a medical encyclopedia, and a dictionary.</li>
+<li><b>Work together:</b> shared files, and email between people on the box.</li>
+<li><b>One account:</b> sign in with Kolibri, and use it for books, videos, and files too.</li>
+</ul></details>
+<p class="links"><a class="button" href="https://github.com/togetherings-org/faya-spot">See how it's made</a> <a class="button quiet" href="/plans/#faya-spot">What's next</a></p>
+</div>
+<div class="stack" role="img" aria-label="Faya Spot is built on Internet-in-a-Box, which runs Kolibri, Moodle, Kiwix, and RACHEL's modules.">
+<div class="layer top-layer"><b>Faya Spot adds</b><span>Games</span><span>Books</span><span>Videos</span><span>Shared files</span><span>One sign-in</span></div>
+<div class="layer"><b>Built on Internet-in-a-Box</b><span>Kolibri</span><span>Moodle</span><span>Kiwix</span><span>RACHEL modules</span></div>
+<div class="layer base">A small computer, such as a Raspberry Pi</div>
+</div>
+</section>
+
 <ul class="cards">
+<li class="card"><h3>HTML on your computer</h3>
+<p>Nothing to install: unzip the game and open it in a browser. Some games have a download for this.</p>
+<p class="saves"><b>Progress is saved</b> in the browser on that computer.</p>
+<p class="links"><a href="#computer">Use a game on your computer</a></p></li>
 <li class="card"><h3>Kolibri</h3>
 <p>A free learning platform that shares lessons with phones and computers nearby. The best choice if each learner has an account.</p>
 <p class="saves"><b>Progress is saved</b> in each learner's account.</p>
@@ -8,14 +33,10 @@
 <p>For courses you already run in Moodle, or in another learning system that takes SCORM packages.</p>
 <p class="saves"><b>Progress is saved</b> in each learner's attempt, with scores in the gradebook.</p>
 <p class="links"><a href="#moodle">Add the games to Moodle</a></p></li>
-<li class="card"><h3>RACHEL or Internet-in-a-Box</h3>
+<li class="card"><h3>RACHEL</h3>
 <p>A small server that shares a library over its own Wi-Fi. The games appear on its home page.</p>
 <p class="saves"><b>Progress is saved</b> in the browser on each device.</p>
-<p class="links"><a href="#rachel">Add the games to a server</a></p></li>
-<li class="card"><h3>One computer</h3>
-<p>Nothing to install: unzip the game and open it in a browser. Some games have a download for this.</p>
-<p class="saves"><b>Progress is saved</b> in the browser on that computer.</p>
-<p class="links"><a href="#computer">Use a game on one computer</a></p></li>
+<p class="links"><a href="#rachel">Add the games to RACHEL</a></p></li>
 <li class="card"><h3>Kiwix</h3>
 <p>An app that opens whole websites as one file, on one phone or computer or from a server.</p>
 <p class="saves"><b>Progress is saved</b> in the app or browser on that device.</p>
@@ -24,10 +45,10 @@
 <!-- else -->
 <p class="links"><span class="chip">Coming soon</span></p></li>
 <!-- end -->
-<li class="card"><h3>Faya Spot</h3>
-<p>Our own box: Internet-in-a-Box with these games, books, and videos already on it.</p>
-<p class="saves"><b>Progress is saved</b> in each learner's Kolibri account, or in the browser.</p>
-<p class="links"><span class="chip">We're still building this</span></p></li>
+<li class="card"><h3>Internet-in-a-Box</h3>
+<p>A small server that can run Kolibri, Moodle, Kiwix, and RACHEL's modules side by side, over its own Wi-Fi.</p>
+<p class="saves"><b>Progress is saved</b> wherever that app saves it.</p>
+<p class="links"><a href="#iiab">Add the games to Internet-in-a-Box</a></p></li>
 </ul>
 
 <h2 id="get">Get the games</h2>
@@ -36,6 +57,11 @@
 
 <h2>How to add them</h2>
 <p>A game with many lessons or maps holds one zip for each, so you can add only the ones you want. Unzip the download first: if there are more zips inside, those are the ones to add.</p>
+<details class="fold" id="computer"><summary>HTML on your computer</summary>
+<ol>
+<li>Choose <b>HTML for your computer</b> beside a game above. Not every game has it yet.</li>
+<li>Unzip it, and open <code>index.html</code> in a browser.</li>
+</ol></details>
 <details class="fold" id="kolibri"><summary>Kolibri</summary>
 <ol>
 <li>In <a href="https://studio.learningequality.org/">Kolibri Studio</a>, open your channel, or make one. Choose <b>Add</b>, then <b>Upload files</b>.</li>
@@ -50,16 +76,11 @@
 <li>Under <b>Attempts management</b>, leave <b>Force new attempt</b> at <b>No</b>, so learners carry on where they stopped.</li>
 <li>Save. Other learning systems take the same zip as a SCORM 1.2 package.</li>
 </ol></details>
-<details class="fold" id="rachel"><summary>RACHEL or Internet-in-a-Box</summary>
+<details class="fold" id="rachel"><summary>RACHEL</summary>
 <ol>
 <li>Unzip the game or lesson into a folder named for its language and name, like <code>en-wick</code>.</li>
-<li>Copy that folder into the server's modules folder: usually <code>/var/www/modules/</code> on RACHEL, and <code>/library/www/html/modules/</code> on Internet-in-a-Box.</li>
-<li>Open RACHEL's home page: the game is there. If your server has an admin page for modules, turn the game on there first.</li>
-</ol></details>
-<details class="fold" id="computer"><summary>One computer</summary>
-<ol>
-<li>Choose <b>For one computer</b> beside a game above. Not every game has it yet.</li>
-<li>Unzip it, and open <code>index.html</code> in a browser.</li>
+<li>Copy that folder into the server's modules folder: usually <code>/var/www/modules/</code>.</li>
+<li>Open RACHEL's home page: the game is there. If it has an admin page for modules, turn the game on there first.</li>
 </ol></details>
 <!-- if zim -->
 <details class="fold" id="kiwix"><summary>Kiwix</summary>
@@ -70,5 +91,12 @@
 <!-- else -->
 <!-- end -->
 
-<h2>Games to play together</h2>
-<p>{server_games} need a server that runs the game for everyone. <a href="/edugame-hub/">Edugame Hub</a> does that, in Kolibri or on its own.</p>
+<details class="fold" id="iiab"><summary>Internet-in-a-Box</summary>
+<p>Choose the app your learners use, and follow its steps:</p>
+<ul>
+<li><b><a href="#kolibri">Kolibri</a></b> if each learner has an account. This is the best choice for most.</li>
+<li><b><a href="#moodle">Moodle</a></b> for courses with a gradebook.</li>
+<li><b><a href="#rachel">RACHEL's modules</a></b> to put the games on the box's home page. On Internet-in-a-Box, the folder is <code>/library/www/html/modules/</code>.</li>
+<li><b>Kiwix</b> to put the games beside Wikipedia.</li>
+</ul>
+<p>{server_games} are games to play together, so they need a server that runs them for everyone. <a href="/edugame-hub/">Edugame Hub</a> does that, in Kolibri or on its own.</p></details>

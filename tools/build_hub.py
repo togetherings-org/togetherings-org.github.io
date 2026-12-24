@@ -597,7 +597,7 @@ def icon_links(root):
 
 # The menu, in order: each page's name (its words are menu_<name>), its folder, and its colours in site.css. The roadmap
 # is built by the plans repository, in English only.
-PAGES = (("home", "", "plum"), ("offline", "offline/", "plum"), ("make", "make/", "navy"), ("plans", "plans/", "teal"),
+PAGES = (("home", "", "plum"), ("offline", "offline/", "sun"), ("make", "make/", "navy"), ("plans", "plans/", "teal"),
          ("about", "about/", "teal"), ("brand", "brand/", "teal"))
 
 # The menu folds behind a button on small screens. Without JavaScript the links are always shown.

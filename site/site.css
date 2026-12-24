@@ -2,7 +2,8 @@
    (the plans repository) uses this file too, from the website, so a change here changes both.
 
    Text is 4.5:1 or more against its background. Everything shares the colours in :root. Each group adds its own: teal
-   for what's about everything Togetherings makes, plum for the games, and navy for Edugame, what others build with. The
+   for what's about everything Togetherings makes, plum for the games, navy for Edugame, what others build with, and sun
+   for Faya Spot (the same colours as faya.spot). The
    brand page's tables of colours are read from here (site_colours in tools/build_hub.py): keep each group to one block
    for light and one for dark. */
 :root { --bg: #eef2f6; --card: #ffffff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; }
@@ -12,6 +13,8 @@
         --edge: #66295a; }
 .navy { --head: #1f4480; --on-head: #ffffff; --accent: #2857a0; --on-accent: #ffffff; --link: #2857a0; --chip: #e0e9f7;
         --edge: #1f4480; }
+.sun { --head: #ffb020; --on-head: #3a0f06; --accent: #8f2308; --on-accent: #ffffff; --link: #8f2308; --chip: #ffecc7;
+       --edge: #ffb020; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; }
   .teal { --head: #0f5257; --on-head: #e9edf1; --accent: #8fd3cf; --on-accent: #12171d; --link: #8fd3cf; --chip: #263839;
@@ -20,6 +23,8 @@
           --edge: #a0508a; }
   .navy { --head: #1f4480; --on-head: #e9edf1; --accent: #a5c4f4; --on-accent: #12171d; --link: #a5c4f4; --chip: #26344b;
           --edge: #4a78bf; }
+  .sun { --head: #ffb020; --on-head: #3a0f06; --accent: #ffbf5c; --on-accent: #211310; --link: #ffbf5c; --chip: #43301f;
+         --edge: #ffb020; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -46,6 +51,7 @@ a { color: var(--link); }
 .menu li a[aria-current] { border-bottom-color: currentColor; }
 .menu .language { align-items: center; }
 .menu .language a { font-weight: 400; padding: .1rem 0 .1rem .8rem; margin-left: .4rem; border: 0; border-left: 1px solid rgba(255, 255, 255, .5); }
+.sun .menu .language a { border-left-color: rgba(58, 15, 6, .5); }
 .menu button { display: none; align-self: center; font: inherit; font-weight: 700; color: inherit; background: none;
                border: 2px solid currentColor; border-radius: 999px; padding: .25rem .9rem; cursor: pointer; }
 @media (max-width: 63rem) {
@@ -55,6 +61,7 @@ a { color: var(--link); }
   .menu.folds li a { width: 100%; padding: .6rem .7rem; border-width: 0 0 0 4px; }
   .menu.folds li a[aria-current] { border-left-color: currentColor; }
   .menu.folds .language { border-top: 1px solid rgba(255, 255, 255, .35); margin-top: .4rem; padding-top: .4rem; }
+  .sun .menu.folds .language { border-top-color: rgba(58, 15, 6, .4); }
   .menu.folds .language a { margin: 0; border: 0; padding: .6rem .7rem .6rem calc(.7rem + 4px); }
 }
 

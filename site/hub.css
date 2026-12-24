@@ -134,3 +134,29 @@
 @media (max-width: 30rem) { .title img { width: 56px; height: 56px; }
                             .colours th, .colours td { padding: .35rem .4rem; font-size: .9rem; }
                             .colours .swatch { display: block; } }
+
+/* Faya Spot, on the Use offline page: a wide box in its own colours. */
+.spot { margin: 1rem 0 0; background: #ffb020; color: #3a0f06; border-radius: 18px; padding: 1.6rem; display: grid;
+        gap: 1.4rem 2.2rem; grid-template-columns: 1.25fr 1fr; align-items: center; scroll-margin-top: 1rem; }
+.spot p, .spot ul { margin: .6rem 0; }
+.spot ul { padding-left: 1.2rem; }
+.spot li { margin: .3rem 0; }
+.spot .big { font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.spot-name { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+.spot-name img { background: #fff8ef; border-radius: 16px; padding: 5px; }
+.spot-name h3 { margin: 0; font-size: 2.1rem; }
+.spot .button { background: #8f2308; border-color: #8f2308; color: #fff; }
+.spot .button.quiet { background: transparent; border-color: #3a0f06; color: #3a0f06; }
+.stack { display: grid; gap: .6rem; text-align: center; }
+.layer { background: #fff3dc; border-radius: 12px; padding: .9rem; display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.layer b { flex-basis: 100%; }
+.layer span { background: #fff; border: 1px solid #d9a24a; border-radius: 999px; padding: .1rem .75rem; font-size: .95rem; }
+.top-layer { background: #8f2308; color: #fff; }
+.top-layer span { background: #fff3dc; border-color: #fff3dc; color: #3a0f06; }
+.base { background: #3a0f06; color: #ffe9c4; }
+.fold ul { margin: .2rem 0 1rem; padding-left: 1.2rem; }
+.fold p { margin: .2rem 0 .5rem; }
+.spot summary { font-weight: 700; text-decoration: underline; cursor: pointer; width: max-content; }
+.spot :focus-visible { outline: 3px solid #3a0f06; outline-offset: 3px; }
+/* On a phone the words say it all, so the drawing goes. */
+@media (max-width: 52rem) { .spot { grid-template-columns: 1fr; padding: 1.2rem; } .stack { display: none; } }
