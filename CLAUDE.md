@@ -16,4 +16,11 @@ describes the catalogue's fields.
 - English and French only; never add another language to `words/` or `hub.json` without the owner's say-so.
 - Use existing standards (schema.org, Kolibri's le-utils labels) rather than inventing fields.
 - Standard library only; no build step for `site/`.
+- **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.
+  Anything still to do gets its own issue, and reference goes in `docs/` (togetherings-org/plans' README, "Current
+  progress").
+- **New issues** get the labels in togetherings-org/plans' README: `planned` or `idea`, `from-owner` or `from-claude`,
+  and a kind when one fits (`bug`, `accessibility`, `translation`, `documentation`, `help wanted`).
+- **Test pictures never go in the repository** (`screenshots/`, `kolibri-screenshots/`,
+  `games-page-screenshots/`).
 - Changes reach `main` only through pull requests whose **Checks passed** job is green; the owner merges.

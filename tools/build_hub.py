@@ -65,17 +65,16 @@ KOLIBRI_LABELS = {
 
 PLAYERS = ("solo", "group", "both")
 # "game": described by its manifest (edugame.json or edugame-hub.json). "listing": described here, in catalogue.json
-# (a tool or kit with no manifest). "kit" is the old name for a listing in "Make your own".
-KINDS = ("game", "listing", "kit")
+# (a tool or kit with no manifest).
+KINDS = ("game", "listing")
 # What each thing is: hub.json's "categories" (lesson, game, tool), and "make" for things to make your own games with.
 MAKE = "make"
 ENTRY_KEYS = {"repo", "id", "manifest", "kind", "category", "shelves", "themes", "subtitle", "kolibri", "players",
-              "minutes", "try_next", "title", "description", "release", "listed", "icon", "color", "plans",
+              "try_next", "title", "description", "release", "listed", "icon", "color", "plans",
               "based_on"}
 # What a manifest's "catalogue" section may set (the rest comes from the manifest itself). "try_next" is from before the
 # site was one page of small cards: older manifests may still have it, and nothing uses it.
-MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "minutes", "try_next",
-                           "listed"}
+MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "try_next", "listed"}
 # Where a repository found on its own (not in catalogue.json) may have its manifest.
 MANIFEST_PATHS = ("edugame.json", "game/edugame.json")
 
@@ -218,8 +217,6 @@ def check_entry(entry, hub, where):
                 problems.append("%s: %r isn't one of Kolibri's %s." % (where, n, group))
     if "players" in entry and entry["players"] not in PLAYERS:
         problems.append("%s: players must be one of %s." % (where, ", ".join(PLAYERS)))
-    if "minutes" in entry and not (isinstance(entry["minutes"], int) and 0 < entry["minutes"] < 600):
-        problems.append("%s: minutes must be a whole number of minutes." % where)
     if "based_on" in entry and (not isinstance(entry["based_on"], dict) or set(entry["based_on"]) != {"name", "url"}):
         problems.append('%s: based_on must be like {"name": "...", "url": "https://..."}.' % where)
     for key in ("subtitle", "title", "description"):
@@ -246,9 +243,6 @@ def load_item(entry, hub, source, warn):
     repo = entry["repo"]
     item_id = entry.get("id") or repo
     kind = entry.get("kind", "game")
-    if kind == "kit":                    # the old name: a listing in "Make your own"
-        kind = "listing"
-        entry = dict(entry, category=entry.get("category", MAKE))
     item = {"id": item_id, "repo": repo, "kind": kind, "shelves": [], "themes": [], "kolibri": {},
             "repo_url": "https://github.com/%s/%s" % (hub["github"], repo)}
     fields = dict(entry)
@@ -314,7 +308,7 @@ def load_item(entry, hub, source, warn):
         if source.read(repo, ".github/workflows/pages.yml") is not None:
             item["site"] = "/%s/" % repo
 
-    for key in ("shelves", "themes", "kolibri", "players", "minutes"):
+    for key in ("shelves", "themes", "kolibri", "players"):
         if key in fields:
             item[key] = fields[key]
     item["category"] = fields.get("category") or (MAKE if kind == "listing" else "game")
@@ -487,8 +481,6 @@ def card(item, code, words, hub, root):
         facts.append(words["kind_" + item["type"]])
     if item.get("players"):
         facts.append(words["players_" + item["players"]])
-    if item.get("minutes"):
-        facts.append(fill(words["minutes"], n=item["minutes"]))
     if item.get("release") and item["id"] == item["repo"]:
         facts.append(fill(words["version"], v=item["release"].lstrip("v")))
     if facts:
@@ -541,8 +533,6 @@ def json_ld(items, code, words, hub):
             thing["image"] = hub["url"] + item["icon"]
         if item.get("release") and item["id"] == item["repo"]:
             thing["version"] = item["release"].lstrip("v")
-        if item.get("minutes"):
-            thing["timeRequired"] = "PT%dM" % item["minutes"]
         if item.get("players") == "solo":
             thing["numberOfPlayers"] = {"@type": "QuantitativeValue", "value": 1}
         elif item.get("players") in ("group", "both"):
@@ -946,7 +936,7 @@ def public_catalogue(items, hub):
     for i in items:
         entry = {k: i[k] for k in ("id", "repo", "kind", "category", "type", "title", "subtitle", "description", "languages",
                                    "shelves", "themes", "kolibri", "repo_url")}
-        for k in ("plans", "players", "minutes", "version", "release", "color", "license"):
+        for k in ("plans", "players", "version", "release", "color", "license"):
             if i.get(k):
                 entry[k] = i[k]
         for k in ("site", "icon"):
