@@ -16,6 +16,7 @@ describes the catalogue's fields.
   them too, from `shared.json` and `site.css`: change them here only, and keep `site.css` to what they share.
 - Dark colours go only in `@media (prefers-color-scheme: dark)` rules at the top level of a stylesheet: the theme chooser
   turns those on or off (`THEME_SCRIPT`), on the roadmap too. The `faya-theme` setting is the website's: games have their own.
+- `site/snow.js` is December's snow, on the roadmap too. togetherings.org has the same file: change both together.
 - `pages/en/` and `pages/fr/` keep the same parts and links in the same order (a test checks): change both together.
 - English and French only; never add another language to `words/` or `hub.json` without the owner's say-so.
 - Use existing standards (schema.org, Kolibri's le-utils labels) rather than inventing fields.
