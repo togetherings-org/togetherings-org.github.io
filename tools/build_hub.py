@@ -70,11 +70,9 @@ KINDS = ("game", "listing")
 # What each thing is: hub.json's "categories" (lesson, game, tool), and "make" for things to make your own games with.
 MAKE = "make"
 ENTRY_KEYS = {"repo", "id", "manifest", "kind", "category", "shelves", "themes", "subtitle", "kolibri", "players",
-              "try_next", "title", "description", "release", "listed", "icon", "color", "plans",
-              "based_on"}
-# What a manifest's "catalogue" section may set (the rest comes from the manifest itself). "try_next" is from before the
-# site was one page of small cards: older manifests may still have it, and nothing uses it.
-MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "try_next", "listed"}
+              "title", "description", "release", "listed", "icon", "color", "plans", "based_on"}
+# What a manifest's "catalogue" section may set (the rest comes from the manifest itself).
+MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "listed"}
 # Where a repository found on its own (not in catalogue.json) may have its manifest.
 MANIFEST_PATHS = ("edugame.json", "game/edugame.json")
 

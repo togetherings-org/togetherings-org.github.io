@@ -200,7 +200,6 @@ class BuildTest(unittest.TestCase):
     def test_manifest_catalogue_section_wins(self):
         word = self.items[0]
         self.assertEqual(word["subtitle"]["fr"], "Jeu de mots")
-        self.assertNotIn("try_next", word)                     # an old setting: allowed, and not used
 
     def test_links(self):
         self.assertIn('href="/word-game/"', self.en)          # its own site
