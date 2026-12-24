@@ -11,9 +11,10 @@ them all (`togetherings-brand.zip`), both made by the website's build. So a READ
 them there, and they all follow when a logo changes. Keep the file names. Anything that must work without the
 internet needs a copy of its own.
 
-Each one is an `.svg` and a 512-pixel PNG (`-512.png`), for where SVG doesn't work. The ones named `-square` have no
-rounded corners, for places that round or cut the corners themselves: profile pictures and phones. The ones named `-clear`
-have no background, for coloured or dark places (their cream parts fade on white).
+Each one is an `.svg` and a 512-pixel PNG (`-512.png`), for where SVG doesn't work (the wide ones are 512
+pixels wide). The ones named `-square` have no rounded corners, for places that round or cut the corners themselves:
+profile pictures and phones. The ones named `-clear` have no background, for coloured or dark places (their cream
+parts fade on white).
 
 ## Togetherings
 
@@ -38,6 +39,8 @@ Six people around a fire.
 | `faya-games-small`, `faya-games-small-square` | Small sizes (about 64 pixels and under): no symbols, and a bigger mascot |
 | `faya-games-tiles`, `faya-games-tiles-square` | Another version, with a big mascot and a book as well |
 | `faya-games-tiles-clear` | The same with no background: the front page's header |
+| `faya-games-wide`, `faya-games-wide-square` | A wide version (16:9), with the mascot in the middle: banners and other wide places |
+| `faya-games-wide-clear` | The same with no background, cropped to the edges of the squares |
 | `favicon-32.png`, `apple-touch-icon.png` | This website's favicon (the mascot, with `faya-mascot.svg`) and phones' home screen icon (the main logo) |
 
 **Colours:** plum `#66295a` for the background and symbols, the squares `#4fc987`, `#f8695c`, `#4db8f0`, `#f3e04a`, and
@@ -89,5 +92,6 @@ them from there.
 ## Changing them
 
 The style is Edugame Kit's ([docs/ICONS.md](https://github.com/togetherings-org/edugame-kit/blob/main/docs/ICONS.md)). The
-PNG files are made from the SVG files: `rsvg-convert -w 512 -h 512 faya-games.svg -o faya-games-512.png` (32 from
-`faya-mascot.svg` for `favicon-32.png`, and 180 from `faya-games-square.svg` for `apple-touch-icon.png`).
+PNG files are made from the SVG files: `rsvg-convert -w 512 -h 512 faya-games.svg -o faya-games-512.png` (only
+`-w 512` for the wide ones, 32 from `faya-mascot.svg` for `favicon-32.png`, and 180 from
+`faya-games-square.svg` for `apple-touch-icon.png`).

@@ -836,8 +836,9 @@ def shared_parts(hub, goatcounter):
 
 BRAND_ZIP = "togetherings-brand.zip"
 # The brand page's sections: the words' key, its colours in site.css (a class), the versions (the file's name, which is an
-# .svg and a -512.png, its words, and its size on the page). The site's colours for each (SITE_COLOURS)
-# are in a folded table. A version named -clear has no background: the page shows it on the group's colour.
+# .svg and a -512.png, its words, and its size on the page: one number for a square, or its width and height).
+# The site's colours for each (SITE_COLOURS) are in a folded table. A version named -clear has no background: the
+# page shows it on the group's colour.
 BRAND_SETS = (
     ("brand_maker", "teal", (("togetherings", "brand_rounded", 128), ("togetherings-square", "brand_square", 128),
                              ("togetherings-small", "brand_small", 64),
@@ -848,7 +849,10 @@ BRAND_SETS = (
                              ("faya-games-small-square", "brand_plain_square", 64),
                              ("faya-games-tiles", "brand_tiles", 128),
                              ("faya-games-tiles-square", "brand_tiles_square", 128),
-                             ("faya-games-tiles-clear", "brand_tiles_clear", 112))),
+                             ("faya-games-tiles-clear", "brand_tiles_clear", 112),
+                             ("faya-games-wide", "brand_wide", (192, 108)),
+                             ("faya-games-wide-square", "brand_wide_square", (192, 108)),
+                             ("faya-games-wide-clear", "brand_wide_clear", (181, 96)))),
     ("brand_spot", "sun", (("faya-mascot", "brand_mascot_alone", 128), ("faya-mascot-circle", "brand_mascot_circle", 128),
                            ("faya-mascot-rounded", "brand_mascot_rounded", 128),
                            ("faya-mascot-square", "brand_mascot_square", 128))),
@@ -894,11 +898,13 @@ def brand_page(code, hub, words, goatcounter, colours):
     root = "../" if code == "en" else "../../"
     fill = lambda key: esc(words[key]).replace("{maker}", esc(hub["maker"])).replace("{name}", esc(hub["name"]))
     card_of = lambda name, key, size: (
-        '<li class="card"><div class="logo{o}"><img src="{f}{n}.svg" alt="" width="{s}" height="{s}"></div>\n'
+        '<li class="card"><div class="logo{o}"><img src="{f}{n}.svg" alt="" width="{w}" height="{h}"></div>\n'
         '<h3 class="card-title">{t}</h3>\n<p>{u}</p>\n<p class="links"><a href="{f}{n}.svg" download>{svg}</a>\n'
         '<a href="{f}{n}-512.png" download>{png}</a></p></li>'.format(
-            f=root + "brand/", n=name, o=" on-colour" if name.endswith("-clear") else "", s=size,
-            t=esc(words[key]), u=esc(words[key + "_use"]), svg=esc(words["brand_svg"]), png=esc(words["brand_png"])))
+            f=root + "brand/", n=name, o=" on-colour" if name.endswith("-clear") else "",
+            w=size[0] if isinstance(size, tuple) else size, h=size[1] if isinstance(size, tuple) else size,
+            t=esc(words[key]), u=esc(words[key + "_use"]), svg=esc(words["brand_svg"]),
+            png=esc(words["brand_png_wide" if isinstance(size, tuple) else "brand_png"])))
     sections = []
     swatch = lambda c: '<span class="swatch" style="background:%s"></span><code>%s</code>' % (c, c)
     for key, group, versions in BRAND_SETS:
