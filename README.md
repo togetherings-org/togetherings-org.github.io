@@ -38,7 +38,7 @@ The build also writes:
   `learningResourceType` (lesson, game, or tool), for search engines;
 - **`catalogue.json`** on the site, the same data in one file, for other tools (a Kolibri channel, the games page);
 - **`shared.json`**, the menu, footer, snow, and visit counter for the roadmap, which the plans repository puts in its page. A
-  change here reaches it the next time it's built;
+  change here reaches it a few minutes after this site is published, which has the roadmap built again;
 - **`sitemap.xml`** and **`robots.txt`**, listing the hub and every game's site.
 
 ## Describing Faya Games

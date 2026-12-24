@@ -8,7 +8,9 @@
 #   * when a game's release workflow sends a "game-released" repository_dispatch (needs a token
 #     with access to this repository, stored as a secret in the game: see README.md).
 #
-# After publishing, it tells the .github repository ("site-built"), whose profile page lists the same things.
+# After publishing, it tells two repositories that use what's here: .github ("site-built"), whose profile page lists the
+# same things, and plans ("plans-changed"), whose roadmap page has this site's menu and footer. Neither of them starts
+# this workflow, so it can't go round in circles.
 #
 # One-time setup:
 #   1. Settings > Pages > Source: GitHub Actions.
@@ -63,7 +65,8 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
       # Tell the .github repository, whose profile page lists the same lessons, games, and tools (its "Profile lists"
-      # workflow writes them from this site's catalogue.json). Uses the organization's "Togetherings plans" app.
+      # workflow writes them from this site's catalogue.json), and the plans repository, whose roadmap page takes its menu,
+      # footer, and more from this site's shared.json. Uses the organization's "Togetherings plans" app.
       - name: Check the settings
         id: ready
         env:
@@ -71,12 +74,12 @@ jobs:
           KEY: ${{ secrets.PLANS_APP_PRIVATE_KEY }}
         run: |
           if [ -z "$CLIENT_ID" ] || [ -z "$KEY" ]; then
-            echo "::notice::The profile page wasn't told: the organization needs the PLANS_APP_CLIENT_ID variable and the PLANS_APP_PRIVATE_KEY secret."
+            echo "::notice::The profile page and the roadmap weren't told: the organization needs the PLANS_APP_CLIENT_ID variable and the PLANS_APP_PRIVATE_KEY secret."
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Make a token for the .github repository
+      - name: Make a token for the two repositories
         id: token
         if: steps.ready.outputs.ok == 'true'
         uses: actions/create-github-app-token@v3.5.0
@@ -84,10 +87,17 @@ jobs:
           client-id: ${{ vars.PLANS_APP_CLIENT_ID }}
           private-key: ${{ secrets.PLANS_APP_PRIVATE_KEY }}
           owner: togetherings-org
-          repositories: .github
+          repositories: |
+            .github
+            plans
           permission-contents: write
-      - name: Tell the profile page
+      - name: Tell the profile page and the roadmap
         if: steps.ready.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
-        run: gh api repos/togetherings-org/.github/dispatches -f event_type=site-built
+        run: |
+          # If one can't be told, the other still is.
+          failed=0
+          gh api repos/togetherings-org/.github/dispatches -f event_type=site-built || failed=1
+          gh api repos/togetherings-org/plans/dispatches -f event_type=plans-changed || failed=1
+          exit $failed
