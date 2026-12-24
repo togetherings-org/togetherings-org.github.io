@@ -18,7 +18,7 @@ What comes from where:
 
 The pages describe every game with schema.org's LearningResource in JSON-LD, for search engines. The build
 also writes catalogue.json, the same data in one file, for other tools (a Kolibri channel, the games page), and
-shared.json, the menu and footer for the roadmap, which the plans repository builds.
+shared.json, the menu, footer, and snow for the roadmap, which the plans repository builds.
 
 Standard library only.
 """
@@ -660,12 +660,19 @@ THEME_SCRIPT = """<script>
 
 
 def theme_chooser(words):
-    """The footer's list of themes. It only shows once its script runs."""
-    return ('<p class="theme" hidden><label for="theme">%s</label> <select id="theme" autocomplete="off">%s</select></p>\n' % (
-                esc(words["theme"]), "".join('<option value="%s">%s</option>' % (k, esc(words[w])) for k, w in (
+    """The footer's list of themes, which only shows once its script runs, and the snow's box, which site/snow.js shows
+    in December."""
+    return ('<p class="theme" hidden><label class="snow" hidden><input type="checkbox" id="snow" autocomplete="off"> %s</label>'
+            '<label for="theme">%s</label> <select id="theme" autocomplete="off">%s</select></p>\n' % (
+                esc(words["snow"]), esc(words["theme"]), "".join('<option value="%s">%s</option>' % (k, esc(words[w])) for k, w in (
                     ("auto", "theme_auto"), ("light", "colour_light"), ("dark", "colour_dark")))),
             '<script>\n  document.querySelector(".theme").hidden = false;\n'
             '  fayaTheme(document.getElementById("theme"));\n</script>\n')
+
+
+def snow_script(root):
+    """December's snow (site/snow.js), for a page whose way back to the top is ``root``."""
+    return '<script src="%ssnow.js" defer></script>\n' % root
 
 
 def folder_of(name, code):
@@ -732,7 +739,7 @@ def whole_page(current, code, hub, words, goatcounter, title, about, header, mai
 %s%s</body>
 </html>
 """ % (code, group, esc(title), esc(about), hub["url"] + folder, links, icon_links(root), root, root, head,
-       tracker(goatcounter) if goatcounter else "", esc(words["skip"]), menu(current, code, hub, words, root), header,
+       snow_script(root) + (tracker(goatcounter) if goatcounter else ""), esc(words["skip"]), menu(current, code, hub, words, root), header,
        main, footer(hub, words, goatcounter),
        "".join('<script src="%s%s"></script>\n' % (root, name) for name in scripts))
 
@@ -830,7 +837,7 @@ def shared_parts(hub, goatcounter):
     colours, and visit counter as this site."""
     words = load_words("en")
     return {"plans": {"head": icon_links("/") + '<link rel="stylesheet" href="/site.css">\n'
-                              + (tracker(goatcounter) if goatcounter else ""),
+                              + snow_script("/") + (tracker(goatcounter) if goatcounter else ""),
                       "menu": menu("plans", "en", hub, words, "/"), "footer": footer(hub, words, goatcounter)}}
 
 
@@ -1021,7 +1028,7 @@ def build(out_dir, source, goatcounter=None, warn=None, catalogue=None):
         if item.get("icon_bytes"):
             with open(os.path.join(out_dir, item["icon"]), "wb") as f:
                 f.write(item.pop("icon_bytes"))
-    for name in ("site.css", "hub.css", "hub.js"):
+    for name in ("site.css", "hub.css", "hub.js", "snow.js"):
         shutil.copy(os.path.join(ROOT, "site", name), os.path.join(out_dir, name))
     # The logos, at /brand/ for this site and for anything that links to it there.
     write_brand(out_dir, hub, goatcounter)

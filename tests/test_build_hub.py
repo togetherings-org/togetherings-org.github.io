@@ -346,6 +346,20 @@ class BuildTest(unittest.TestCase):
         self.assertIn("window.fayaTheme", plans["menu"])
         self.assertIn('id="theme"', plans["footer"])
 
+    def test_every_page_has_the_snow(self):
+        for (code, name), page in self.pages.items():
+            root = "../" * ((code != "en") + (name != ""))
+            self.assertEqual(page.count('<script src="%ssnow.js" defer></script>' % root), 1)
+            # Its box is in the theme chooser's line, hidden until snow.js shows it in December.
+            line = re.search(r'<p class="theme" hidden>.*</p>', page).group()
+            self.assertIn('<label class="snow" hidden><input type="checkbox" id="snow" autocomplete="off"> %s</label>'
+                          % {"en": "Snow", "fr": "Neige"}[code], line)
+        self.assertTrue(os.path.exists(os.path.join(self.out, "snow.js")))
+        with open(os.path.join(self.out, "shared.json"), encoding="utf-8") as f:
+            plans = json.load(f)["plans"]
+        self.assertIn('<script src="/snow.js" defer></script>', plans["head"])
+        self.assertIn('id="snow"', plans["footer"])
+
     def test_dark_colours_are_where_the_chooser_finds_them(self):
         for name in ("site.css", "hub.css"):
             with open(os.path.join(ROOT, "site", name), encoding="utf-8") as f:

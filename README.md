@@ -12,7 +12,9 @@ The website of **Faya Games**, every game, tool, and kit made by Togetherings: *
 | `/about/` | Who makes the games, how to help, and what people may do with our work |
 | `/brand/` | The logos and colours |
 
-They all have the same menu and footer, with a theme chooser (auto, light, or dark) in the footer. The lists of games are built from a catalogue, not written by hand, so they stay
+They all have the same menu and footer, with a theme chooser (auto, light, or dark) in the footer. In December, snow falls on
+every page (`site/snow.js`), with a box beside the theme chooser to turn it off. It starts off for anyone whose device asks for
+less motion. The lists of games are built from a catalogue, not written by hand, so they stay
 in step with the games:
 
 | File | What it holds |
@@ -21,7 +23,7 @@ in step with the games:
 | `catalogue.json` | The order things are shown in, and the listings with no manifest of their own (Edugame Hub, Calibre-Web, Faya Timetables, the kit, and the template). See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
 | `words/en.json`, `words/fr.json` | The words of the menu, the footer, the front page, and the brand page |
 | `pages/en/`, `pages/fr/` | The Use offline, Make your own, and About pages. The French ones keep the same parts and links, in the same order (a test checks). `{name}`, `{email}`, and so on come from `hub.json` |
-| `site/` | The styles and script: `site.css` is what every page and the roadmap share (colours, menu, header, footer), and `hub.css` the rest |
+| `site/` | The styles and scripts: `site.css` is what every page and the roadmap share (colours, menu, header, footer, snow), and `hub.css` the rest. `hub.js` is the front page's lists, and `snow.js` December's snow |
 | `site/brand/` | The logos of Togetherings, Faya Games, Faya Spot, and Edugame, on the site at `/brand/` for anything that links to them, with a page about them and a zip (`write_brand` in the build): which file to use is in its [README](site/brand/README.md) |
 | `tools/build_hub.py` | The build (Python, standard library only) |
 
@@ -35,7 +37,7 @@ The build also writes:
 - **schema.org `LearningResource` descriptions** of every lesson, game, and tool in each page, as JSON-LD, with
   `learningResourceType` (lesson, game, or tool), for search engines;
 - **`catalogue.json`** on the site, the same data in one file, for other tools (a Kolibri channel, the games page);
-- **`shared.json`**, the menu, footer, and visit counter for the roadmap, which the plans repository puts in its page. A
+- **`shared.json`**, the menu, footer, snow, and visit counter for the roadmap, which the plans repository puts in its page. A
   change here reaches it the next time it's built;
 - **`sitemap.xml`** and **`robots.txt`**, listing the hub and every game's site.
 
