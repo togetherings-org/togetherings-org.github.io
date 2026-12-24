@@ -7,6 +7,8 @@ describes the catalogue's fields.
 - Run the tests: `python -m unittest discover -s tests`. Build: `python tools/build_hub.py -o _site` (GitHub) or
   `--from DIR` with local copies of the repositories (`DIR/<repo>/...`, optional `DIR/releases.json`).
 - The suite's name is `name` in `hub.json` only. Never write it anywhere else.
+- English on the website has American spelling: color, license, math, center (a test checks). The keys in `words/` stay as
+  they are.
 - Words users see: sentence case everywhere, the Oxford comma in English lists (not in French), plain words. Write
   so anyone can use the games (on their own, at home, in a club, or with a class), never "in your school" or "for
   schools".

@@ -16,7 +16,7 @@
   "shelves": [
     {"id": "reading", "en": "Reading and writing", "fr": "Lecture et écriture", "kolibri": ["reading_and_writing", "reading_comprehension", "literacy", "literature", "writing", "language_learning"]},
     {"id": "geography", "en": "Geography", "fr": "Géographie", "kolibri": ["social_sciences"]},
-    {"id": "maths", "en": "Maths and time", "fr": "Mathématiques et heure", "kolibri": ["mathematics", "numeracy", "arithmetic", "algebra", "geometry", "statistics", "calculus"]},
+    {"id": "maths", "en": "Math and time", "fr": "Mathématiques et heure", "kolibri": ["mathematics", "numeracy", "arithmetic", "algebra", "geometry", "statistics", "calculus"]},
     {"id": "music", "en": "Music", "fr": "Musique", "kolibri": ["music"]},
     {"id": "computers", "en": "Computers", "fr": "Informatique", "kolibri": ["digital_literacy", "programming", "computer_science", "web_design", "tools_and_software_training"]},
     {"id": "money", "en": "Money and life skills", "fr": "Argent et vie quotidienne", "kolibri": ["financial_literacy", "entrepreneurship", "daily_life"]},

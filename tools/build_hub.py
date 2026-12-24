@@ -443,8 +443,9 @@ def card(item, code, words, hub, root):
     title, subtitle, about = item["title"][code], item["subtitle"].get(code, ""), item["description"][code]
     subjects = [name_of("shelves", s, code, hub) for s in item["shelves"]]
     langs = language_names(item["languages"])
-    search = " ".join([title, subtitle, about] + subjects + [name_of("themes", t, code, hub) for t in item["themes"]]
-                      + langs)
+    # The shelves' ids too, so "maths" finds what's under "Math and time".
+    search = " ".join([title, subtitle, about] + subjects + item["shelves"]
+                      + [name_of("themes", t, code, hub) for t in item["themes"]] + langs)
     lang_param = "" if code == "en" else "?lang=" + code
     listing = item["type"] == "listing"
     link = item["site"] + ("" if listing else lang_param) if item.get("site") else item["repo_url"]

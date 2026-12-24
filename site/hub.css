@@ -124,9 +124,10 @@
 .brand h3:not(.card-title) { margin: 1.5rem 0 .25rem; }
 .brand .all { margin-top: 1.5rem; }
 
-/* The colours used on the site: a table for each group, light and dark. */
-.colours { border-collapse: collapse; margin: .75rem 0 1.1rem; background: var(--card); }
-.brand .fold { max-width: 44rem; margin: 1.2rem 0 0; }
+/* The colours used on the site: a table for each group, light and dark, in the group's own colours. */
+.colours { border-collapse: collapse; margin: .75rem 0 1.1rem; background: var(--bg); color: var(--ink); }
+.colours thead th { background: var(--head); color: var(--on-head); }
+.brand .fold { background: none; max-width: 44rem; margin: 1.2rem 0 0; }
 .colours th, .colours td { border: 1px solid var(--line); padding: .4rem .7rem; text-align: left; }
 .colours tbody th { font-weight: normal; }
 .colours .swatch { display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 6px; border-color: var(--muted);

@@ -5,7 +5,8 @@
    for what's about everything Togetherings makes, plum for the games, navy for Edugame, what others build with, and sun
    for Faya Spot (the same colours as faya.spot). The
    brand page's tables of colours are read from here (site_colours in tools/build_hub.py): keep each group to one block
-   for light and one for dark. Teal has its own background in light, a pale tint of its header (also on togetherings.org).
+   for light and one for dark. Teal has its own background in light, a pale tint of its header (also on togetherings.org). Every
+   group names its background, since the brand page shows them all on one page.
 
    Dark colours go only in dark @media rules like the one below, never inside another rule: the theme chooser in the
    footer turns them on or off (THEME_SCRIPT in tools/build_hub.py). */
@@ -13,21 +14,21 @@
 .teal { --head: #0f5257; --on-head: #ffffff; --accent: #0f5e64; --on-accent: #ffffff; --link: #0f5e64; --chip: #dcebeb;
         --edge: #0f5257; --bg: #f3f9f8; }
 .plum { --head: #66295a; --on-head: #ffffff; --accent: #7a346c; --on-accent: #ffffff; --link: #7a346c; --chip: #f0e3ec;
-        --edge: #66295a; }
+        --edge: #66295a; --bg: #eef2f6; }
 .navy { --head: #1f4480; --on-head: #ffffff; --accent: #2857a0; --on-accent: #ffffff; --link: #2857a0; --chip: #e0e9f7;
-        --edge: #1f4480; }
+        --edge: #1f4480; --bg: #eef2f6; }
 .sun { --head: #ffb020; --on-head: #3a0f06; --accent: #8f2308; --on-accent: #ffffff; --link: #8f2308; --chip: #ffecc7;
-       --edge: #ffb020; }
+       --edge: #ffb020; --bg: #eef2f6; }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; }
   .teal { --head: #0f5257; --on-head: #e9edf1; --accent: #8fd3cf; --on-accent: #12171d; --link: #8fd3cf; --chip: #263839;
           --edge: #2a7f85; --bg: #12171d; }
   .plum { --head: #66295a; --on-head: #e9edf1; --accent: #e3a8d3; --on-accent: #12171d; --link: #e3a8d3; --chip: #392a36;
-          --edge: #a0508a; }
+          --edge: #a0508a; --bg: #12171d; }
   .navy { --head: #1f4480; --on-head: #e9edf1; --accent: #a5c4f4; --on-accent: #12171d; --link: #a5c4f4; --chip: #26344b;
-          --edge: #4a78bf; }
+          --edge: #4a78bf; --bg: #12171d; }
   .sun { --head: #ffb020; --on-head: #3a0f06; --accent: #ffbf5c; --on-accent: #211310; --link: #ffbf5c; --chip: #43301f;
-         --edge: #ffb020; }
+         --edge: #ffb020; --bg: #12171d; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
