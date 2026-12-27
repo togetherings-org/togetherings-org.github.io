@@ -11,7 +11,7 @@
 .tools input[type="search"], .pick .open { font: inherit; padding: .4rem .7rem; border: 1px solid var(--muted); border-radius: 10px;
                                            background: var(--card); color: var(--ink); max-width: 100%; }
 .tools input[type="search"] { flex: 1; min-width: 10rem; }
-/* The subjects and tags to tick: the same look as the roadmap's list (roadmap.css in the plans repository). */
+/* The filters to tick: the same look as the roadmap's (roadmap.css in the plans repository), in sections that open and close. */
 .pick { position: relative; }
 .pick .open { display: flex; align-items: center; gap: .6rem; width: 14rem; text-align: left; cursor: pointer; }
 .chosen { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -21,10 +21,19 @@
 .choices { position: absolute; z-index: 5; top: calc(100% + .3rem); left: 0; width: 17rem; max-width: calc(100vw - 2rem);
            background: var(--card); border: 1px solid var(--muted); border-radius: 12px; padding: .5rem;
            box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
-.choices fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.choices fieldset + fieldset { border-top: 1px solid var(--line); margin-top: .4rem; padding-top: .4rem; }
-.choices legend { float: left; width: 100%; padding: .1rem .5rem; font-weight: 700; font-size: .9rem; color: var(--muted); }
-.choices label { clear: both; display: flex; align-items: center; gap: .6rem; padding: .3rem .5rem; border-radius: 8px; cursor: pointer; }
+.choices details + details { border-top: 1px solid var(--line); margin-top: .4rem; padding-top: .4rem; }
+.choices summary { display: flex; align-items: center; gap: .6rem; padding: .3rem .5rem; border-radius: 8px; cursor: pointer;
+                   list-style: none; font-weight: 700; font-size: .9rem; color: var(--muted); }
+.choices summary::-webkit-details-marker { display: none; }
+.choices summary:hover { background: var(--chip); }
+.choices summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.choices summary::after { content: ""; flex: none; width: .45rem; height: .45rem; border: solid; border-width: 0 2px 2px 0;
+                          transform: rotate(45deg); margin: -.2rem .2rem 0; }
+.choices details[open] summary::after { transform: rotate(225deg); margin-top: .2rem; }
+/* How many are ticked, on a closed section only: an open one shows them. */
+.picked { font-weight: 600; color: var(--link); }
+.picked:empty, details[open] .picked { display: none; }
+.choices label { display: flex; align-items: center; gap: .6rem; padding: .3rem .5rem; border-radius: 8px; cursor: pointer; }
 .choices label:hover { background: var(--chip); }
 .choices label.off { color: var(--muted); cursor: default; background: none; }
 .choices input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
@@ -76,6 +85,7 @@
   .types button { padding: .35rem .75rem; }
   .pick { flex: 1 1 9rem; min-width: 0; }
   .pick .open { width: 100%; }
+  .choices { left: auto; right: 0; min-width: 100%; }     /* the button can be on the right, with no room beside it */
   .tools input[type="search"] { flex-basis: 100%; }
 }
 

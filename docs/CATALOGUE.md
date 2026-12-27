@@ -54,6 +54,7 @@ the game's own pull request.
   "title": {"en": "Calibre-Web with Talking Pages", "fr": "Calibre-Web avec Talking Pages"},
   "subtitle": {"en": "E-book library for a server", "fr": "Bibliothèque de livres pour un serveur"},
   "description": {"en": "...", "fr": "..."},
+  "languages": ["en", "fr", "es"],
   "release": false
 }
 ```
@@ -66,6 +67,7 @@ the game's own pull request.
 | `kind` | `game` (the default: described by its manifest) or `listing` (described here) |
 | `category` | For a listing: `tool`, or `make` for "Make your own" |
 | `title`, `subtitle`, `description` | For a listing, in each language |
+| `languages` | For a listing: the languages it can be used in, from its own files (below). A tool needs them: without any, it would go as soon as someone chose a language. |
 | `icon`, `color` | For a listing: a picture on this site (`brand/edugame-hub.svg`) or on the project's own site under it (`timetables/icon.svg`), and its colour |
 | `based_on` | For our version of someone else's project: its name and address, for a "Based on" link |
 | `release` | `false` to leave out the download link |
@@ -75,7 +77,7 @@ A game's manifest section wins over the same settings here.
 
 ## Tags
 
-A tag is a theme with `"tag": true` in `hub.json`. The front page lists tags under the subjects, in the same list to tick:
+A tag is a theme with `"tag": true` in `hub.json`. The front page's filters have the tags in a section after the subjects:
 
 | Tag | What has it |
 |---|---|
@@ -84,6 +86,21 @@ A tag is a theme with `"tag": true` in `hub.json`. The front page lists tags und
 
 A tag that nothing has isn't shown. A new tag goes in `hub.json` first, then in the games: the build stops at a theme it
 doesn't know.
+
+## Languages
+
+A game's languages come from its manifest (`languages`), and a listing's from `catalogue.json`. The front page's filters
+have one choice for each language, whatever the country or keyboard (`en-GB` is English), written in the language itself
+(`AUTONYMS` in `tools/build_hub.py`). They're the languages that a lesson or game has. A tool shows for those it has too, but
+a language that only tools have isn't a choice, since Calibre-Web and BentoPDF have over 20 each: the search box finds them.
+
+Where each listing's languages are, for when they change:
+
+| Listing | Where |
+|---|---|
+| Edugame Hub, Kolibri dark theme, Faya Timetables, Faya Spot | English only: their words are in their pages' code (Faya Timetables: `app/lang/`). Faya Spot's content is English only too (its `docs/content.md`). |
+| Calibre-Web | English, and the folders in `cps/translations/` |
+| BentoPDF | `public/locales/` in BentoPDF, at the version in `bentopdf.json` |
 
 ## Kolibri's labels
 

@@ -70,16 +70,21 @@ KINDS = ("game", "listing")
 # What each thing is: hub.json's "categories" (lesson, game, tool), and "make" for things to make your own games with.
 MAKE = "make"
 ENTRY_KEYS = {"repo", "id", "manifest", "kind", "category", "shelves", "themes", "subtitle", "kolibri", "players",
-              "title", "description", "release", "listed", "icon", "color", "plans", "based_on"}
+              "title", "description", "languages", "release", "listed", "icon", "color", "plans", "based_on"}
 # What a manifest's "catalogue" section may set (the rest comes from the manifest itself).
 MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "listed"}
 # Where a repository found on its own (not in catalogue.json) may have its manifest.
 MANIFEST_PATHS = ("edugame.json", "game/edugame.json")
 
-# Each language's name in itself. The cards list a game's languages once each (en and en-GB are English).
+# Each language's name in itself. The cards list a game's languages once each (en and en-GB are English), and the front
+# page's filters list them in this order.
 AUTONYMS = {
     "en": "English", "fr": "Français", "es": "Español", "pt": "Português", "sw": "Kiswahili",
     "id": "Bahasa Indonesia", "kri": "Krio", "ar": "العربية", "de": "Deutsch", "ha": "Hausa", "yo": "Yorùbá",
+    "be": "Беларуская", "ca": "Català", "cs": "Čeština", "da": "Dansk", "el": "Ελληνικά", "fa": "فارسی", "fi": "Suomi",
+    "gl": "Galego", "hu": "Magyar", "it": "Italiano", "ja": "日本語", "km": "ខ្មែរ", "ko": "한국어", "nl": "Nederlands",
+    "no": "Norsk", "pl": "Polski", "ru": "Русский", "sk": "Slovenčina", "sl": "Slovenščina", "sv": "Svenska",
+    "tr": "Türkçe", "uk": "Українська", "vi": "Tiếng Việt", "zh": "中文",
 }
 
 GOATCOUNTER_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,49}$")
@@ -198,6 +203,13 @@ def check_entry(entry, hub, where):
         problems.append("%s: category must be one of %s." % (where, ", ".join(categories)))
     if entry.get("kind") == "listing" and entry.get("category") not in categories:
         problems.append("%s: a listing needs a category (%s)." % (where, ", ".join(categories)))
+    if entry.get("kind") == "listing" and entry.get("category") != MAKE and not entry.get("languages"):
+        problems.append("%s: a listing on the front page needs its languages, or the language filter hides it." % where)
+    if "languages" in entry:
+        if entry.get("kind") != "listing":
+            problems.append("%s: only a listing's languages go here (a game's are in its manifest)." % where)
+        problems += ["%s: language %r has no name in build_hub.py's AUTONYMS." % (where, c)
+                     for c in entry["languages"] if base_language(c) not in AUTONYMS]
     for key in ("listed", "plans"):
         if key in entry and not isinstance(entry[key], bool):
             problems.append("%s: %s must be true or false." % (where, key))
@@ -301,7 +313,7 @@ def load_item(entry, hub, source, warn):
         item["type"] = "listing"
         item["title"] = {c: text_of(entry.get("title"), c) for c in hub["languages"]}
         item["description"] = {c: text_of(entry.get("description"), c) for c in hub["languages"]}
-        item["languages"] = []
+        item["languages"] = entry.get("languages", [])
         for key in ("icon", "color", "based_on"):        # a listing's icon is one of this site's own files, like brand/edugame-kit.svg
             if key in entry:
                 item[key] = entry[key]
@@ -403,14 +415,13 @@ def fill(template, **values):
     return template
 
 
+def base_language(code):
+    """The language without its country or keyboard: en for en-GB."""
+    return code.split("-")[0].lower()
+
+
 def language_names(codes):
-    names = []
-    for code in codes:
-        base = code.split("-")[0].lower()
-        name = AUTONYMS.get(base, code)
-        if name not in names:
-            names.append(name)
-    return names
+    return list(dict.fromkeys(AUTONYMS.get(base_language(code), code) for code in codes))
 
 
 def name_of(group, item_id, code, hub):
@@ -422,8 +433,7 @@ def name_of(group, item_id, code, hub):
 
 def plain(text):
     """Lower case without accents, for the search box (hub.js does the same to what's typed)."""
-    text = unicodedata.normalize("NFD", text.lower())
-    return "".join(c for c in text if unicodedata.category(c) != "Mn")
+    return re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", text.lower()))
 
 
 def in_short(text, longest=95):
@@ -460,9 +470,11 @@ def card(item, code, words, hub, root):
         picture = '<img class="icon" src="%s%s" alt="" width="48" height="48">' % (root, esc(item["icon"]))
     else:
         picture = '<span class="icon letter" aria-hidden="true">%s</span>' % esc(title[:1])
-    out = ['<li class="item%s" id="g-%s" data-type="%s" data-shelves="%s" data-tags="%s" data-search="%s"%s>' % (
+    out = ['<li class="item%s" id="g-%s" data-type="%s" data-shelves="%s" data-tags="%s" data-languages="%s" '
+           'data-search="%s"%s>' % (
                " has-subject" if subjects else "", item["id"], item["category"], esc(" ".join(item["shelves"])),
-               esc(" ".join(tags)), esc(plain(search)), ' style="--c: %s"' % esc(item["color"]) if item.get("color") else ""),
+               esc(" ".join(tags)), esc(" ".join(dict.fromkeys(map(base_language, item["languages"])))),
+               esc(plain(search)), ' style="--c: %s"' % esc(item["color"]) if item.get("color") else ""),
            '<div class="card-top">%s<div>' % picture,
            '<h3 class="card-title"><a href="%s">%s</a></h3>' % (esc(link), esc(title))]
     if subjects:
@@ -751,6 +763,32 @@ def whole_page(current, code, hub, words, goatcounter, title, about, header, mai
        "".join('<script src="%s%s"></script>\n' % (root, name) for name in scripts))
 
 
+def filter_sections(listed, code, words, hub):
+    """The front page's filters: a section to open and close for subjects, tags, and languages, with a box to tick for
+    each one that something has. Closed, it says how many are ticked in it (hub.js)."""
+    # A tool can have dozens of languages. The ones to choose from are those of the lessons and games, so the list stays
+    # short: a tool shows for the ones it has too, and the search box finds the rest.
+    spoken = {base_language(c) for i in listed if i["category"] != "tool" for c in i["languages"]}
+    spoken = [c for c in AUTONYMS if c in spoken] + sorted(spoken - set(AUTONYMS))
+    sections = []
+    for of, title, is_open, choices in (
+            ("subject", "subjects", True, [(s["id"], s[code], "", sum(s["id"] in i["shelves"] for i in listed))
+                                           for s in hub["shelves"]]),
+            ("tag", "tags", True, [(t["id"], t[code], "", sum(t["id"] in i["themes"] for i in listed))
+                                   for t in hub["themes"] if t.get("tag")]),
+            ("language", "languages", False, [(c, AUTONYMS.get(c, c), ' lang="%s"' % esc(c), sum(
+                c in map(base_language, i["languages"]) for i in listed)) for c in spoken])):
+        boxes = ['<label><input type="checkbox" data-of="%s" value="%s"> <span class="what"%s>%s</span> '
+                 '<span class="many">%d</span></label>' % (of, esc(value), lang, esc(name), n)
+                 for value, name, lang, n in choices if n]
+        if boxes:
+            sections.append('<details data-of="%s"%s><summary><span class="what">%s</span> <span class="picked" data-one="%s" '
+                            'data-more="%s"></span></summary>\n<div role="group" aria-label="%s">\n%s\n</div></details>' % (
+                                of, " open" if is_open else "", esc(words[title]), esc(words["selected_one"]),
+                                esc(words["selected_more"]), esc(words[title]), "\n".join(boxes)))
+    return sections
+
+
 def front_page(items, code, hub, words, goatcounter):
     """The front page: every lesson, game, and tool, with a switch, subjects and tags to tick, and a search box (hub.js)."""
     root = "" if code == "en" else "../"
@@ -761,17 +799,7 @@ def front_page(items, code, hub, words, goatcounter):
     switch = ['<button type="button" data-type="" aria-pressed="true">%s</button>' % esc(words["all"])]
     switch += ['<button type="button" data-type="%s" aria-pressed="false">%s</button>' % (c["id"], esc(c[code]))
                for c in kinds]
-    choices = []
-    for of, group, legend in (("shelves", hub["shelves"], "subject"),
-                              ("themes", [t for t in hub["themes"] if t.get("tag")], "tag")):
-        boxes = []
-        for choice in group:
-            n = sum(choice["id"] in i[of] for i in listed)
-            if n:
-                boxes.append('<label><input type="checkbox" data-of="%s" value="%s"> <span class="what">%s</span> '
-                             '<span class="many">%d</span></label>' % (legend, choice["id"], esc(choice[code]), n))
-        if boxes:
-            choices.append('<fieldset><legend>%s</legend>\n%s\n</fieldset>' % (esc(words[legend]), "\n".join(boxes)))
+    filters = "\n".join(filter_sections(listed, code, words, hub))
     sections = ['<section class="category" aria-labelledby="c-%s">\n<h2 id="c-%s">%s</h2>\n<ul class="list">\n%s\n</ul>\n'
                 '</section>' % (c["id"], c["id"], esc(c[code]), "\n".join(
                     card(i, code, words, hub, root) for i in listed if i["category"] == c["id"]))
@@ -787,7 +815,7 @@ def front_page(items, code, hub, words, goatcounter):
             '<div class="choices" id="choices" hidden>\n%s\n</div></div>\n'
             '<label class="sr" for="find">%s</label><input id="find" type="search" placeholder="%s" autocomplete="off">\n'
             '%s\n</div>\n<p id="nothing" class="nothing" role="status" hidden>%s %s</p>\n%s\n</main>'
-            % (esc(words["show"]), "".join(switch), *[esc(words["subjects_and_tags"])] * 3, "\n".join(choices),
+            % (esc(words["show"]), "".join(switch), *[esc(words["filters"])] * 3, filters,
                esc(words["search"]), esc(words["search"]), everything % " hidden", esc(words["nothing"]), everything % "", "\n".join(sections)))
     ld = '<script type="application/ld+json">\n%s\n</script>\n' % json_ld(items, code, words, hub)
     return whole_page("home", code, hub, words, goatcounter, "%s: %s" % (hub["name"], words["title"]), words["intro"],
