@@ -82,7 +82,7 @@ A tag is a theme with `"tag": true` in `hub.json`. The front page's filters have
 | Tag | What has it |
 |---|---|
 | `hub-required` ("Hub required") | Every game that runs on Edugame Hub (its manifest's `type` is `server`). The build adds it (the theme's `"type": "server"`), so no game sets it. |
-| `puzzles` ("Puzzles") | Games that say so: `"themes": ["puzzles"]` in the manifest's `catalogue` section (Sparkle, Bobo na Mi) |
+| `puzzles` ("Puzzles") | Games that say so: `"themes": ["puzzles"]` in the manifest's `catalogue` section (Sparkle, Arc Sudoku, Bobo na Mi) |
 
 A tag that nothing has isn't shown. A new tag goes in `hub.json` first, then in the games: the build stops at a theme it
 doesn't know.
