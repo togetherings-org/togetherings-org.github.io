@@ -2,7 +2,7 @@
 <style>body{margin:0;display:flex;gap:24px;background:#888;align-items:flex-start}iframe{border:0;background:#fff;flex:none}pre{background:#fff;color:#000;margin:0;font:14px/1.35 monospace;padding:8px;white-space:pre-wrap}</style><body><script>
 // #page|width|height|theme|steps ; ... or #check
 function $(d,s){return Array.prototype.slice.call(d.querySelectorAll(s));}
-function frame(page,w,h){return new Promise(function(ok){var f=document.createElement("iframe");f.width=w;f.height=h;f.src=page;f.onload=function(){setTimeout(function(){ok(f);},150);};document.body.appendChild(f);});}
+function frame(page,w,h){return new Promise(function(ok){var f=document.createElement("iframe");f.setAttribute("aria-hidden","true");f.width=w;f.height=h;f.src=page;f.onload=function(){setTimeout(function(){ok(f);},150);};document.body.appendChild(f);});}
 function theme(f,t){$(f.contentDocument,"link[rel=stylesheet]").forEach(function(l){Array.prototype.forEach.call(l.sheet.cssRules,function(r){if(r.media&&(r.dk||/prefers-color-scheme/.test(r.media.mediaText))){r.dk=1;r.media.mediaText=t==="dark"?"all":"not all";}});});
  var s=f.contentDocument.getElementById("snow");if(s&&s.checked)s.click();}
 function step(f,s){var d=f.contentDocument,a=s.split(":");
