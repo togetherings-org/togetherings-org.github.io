@@ -85,6 +85,7 @@
   .types button { padding: .35rem .75rem; }
   .pick { flex: 1 1 9rem; min-width: 0; }
   .pick .open { width: 100%; }
+  .choices { left: auto; right: 0; min-width: 100%; }     /* the button can be on the right, with no room beside it */
   .tools input[type="search"] { flex-basis: 100%; }
 }
 
