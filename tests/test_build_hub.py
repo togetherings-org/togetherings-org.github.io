@@ -113,7 +113,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(self.en.count('<ul class="list">'), 2)
         self.assertNotIn('id="g-kit-repo"', self.en)                 # things to make games with have their own page
 
-    def test_subjects_and_tags_say_how_many(self):
+    def test_the_filters_say_how_many(self):
         choice = '<label><input type="checkbox" data-of="%s" value="%s"> <span class="what">%s</span> <span class="many">%d</span></label>'
         self.assertIn(choice % ("subject", "music", "Music", 1), self.en)
         self.assertIn(choice % ("subject", "reading", "Lecture et écriture", 1), self.fr)
@@ -123,7 +123,29 @@ class BuildTest(unittest.TestCase):
         self.assertIn(choice % ("tag", "hub-required", "Hub required", 1), self.en)
         self.assertIn(choice % ("tag", "hub-required", "Hub requis", 1), self.fr)
         self.assertNotIn('value="our-world"', self.en)
-        self.assertLess(self.en.index("<legend>Subject</legend>"), self.en.index("<legend>Tag</legend>"))
+        # Languages come last, each in its own language: en and en-GB are one.
+        choice = choice.replace('class="what"', 'class="what" lang="%s"')
+        for page in (self.en, self.fr):
+            self.assertIn(choice % ("language", "en", "en", "English", 3), page)
+            self.assertIn(choice % ("language", "fr", "fr", "Français", 1), page)
+        self.assertNotIn('value="en-GB"', self.en)
+
+    def test_the_filters_open_and_close(self):
+        parts = re.findall(r'<details data-of="(\w+)"( open)?><summary><span class="what">([^<]+)</span>', self.en)
+        self.assertEqual(parts, [("subject", " open", "Subjects"), ("tag", " open", "Tags"), ("language", "", "Languages")])
+        self.assertIn('<span class="chosen" data-none="Filters">Filters</span>', self.en)
+        self.assertIn('<span class="chosen" data-none="Filtres">Filtres</span>', self.fr)
+        self.assertIn('data-one="{n} sélectionnée" data-more="{n} sélectionnées"', self.fr)
+
+    def test_languages(self):
+        self.assertRegex(self.en, 'id="g-word-game" [^>]*data-languages="en fr"')
+        hub, words = build_hub.load_json(os.path.join(ROOT, "hub.json")), build_hub.load_words("en")
+        tool = {"id": "t", "category": "tool", "shelves": [], "themes": [], "languages": ["fr", "de"]}
+        game = {"id": "g", "category": "game", "shelves": [], "themes": [], "languages": ["en", "fr-CA"]}
+        found = build_hub.filter_sections([tool, game], "en", words, hub)
+        # A tool is counted for the languages it has, but one that only tools have isn't a choice.
+        self.assertEqual(re.findall(r'value="(\w+)">.*?<span class="many">(\d)<', found[0]), [("en", "1"), ("fr", "2")])
+        self.assertEqual(build_hub.plain("Ελληνικά ខ្មែរ"), "ελληνικα ខ្មែរ")      # accents only, as hub.js does
 
     def test_tags(self):
         # From the manifest's themes, and hub-required for every Server Game.
@@ -253,7 +275,7 @@ class BuildTest(unittest.TestCase):
 
     def test_what_a_listing_is_based_on(self):
         hub, words = build_hub.load_json(os.path.join(ROOT, "hub.json")), build_hub.load_words("fr")
-        entry = {"repo": "ours", "kind": "listing", "category": "tool", "title": {"en": "Ours"}, "icon": "others/calibre-web.png",
+        entry = {"repo": "ours", "kind": "listing", "category": "tool", "languages": ["en"], "title": {"en": "Ours"}, "icon": "others/calibre-web.png",
                  "based_on": {"name": "Theirs", "url": "https://example.org/theirs"}, "release": False}
         self.assertEqual(build_hub.check_entry(entry, hub, "x"), [])
         item = build_hub.load_item(entry, hub, build_hub.LocalSource(REPOS), None)
@@ -404,7 +426,7 @@ class BuildTest(unittest.TestCase):
 
     def test_no_placeholders_left(self):
         for page in self.pages.values():
-            leftover = set(re.findall(r"\{[a-z_]+\}", page)) - {"{name}", "{nothing}"}
+            leftover = set(re.findall(r"\{[a-z_]+\}", page)) - {"{name}", "{nothing}", "{n}"}
             self.assertEqual(leftover, set())
 
 
@@ -431,6 +453,11 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(self.problems(category="course"))
         self.assertTrue(self.problems(kind="listing"))              # a listing needs a category
         self.assertTrue(self.problems(listed="no"))
+        self.assertTrue(self.problems(kind="listing", category="tool"))      # nor without its languages
+        self.assertTrue(self.problems(kind="listing", category="tool", languages=["xx"]))
+        self.assertTrue(self.problems(languages=["en"]))            # a game's are in its manifest
+        self.assertEqual(self.problems(kind="listing", category="tool", languages=["en", "pt-BR"]), [])
+        self.assertEqual(self.problems(kind="listing", category="make"), [])
 
     def test_no_goatcounter_code_no_counting(self):
         with tempfile.TemporaryDirectory() as tmp:

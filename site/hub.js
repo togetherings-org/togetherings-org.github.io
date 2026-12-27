@@ -1,4 +1,4 @@
-// The front page's switch (lessons, games, tools), subjects and tags, and search box. Without JavaScript everything is
+// The front page's switch (lessons, games, tools), filters (subjects, tags, languages), and search box. Without JavaScript everything is
 // still listed: they only show once this script runs. The other pages use the first part only.
 (function () {
   "use strict";
@@ -24,9 +24,12 @@
   }
   var type = "";
   var types = all(".types button");
-  // The list of subjects and tags to tick, which works like the roadmap's (roadmap.js in the plans repository).
+  // The filters to tick, which work like the roadmap's (roadmap.js in the plans repository). Here their sections open and
+  // close, and a closed one says how many are ticked in it.
   var pick = document.querySelector(".pick"), open = pick.querySelector(".open"), chosen = pick.querySelector(".chosen");
   var choices = document.getElementById("choices"), boxes = all("input", choices);
+  var sections = all("details", choices);
+  var holds = { subject: "data-shelves", tag: "data-tags", language: "data-languages" };     // where each item says what it has
   var find = document.getElementById("find");
   var nothing = document.getElementById("nothing");
   var everything = all(".everything");
@@ -46,31 +49,37 @@
     return !wanted.length || list.some(function (x) { return wanted.indexOf(x) >= 0; });
   }
 
-  // Either of two subjects, or of two tags, will do; a subject and a tag must both match.
+  // Either of two subjects will do, and so on; a subject, a tag, and a language must all match.
   function update() {
     var words = plain(find.value).split(/\s+/).filter(Boolean);
-    var subjects = ticked("subject"), tags = ticked("tag");
+    var kinds = Object.keys(holds), wanted = kinds.map(ticked);
     var counts = {}, shown = 0;
     function count(key) { counts[key] = (counts[key] || 0) + 1; }
     items.forEach(function (item) {
-      var mySubjects = item.getAttribute("data-shelves").split(" "), myTags = item.getAttribute("data-tags").split(" ");
+      var mine = kinds.map(function (k) { return item.getAttribute(holds[k]).split(" "); });
       var text = item.getAttribute("data-search");
       var ok = (!type || item.getAttribute("data-type") === type) &&
                words.every(function (w) { return text.indexOf(w) >= 0; });
-      var subjectFits = any(mySubjects, subjects), tagFits = any(myTags, tags);
-      if (ok && tagFits) mySubjects.forEach(function (s) { count("subject " + s); });
-      if (ok && subjectFits) myTags.forEach(function (t) { count("tag " + t); });
-      item.hidden = !(ok && subjectFits && tagFits);
+      var fits = kinds.map(function (k, i) { return any(mine[i], wanted[i]); });
+      // Each choice is counted with what's ticked in the other sections, not in its own.
+      kinds.forEach(function (k, i) {
+        if (ok && fits.every(function (f, j) { return f || j === i; })) mine[i].forEach(function (x) { count(k + " " + x); });
+      });
+      item.hidden = !(ok && fits.every(Boolean));
       if (!item.hidden) shown++;
     });
     // A category with nothing to show goes, with its heading.
     categories.forEach(function (c) { c.hidden = !c.querySelector(".item:not([hidden])"); });
-    // Beside each subject and tag: how many there'd be. One that would show nothing can't be ticked.
+    // Beside each choice: how many there'd be. One that would show nothing can't be ticked.
     boxes.forEach(function (b) {
       var n = counts[b.getAttribute("data-of") + " " + b.value] || 0;
       b.parentNode.querySelector(".many").textContent = n;
       b.disabled = !n && !b.checked;
       b.parentNode.className = b.disabled ? "off" : "";
+    });
+    sections.forEach(function (s) {
+      var n = ticked(s.getAttribute("data-of")).length, picked = s.querySelector(".picked");
+      picked.textContent = n ? picked.getAttribute(n === 1 ? "data-one" : "data-more").replace("{n}", n) : "";
     });
     var names = boxes.filter(function (b) { return b.checked; })
                      .map(function (b) { return b.parentNode.querySelector(".what").textContent; });
