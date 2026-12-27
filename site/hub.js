@@ -1,5 +1,5 @@
-// The front page's switch (lessons, games, tools), subjects, and search box. Without JavaScript everything is still
-// listed: they only show once this script runs. The other pages use the first part only.
+// The front page's switch (lessons, games, tools), subjects and tags, and search box. Without JavaScript everything is
+// still listed: they only show once this script runs. The other pages use the first part only.
 (function () {
   "use strict";
   // A link to a folded part of the page ("How to add them") opens it.
@@ -24,7 +24,9 @@
   }
   var type = "";
   var types = all(".types button");
-  var subject = document.getElementById("subject");
+  // The list of subjects and tags to tick, which works like the roadmap's (roadmap.js in the plans repository).
+  var pick = document.querySelector(".pick"), open = pick.querySelector(".open"), chosen = pick.querySelector(".chosen");
+  var choices = document.getElementById("choices"), boxes = all("input", choices);
   var find = document.getElementById("find");
   var nothing = document.getElementById("nothing");
   var everything = all(".everything");
@@ -36,34 +38,53 @@
     return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
+  function ticked(of) {
+    return boxes.filter(function (b) { return b.checked && b.getAttribute("data-of") === of; })
+                .map(function (b) { return b.value; });
+  }
+  function any(list, wanted) {
+    return !wanted.length || list.some(function (x) { return wanted.indexOf(x) >= 0; });
+  }
+
+  // Either of two subjects, or of two tags, will do; a subject and a tag must both match.
   function update() {
     var words = plain(find.value).split(/\s+/).filter(Boolean);
+    var subjects = ticked("subject"), tags = ticked("tag");
     var counts = {}, shown = 0;
+    function count(key) { counts[key] = (counts[key] || 0) + 1; }
     items.forEach(function (item) {
-      var subjects = item.getAttribute("data-shelves").split(" ");
+      var mySubjects = item.getAttribute("data-shelves").split(" "), myTags = item.getAttribute("data-tags").split(" ");
       var text = item.getAttribute("data-search");
       var ok = (!type || item.getAttribute("data-type") === type) &&
                words.every(function (w) { return text.indexOf(w) >= 0; });
-      if (ok) subjects.forEach(function (s) { counts[s] = (counts[s] || 0) + 1; });
-      item.hidden = !(ok && (!subject.value || subjects.indexOf(subject.value) >= 0));
+      var subjectFits = any(mySubjects, subjects), tagFits = any(myTags, tags);
+      if (ok && tagFits) mySubjects.forEach(function (s) { count("subject " + s); });
+      if (ok && subjectFits) myTags.forEach(function (t) { count("tag " + t); });
+      item.hidden = !(ok && subjectFits && tagFits);
       if (!item.hidden) shown++;
     });
     // A category with nothing to show goes, with its heading.
     categories.forEach(function (c) { c.hidden = !c.querySelector(".item:not([hidden])"); });
-    // Each subject says how many there are of what's chosen beside it.
-    all("option[data-name]", subject).forEach(function (o) {
-      var n = counts[o.value] || 0;
-      o.textContent = o.getAttribute("data-name") + " (" + n + ")";
-      o.disabled = n === 0 && !o.selected;
+    // Beside each subject and tag: how many there'd be. One that would show nothing can't be ticked.
+    boxes.forEach(function (b) {
+      var n = counts[b.getAttribute("data-of") + " " + b.value] || 0;
+      b.parentNode.querySelector(".many").textContent = n;
+      b.disabled = !n && !b.checked;
+      b.parentNode.className = b.disabled ? "off" : "";
     });
+    var names = boxes.filter(function (b) { return b.checked; })
+                     .map(function (b) { return b.parentNode.querySelector(".what").textContent; });
+    chosen.textContent = !names.length ? chosen.getAttribute("data-none")
+                                       : names[0] + (names.length > 1 ? " + " + (names.length - 1) : "");
+    open.querySelector(".sr").hidden = !names.length;
     types.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-type") === type)); });
     nothing.hidden = shown > 0;
-    everything[0].hidden = shown === 0 || !(type || subject.value || words.length);
+    everything[0].hidden = shown === 0 || !(type || names.length || words.length);
   }
 
   function showEverything() {
     type = "";
-    subject.value = "";
+    boxes.forEach(function (b) { b.checked = false; });
     find.value = "";
     update();
   }
@@ -74,12 +95,26 @@
       update();
     });
   });
-  subject.addEventListener("change", update);
+  function shut(back) {
+    if (choices.hidden) return;
+    choices.hidden = true;
+    open.setAttribute("aria-expanded", "false");
+    if (back) open.focus();
+  }
+  open.addEventListener("click", function () {
+    if (!choices.hidden) return shut();
+    choices.hidden = false;
+    open.setAttribute("aria-expanded", "true");
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(pick.contains(document.activeElement)); });
+  document.addEventListener("click", function (e) { if (!pick.contains(e.target)) shut(); });
+  pick.addEventListener("focusout", function (e) { if (e.relatedTarget && !pick.contains(e.relatedTarget)) shut(); });
+  boxes.forEach(function (b) { b.addEventListener("change", update); });
   find.addEventListener("input", update);
   everything.forEach(function (button) {
     button.addEventListener("click", function () {
       showEverything();
-      subject.focus({ preventScroll: true });     // the button that was pressed has gone
+      open.focus({ preventScroll: true });     // the button that was pressed has gone
     });
   });
   // A browser may put back what was chosen before the page was left.

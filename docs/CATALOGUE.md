@@ -1,9 +1,9 @@
 # The catalogue
 
 Everything on the front page is a **lesson**, a **game**, or a **tool**, with one or more **subjects** (the shelves) to
-choose from. Something in two subjects has one card, and shows for either. A tool may have no subject. Things for making
-your own games (`make`) have their own page, and stay in the site's `catalogue.json`, which the organization's GitHub page
-is made from.
+choose from, and may have **tags** (below). Something in two subjects has one card, and shows for either. A tool may
+have no subject. Things for making your own games (`make`) have their own page, and stay in the site's `catalogue.json`,
+which the organization's GitHub page is made from.
 
 - A **lesson** teaches something new, step by step, with practice and a check (LIT, Faya Digital Skills, Flame Music,
   WICK).
@@ -28,7 +28,7 @@ is made from.
 |---|---|
 | `category` | `lesson`, `game`, or `tool` (above). Without it, `game`. |
 | `kolibri` | Kolibri's own labels (below). **The subject comes from `categories`**: `hub.json` says which Kolibri categories belong on each shelf. |
-| `themes` | Themes that cross subjects, from `hub.json`: the search box finds them |
+| `themes` | Themes that cross subjects, from `hub.json`: the search box finds them, and the ones that are tags are in the front page's list too (below) |
 | `players` | `solo`, `group`, or `both` |
 | `shelves` | Only when the subject worked out from Kolibri's categories is wrong: the shelves to use instead |
 | `listed` | `false` keeps it off the site for now |
@@ -40,7 +40,8 @@ the game's own pull request.
 
 **`catalogue.json`** here only says:
 - **the order** things come in (a game not named here comes after the others, found on its own: every public
-  repository of the organization with an `edugame.json` at the top or in `game/`);
+  repository of the organization with an `edugame.json` at the top or in `game/`). On the front page, games that need
+  Edugame Hub come after the rest of the games, whatever their place here;
 - **where a manifest is** when it isn't `edugame.json` at the top (`game/edugame.json`, or a hub game's
   `games/wiki-blaze/edugame-hub.json`, with an `id`, since one repository holds several games);
 - **listings**, for things with no manifest of their own (Edugame Hub, Calibre-Web, Faya Timetables, the kit, and the template):
@@ -71,6 +72,18 @@ the game's own pull request.
 | `plans` | `false` to leave out the "What's next" link to its row on the plans page, for something with no issues of its own |
 
 A game's manifest section wins over the same settings here.
+
+## Tags
+
+A tag is a theme with `"tag": true` in `hub.json`. The front page lists tags under the subjects, in the same list to tick:
+
+| Tag | What has it |
+|---|---|
+| `hub-required` ("Hub required") | Every game that runs on Edugame Hub (its manifest's `type` is `server`). The build adds it (the theme's `"type": "server"`), so no game sets it. |
+| `puzzles` ("Puzzles") | Games that say so: `"themes": ["puzzles"]` in the manifest's `catalogue` section (Sparkle, Bobo na Mi) |
+
+A tag that nothing has isn't shown. A new tag goes in `hub.json` first, then in the games: the build stops at a theme it
+doesn't know.
 
 ## Kolibri's labels
 
