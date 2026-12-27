@@ -39,7 +39,9 @@ The build also writes:
 - **`catalogue.json`** on the site, the same data in one file, for other tools (a Kolibri channel, the games page);
 - **`shared.json`**, the menu, footer, snow, and visit counter for the roadmap, which the plans repository puts in its page. A
   change here reaches it a few minutes after this site is published, which has the roadmap built again;
-- **`sitemap.xml`** and **`robots.txt`**, listing the hub and every game's site.
+- **`sitemap.xml`** and **`robots.txt`**, listing the hub and every game's site;
+- **pages at a renamed game's old address** that send people on to the new one (`moved` in `hub.json`: `"old": "new"`), because
+  GitHub does that for a repository but not for its site.
 
 ## Describing Faya Games
 

@@ -1055,6 +1055,32 @@ def public_catalogue(items, hub):
             "items": out}
 
 
+def moved_page(url):
+    """A page that sends people on to `url` straight away, and has the link for a browser that doesn't."""
+    u = html.escape(url)
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
+            '<meta http-equiv="refresh" content="0; url=%s">\n<link rel="canonical" href="%s">\n</head>\n'
+            '<body><p><a href="%s">%s</a></p></body>\n</html>\n' % (u, u, u, u, u))
+
+
+def write_moved(out_dir, hub, source):
+    """hub.json's "moved" ({"old name": "new name"}): a game whose repository was renamed. GitHub sends the
+    repository's old address on, but not its site's, so this site has the old address: the front page, each
+    language's, and each package's."""
+    for old, new in hub.get("moved", {}).items():
+        data = source.read(new, "edugame.json")
+        manifest = json.loads(data) if data else {}
+        places = [""]
+        for code in manifest.get("languages", hub["languages"]):
+            places.append(code + "/")
+            places += ["%s/%s/" % (code, p["id"]) for p in manifest.get("packages", [])]
+        for place in places:
+            folder = os.path.join(out_dir, old, *place.split("/"))
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+                f.write(moved_page("%s%s/%s" % (hub["url"], new, place)))
+
+
 def build(out_dir, source, goatcounter=None, warn=None, catalogue=None):
     warn = warn or (lambda message: print("Note: " + message, file=sys.stderr))
     hub = load_json(os.path.join(ROOT, "hub.json"))
@@ -1088,6 +1114,7 @@ def build(out_dir, source, goatcounter=None, warn=None, catalogue=None):
             os.makedirs(place, exist_ok=True)
             with open(os.path.join(place, "index.html"), "w", encoding="utf-8") as f:
                 f.write(words_page(name, items, code, hub, load_words(code), goatcounter))
+    write_moved(out_dir, hub, source)
     with open(os.path.join(out_dir, "shared.json"), "w", encoding="utf-8") as f:
         json.dump(shared_parts(hub, goatcounter), f, ensure_ascii=False, indent=1)
     with open(os.path.join(out_dir, "catalogue.json"), "w", encoding="utf-8") as f:

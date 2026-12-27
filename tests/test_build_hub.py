@@ -321,6 +321,16 @@ class BuildTest(unittest.TestCase):
         self.assertIn("<loc>https://faya.games/fr/make/</loc>", sitemap)
         self.assertEqual(sitemap.count("/plans/</loc>"), 1)
 
+    def test_a_renamed_games_old_address_goes_to_the_new_one(self):
+        with tempfile.TemporaryDirectory() as out:
+            hub = {"moved": {"old-game": "word-game"}, "languages": ["en", "fr"], "url": "https://faya.games/"}
+            manifest = json.dumps({"languages": ["en", "fr"], "packages": [{"id": "one"}]}).encode()
+            source = type("Source", (), {"read": lambda self, repo, path: manifest})()
+            build_hub.write_moved(out, hub, source)
+            for place in ("", "en/", "fr/", "en/one/", "fr/one/"):
+                with open(os.path.join(out, "old-game", place, "index.html"), encoding="utf-8") as f:
+                    self.assertIn('content="0; url=https://faya.games/word-game/%s"' % place, f.read())
+
     def test_the_mark_is_on_the_site_and_in_the_tab(self):
         for name in ("togetherings.svg", "togetherings-square-512.png", "togetherings-small.svg"):
             self.assertTrue(os.path.isfile(os.path.join(self.out, "brand", name)), name)
