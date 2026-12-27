@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Filters preview</title>
+<style>body{margin:0;display:flex;gap:24px;background:#888;align-items:flex-start}iframe{border:0;background:#fff;flex:none}pre{background:#fff;color:#000;margin:0;font:14px/1.35 monospace;padding:8px;white-space:pre-wrap}</style><body><script>
+// #page|width|height|theme|steps ; ... or #check
+function $(d,s){return Array.prototype.slice.call(d.querySelectorAll(s));}
+function frame(page,w,h){return new Promise(function(ok){var f=document.createElement("iframe");f.width=w;f.height=h;f.src=page;f.onload=function(){setTimeout(function(){ok(f);},150);};document.body.appendChild(f);});}
+function theme(f,t){$(f.contentDocument,"link[rel=stylesheet]").forEach(function(l){Array.prototype.forEach.call(l.sheet.cssRules,function(r){if(r.media&&(r.dk||/prefers-color-scheme/.test(r.media.mediaText))){r.dk=1;r.media.mediaText=t==="dark"?"all":"not all";}});});
+ var s=f.contentDocument.getElementById("snow");if(s&&s.checked)s.click();}
+function step(f,s){var d=f.contentDocument,a=s.split(":");
+ if(a[0]==="open")d.querySelector(".pick .open").click();
+ if(a[0]==="part"){d.querySelector('.choices details[data-of="'+a[1]+'"] summary').click();}
+ if(a[0]==="tick"){var v=a[1].split("/");d.querySelector('.choices input[data-of="'+v[0]+'"][value="'+v[1]+'"]').click();}
+ if(a[0]==="type")d.querySelector('.types button[data-type="'+a[1]+'"]').click();
+ if(a[0]==="find"){var i=d.querySelector("input[type=search]");i.value=decodeURIComponent(a[1]);i.dispatchEvent(new Event("input",{bubbles:true}));}
+ if(a[0]==="all")d.querySelector(".everything").click();
+ if(a[0]==="to"){d.querySelector(a[1]).scrollIntoView();}
+}
+function shown(d){return $(d,".item:not([hidden])").map(function(i){return i.id.slice(2);});}
+function many(d,k){return $(d,'.choices input[data-of="'+k+'"]').map(function(b){return b.value+" "+b.parentNode.querySelector(".many").textContent+(b.disabled?" off":"");}).join(", ");}
+async function check(){var out=document.createElement("pre");document.body.appendChild(out);function say(t){out.textContent+=t+"\n";}
+ var pages=["index.html","fr/index.html","plans/index.html"];
+ for(var p of pages)for(var w of [320,360,390,500,640,768,1024,1280]){var f=await frame(p,w,800),d=f.contentDocument,W=f.contentWindow;step(f,"open");
+  if(p!=="plans/index.html")step(f,"part:language");
+  $(d,".choices input").forEach(function(b){if(!b.disabled&&(b.value==="fr"||b.value==="en"))b.click();});if(p!=="plans/index.html")step(f,"part:language");
+  var c=d.querySelector(".choices").getBoundingClientRect(),bad=$(d,".choices *").filter(function(e){var r=e.getBoundingClientRect();return r.width&&(r.right>c.right+.5||r.left<c.left-.5)&&!e.closest(".sr");});
+  var sums=$(d,".choices summary").map(function(s){return Math.round(s.getBoundingClientRect().height);});
+  say(p+" "+w+": page overflow "+(d.documentElement.scrollWidth-W.innerWidth)+", list "+Math.round(c.left)+"-"+Math.round(c.right)+" h"+Math.round(c.height)+", outside "+bad.length+", headings "+sums+", button "+JSON.stringify(d.querySelector(".chosen").textContent));f.remove();}
+ var f=await frame("index.html",1000,800),d=f.contentDocument;function st(t){say(t+" -> ["+d.querySelector(".chosen").textContent+"] "+$(d,".picked").map(function(x){return x.textContent+(x.offsetWidth?"(seen)":"");}).join("|")+" "+shown(d).length+": "+shown(d).join(" ")+"\n   languages "+many(d,"language")+"\n   subjects "+many(d,"subject")+"\n   tags "+many(d,"tag"));}
+ step(f,"open");st("start");step(f,"tick:language/fr");st("fr");step(f,"tick:language/es");st("fr+es");step(f,"tick:language/fr");step(f,"tick:subject/geography");st("es+geography");step(f,"all");st("everything");step(f,"open");step(f,"tick:tag/puzzles");st("puzzles");step(f,"tick:language/sw");step(f,"all");step(f,"tick:language/sw");st("sw");step(f,"all");step(f,"type:tool");st("tools");step(f,"tick:language/fr");st("tools+fr");step(f,"all");
+ for(var q of ["Deutsch","ខ្មែរ","Čeština","한국어","Français"]){step(f,"find:"+q);say("find "+q+" -> "+shown(d).join(" "));}
+ f.remove();say("DONE");}
+(async function(){var h=decodeURIComponent(location.hash.slice(1));if(h==="check")return check();
+ for(var one of h.split(";")){var a=one.split("|"),f=await frame(a[0],a[1],a[2]);theme(f,a[3]);(a[4]||"").split("+").filter(Boolean).forEach(function(s){step(f,s);});}
+ document.title="ready";})();
+</script>

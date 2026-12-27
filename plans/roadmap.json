@@ -1,0 +1,702 @@
+{
+ "updated": "2026-12-27T14:27:38Z",
+ "sections": [
+  {
+   "repo": "plans",
+   "name": "New projects, and ideas for everything",
+   "url": "https://github.com/togetherings-org/plans/issues",
+   "status": null,
+   "stages": {
+    "in-progress": [
+     {
+      "number": 22,
+      "title": "Keeping a Raspberry Pi server working through power cuts",
+      "url": "https://github.com/togetherings-org/plans/issues/22",
+      "id": "plans#22",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-26T12:47:53Z",
+      "closed": null
+     },
+     {
+      "number": 25,
+      "title": "Sign in with Kolibri across the server's programs",
+      "url": "https://github.com/togetherings-org/plans/issues/25",
+      "id": "plans#25",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-26T10:57:23Z",
+      "closed": null
+     },
+     {
+      "number": 61,
+      "title": "One Faya Games channel in Kolibri Studio, made by a script",
+      "url": "https://github.com/togetherings-org/plans/issues/61",
+      "id": "plans#61",
+      "area": "all games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-23T02:22:07Z",
+      "closed": null
+     },
+     {
+      "number": 66,
+      "title": "BentoPDF on Faya Spot: PDF tools that work offline",
+      "url": "https://github.com/togetherings-org/plans/issues/66",
+      "id": "plans#66",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-24T12:30:32Z",
+      "closed": null
+     },
+     {
+      "number": 82,
+      "title": "Translations: one standard for every game, and a fluent speaker for each language",
+      "url": "https://github.com/togetherings-org/plans/issues/82",
+      "id": "plans#82",
+      "area": "all games",
+      "parent": null,
+      "kinds": [
+       "translation",
+       "help wanted"
+      ],
+      "updated": "2026-12-27T04:52:32Z",
+      "closed": null
+     }
+    ],
+    "planned": [
+     {
+      "number": 38,
+      "title": "Publish the Python packages to PyPI",
+      "url": "https://github.com/togetherings-org/plans/issues/38",
+      "id": "plans#38",
+      "area": "organization",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-20T10:32:19Z",
+      "closed": null
+     },
+     {
+      "number": 39,
+      "title": "Flashcards as a question type",
+      "url": "https://github.com/togetherings-org/plans/issues/39",
+      "id": "plans#39",
+      "area": "all games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T20:20:44Z",
+      "closed": null
+     },
+     {
+      "number": 72,
+      "title": "Current progress: needs tidying",
+      "url": "https://github.com/togetherings-org/plans/issues/72",
+      "id": "plans#72",
+      "area": "organization",
+      "parent": null,
+      "kinds": [
+       "documentation"
+      ],
+      "updated": "2026-12-27T05:02:12Z",
+      "closed": null
+     }
+    ],
+    "ideas": [
+     {
+      "number": 3,
+      "title": "Village shop game",
+      "url": "https://github.com/togetherings-org/plans/issues/3",
+      "id": "plans#3",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T20:57:41Z",
+      "closed": null
+     },
+     {
+      "number": 4,
+      "title": "Gambling literacy",
+      "url": "https://github.com/togetherings-org/plans/issues/4",
+      "id": "plans#4",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:38Z",
+      "closed": null
+     },
+     {
+      "number": 5,
+      "title": "Live quiz game, like Kahoot!",
+      "url": "https://github.com/togetherings-org/plans/issues/5",
+      "id": "plans#5",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T20:20:47Z",
+      "closed": null
+     },
+     {
+      "number": 6,
+      "title": "Coding lessons",
+      "url": "https://github.com/togetherings-org/plans/issues/6",
+      "id": "plans#6",
+      "area": "lessons",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:43Z",
+      "closed": null
+     },
+     {
+      "number": 7,
+      "title": "Command line lessons",
+      "url": "https://github.com/togetherings-org/plans/issues/7",
+      "id": "plans#7",
+      "area": "lessons",
+      "parent": 6,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:44Z",
+      "closed": null
+     },
+     {
+      "number": 8,
+      "title": "Calculator lesson",
+      "url": "https://github.com/togetherings-org/plans/issues/8",
+      "id": "plans#8",
+      "area": "lessons",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:45Z",
+      "closed": null
+     },
+     {
+      "number": 9,
+      "title": "Journey game, like The Oregon Trail",
+      "url": "https://github.com/togetherings-org/plans/issues/9",
+      "id": "plans#9",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:40Z",
+      "closed": null
+     },
+     {
+      "number": 10,
+      "title": "Chase game, like Where in the World Is Carmen Sandiego?",
+      "url": "https://github.com/togetherings-org/plans/issues/10",
+      "id": "plans#10",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:41Z",
+      "closed": null
+     },
+     {
+      "number": 11,
+      "title": "Subjects not covered yet",
+      "url": "https://github.com/togetherings-org/plans/issues/11",
+      "id": "plans#11",
+      "area": "lessons",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T21:21:21Z",
+      "closed": null
+     },
+     {
+      "number": 12,
+      "title": "Exam practice",
+      "url": "https://github.com/togetherings-org/plans/issues/12",
+      "id": "plans#12",
+      "area": "lessons",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:47Z",
+      "closed": null
+     },
+     {
+      "number": 13,
+      "title": "Achievements across games",
+      "url": "https://github.com/togetherings-org/plans/issues/13",
+      "id": "plans#13",
+      "area": "all games",
+      "parent": 14,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:49Z",
+      "closed": null
+     },
+     {
+      "number": 14,
+      "title": "Gamification: what we know and ideas for our games",
+      "url": "https://github.com/togetherings-org/plans/issues/14",
+      "id": "plans#14",
+      "area": "all games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:50Z",
+      "closed": null
+     },
+     {
+      "number": 15,
+      "title": "A shared question format (GIFT and QTI)",
+      "url": "https://github.com/togetherings-org/plans/issues/15",
+      "id": "plans#15",
+      "area": "all games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-23T09:28:52Z",
+      "closed": null
+     },
+     {
+      "number": 16,
+      "title": "Open Badges",
+      "url": "https://github.com/togetherings-org/plans/issues/16",
+      "id": "plans#16",
+      "area": "all games",
+      "parent": 14,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:52Z",
+      "closed": null
+     },
+     {
+      "number": 17,
+      "title": "Move Edugame Devices to its own repository",
+      "url": "https://github.com/togetherings-org/plans/issues/17",
+      "id": "plans#17",
+      "area": "all games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:52Z",
+      "closed": null
+     },
+     {
+      "number": 18,
+      "title": "Helping people find games",
+      "url": "https://github.com/togetherings-org/plans/issues/18",
+      "id": "plans#18",
+      "area": "all games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:53Z",
+      "closed": null
+     },
+     {
+      "number": 20,
+      "title": "Android builds",
+      "url": "https://github.com/togetherings-org/plans/issues/20",
+      "id": "plans#20",
+      "area": "all games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:55Z",
+      "closed": null
+     },
+     {
+      "number": 21,
+      "title": "GitHub features for later",
+      "url": "https://github.com/togetherings-org/plans/issues/21",
+      "id": "plans#21",
+      "area": "organization",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-23T07:32:25Z",
+      "closed": null
+     },
+     {
+      "number": 23,
+      "title": "WikiFundi on Internet-in-a-Box",
+      "url": "https://github.com/togetherings-org/plans/issues/23",
+      "id": "plans#23",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:57Z",
+      "closed": null
+     },
+     {
+      "number": 24,
+      "title": "Editing OpenStreetMap offline",
+      "url": "https://github.com/togetherings-org/plans/issues/24",
+      "id": "plans#24",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:58Z",
+      "closed": null
+     },
+     {
+      "number": 26,
+      "title": "HOT: HTML Offline Training",
+      "url": "https://github.com/togetherings-org/plans/issues/26",
+      "id": "plans#26",
+      "area": "lessons",
+      "parent": 6,
+      "kinds": [],
+      "updated": "2026-12-15T09:18:48Z",
+      "closed": null
+     },
+     {
+      "number": 27,
+      "title": "A local app store on the server",
+      "url": "https://github.com/togetherings-org/plans/issues/27",
+      "id": "plans#27",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-23T20:02:39Z",
+      "closed": null
+     },
+     {
+      "number": 28,
+      "title": "Messaging, linking, and syncing servers without the internet",
+      "url": "https://github.com/togetherings-org/plans/issues/28",
+      "id": "plans#28",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-21T22:21:32Z",
+      "closed": null
+     },
+     {
+      "number": 30,
+      "title": "Wrapping open-source puzzle games with the kit",
+      "url": "https://github.com/togetherings-org/plans/issues/30",
+      "id": "plans#30",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-17T07:26:44Z",
+      "closed": null
+     },
+     {
+      "number": 33,
+      "title": "Chess, with ratings",
+      "url": "https://github.com/togetherings-org/plans/issues/33",
+      "id": "plans#33",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T18:41:22Z",
+      "closed": null
+     },
+     {
+      "number": 34,
+      "title": "Public demos: hosting the hub games and our Internet-in-a-Box",
+      "url": "https://github.com/togetherings-org/plans/issues/34",
+      "id": "plans#34",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-20T10:23:29Z",
+      "closed": null
+     },
+     {
+      "number": 40,
+      "title": "A game like Any Human Ever: one random life from everyone who ever lived",
+      "url": "https://github.com/togetherings-org/plans/issues/40",
+      "id": "plans#40",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T20:38:32Z",
+      "closed": null
+     },
+     {
+      "number": 41,
+      "title": "A strategy game like Slay, with a West African setting",
+      "url": "https://github.com/togetherings-org/plans/issues/41",
+      "id": "plans#41",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T20:48:00Z",
+      "closed": null
+     },
+     {
+      "number": 42,
+      "title": "City-building or tycoon game",
+      "url": "https://github.com/togetherings-org/plans/issues/42",
+      "id": "plans#42",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T20:57:40Z",
+      "closed": null
+     },
+     {
+      "number": 43,
+      "title": "Sudoku game that teaches",
+      "url": "https://github.com/togetherings-org/plans/issues/43",
+      "id": "plans#43",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T21:06:30Z",
+      "closed": null
+     },
+     {
+      "number": 44,
+      "title": "Writing games",
+      "url": "https://github.com/togetherings-org/plans/issues/44",
+      "id": "plans#44",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-16T21:10:59Z",
+      "closed": null
+     },
+     {
+      "number": 47,
+      "title": "Setting up classroom laptops to use a Faya Spot",
+      "url": "https://github.com/togetherings-org/plans/issues/47",
+      "id": "plans#47",
+      "area": null,
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-22T00:01:39Z",
+      "closed": null
+     },
+     {
+      "number": 48,
+      "title": "Choosing the Raspberry Pi: three tiers of box",
+      "url": "https://github.com/togetherings-org/plans/issues/48",
+      "id": "plans#48",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-26T17:25:20Z",
+      "closed": null
+     },
+     {
+      "number": 50,
+      "title": "Chromebook firmware: an option to stop laptops switching on when the lid opens",
+      "url": "https://github.com/togetherings-org/plans/issues/50",
+      "id": "plans#50",
+      "area": null,
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-21T09:27:47Z",
+      "closed": null
+     },
+     {
+      "number": 51,
+      "title": "Kolibri accounts: usernames, creating accounts in bulk, and a username tool",
+      "url": "https://github.com/togetherings-org/plans/issues/51",
+      "id": "plans#51",
+      "area": null,
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-21T11:08:50Z",
+      "closed": null
+     },
+     {
+      "number": 52,
+      "title": "A gradebook for Kolibri: marks for work done outside Kolibri",
+      "url": "https://github.com/togetherings-org/plans/issues/52",
+      "id": "plans#52",
+      "area": null,
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-21T10:58:46Z",
+      "closed": null
+     },
+     {
+      "number": 57,
+      "title": "A trading and building game like Catan, with a West African setting",
+      "url": "https://github.com/togetherings-org/plans/issues/57",
+      "id": "plans#57",
+      "area": "games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-22T06:38:12Z",
+      "closed": null
+     },
+     {
+      "number": 63,
+      "title": "Every repository: the same basics (README, icon, links, topics, and files)",
+      "url": "https://github.com/togetherings-org/plans/issues/63",
+      "id": "plans#63",
+      "area": "organization",
+      "parent": null,
+      "kinds": [
+       "documentation"
+      ],
+      "updated": "2026-12-24T01:56:50Z",
+      "closed": null
+     },
+     {
+      "number": 73,
+      "title": "Open-source strategy games for the box and phones: Unciv (with its own server), Mindustry, and others",
+      "url": "https://github.com/togetherings-org/plans/issues/73",
+      "id": "plans#73",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-24T12:09:22Z",
+      "closed": null
+     },
+     {
+      "number": 75,
+      "title": "A reading program: activities, points, and goals for books",
+      "url": "https://github.com/togetherings-org/plans/issues/75",
+      "id": "plans#75",
+      "area": "lessons",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-26T08:42:53Z",
+      "closed": null
+     },
+     {
+      "number": 76,
+      "title": "Several Faya Spot boxes in one area",
+      "url": "https://github.com/togetherings-org/plans/issues/76",
+      "id": "plans#76",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-26T09:31:44Z",
+      "closed": null
+     },
+     {
+      "number": 78,
+      "title": "Reading away from the box, with progress coming back",
+      "url": "https://github.com/togetherings-org/plans/issues/78",
+      "id": "plans#78",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-26T09:31:46Z",
+      "closed": null
+     },
+     {
+      "number": 79,
+      "title": "Set books for exams: read-alongs and resources",
+      "url": "https://github.com/togetherings-org/plans/issues/79",
+      "id": "plans#79",
+      "area": "lessons",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-26T09:32:06Z",
+      "closed": null
+     },
+     {
+      "number": 80,
+      "title": "Opening hours: close distracting apps during class time on a schedule",
+      "url": "https://github.com/togetherings-org/plans/issues/80",
+      "id": "plans#80",
+      "area": "server",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-26T10:57:30Z",
+      "closed": null
+     },
+     {
+      "number": 81,
+      "title": "A solar kit for a box and about 10 laptops",
+      "url": "https://github.com/togetherings-org/plans/issues/81",
+      "id": "plans#81",
+      "area": "server",
+      "parent": 48,
+      "kinds": [],
+      "updated": "2026-12-26T17:25:22Z",
+      "closed": null
+     }
+    ],
+    "done": [
+     {
+      "number": 67,
+      "title": "Current progress: needs tidying",
+      "url": "https://github.com/togetherings-org/plans/issues/67",
+      "id": "plans#67",
+      "area": "organization",
+      "parent": null,
+      "kinds": [
+       "documentation"
+      ],
+      "updated": "2026-12-24T08:01:02Z",
+      "closed": "2026-12-24T08:01:02Z"
+     },
+     {
+      "number": 37,
+      "title": "Count visits on every site, with public numbers linked from each footer",
+      "url": "https://github.com/togetherings-org/plans/issues/37",
+      "id": "plans#37",
+      "area": "organization",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-22T07:49:31Z",
+      "closed": "2026-12-22T07:49:31Z"
+     },
+     {
+      "number": 19,
+      "title": "Finish renaming the games: plain names, not capital acronyms",
+      "url": "https://github.com/togetherings-org/plans/issues/19",
+      "id": "plans#19",
+      "area": "all games",
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-22T02:12:11Z",
+      "closed": "2026-12-22T02:12:11Z"
+     }
+    ]
+   },
+   "release": null
+  },
+  {
+   "repo": "togetherings-org.github.io",
+   "name": "The Faya Games website",
+   "url": "https://github.com/togetherings-org/togetherings-org.github.io/issues",
+   "status": {
+    "number": 4,
+    "title": "The website: current progress",
+    "url": "https://github.com/togetherings-org/togetherings-org.github.io/issues/4",
+    "id": "togetherings-org.github.io#4",
+    "updated": "2026-12-23T07:32:07Z",
+    "body": "**Version:** It has no versions: it's published again when something is merged, when a game's page is published, and once a day.\n\n**Next:** Put the Kolibri channel's token on Use offline, once there is one (togetherings-org/plans#61).\n\n**Done** (English and French):\n- **Front page:** lessons, games, and tools, with a switch, subjects (from Kolibri's categories), and a search box. New games are found by themselves.\n- **Use offline:** downloads from each game's latest release, and how to add them to Kolibri, Moodle, RACHEL, and the rest. Kiwix files show up once a game's release has one.\n- **Make your own:** Edugame Template, Kit, and Hub.\n- **About:** why, how to help, licences, privacy, and contact.\n- **Logos:** Togetherings, Faya Games and its mascot, and Edugame, with their colours.\n- **Plans:** built by the plans repository, with this site's menu, footer, and visit counter.\n\nThe organization's profile (`.github`) is made from the catalogue here, so problems with it are reported here too.\n\n---\nThis issue says how things are now, in three parts: version, next, and done. Anything still to do has an issue of its own ([what goes here](https://github.com/togetherings-org/plans#current-progress)). It's edited to stay current, not commented on.\n\n_Generated by [Claude Code](https://claude.ai/code)_\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_"
+   },
+   "stages": {
+    "in-progress": [],
+    "planned": [],
+    "ideas": [
+     {
+      "number": 5,
+      "title": "Pictures of each game",
+      "url": "https://github.com/togetherings-org/togetherings-org.github.io/issues/5",
+      "id": "togetherings-org.github.io#5",
+      "area": null,
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-15T18:41:40Z",
+      "closed": null
+     },
+     {
+      "number": 23,
+      "title": "A page of its own for Faya Spot",
+      "url": "https://github.com/togetherings-org/togetherings-org.github.io/issues/23",
+      "id": "togetherings-org.github.io#23",
+      "area": null,
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-24T02:25:47Z",
+      "closed": null
+     }
+    ],
+    "done": [
+     {
+      "number": 6,
+      "title": "Link each game to its plans",
+      "url": "https://github.com/togetherings-org/togetherings-org.github.io/issues/6",
+      "id": "togetherings-org.github.io#6",
+      "area": null,
+      "parent": null,
+      "kinds": [],
+      "updated": "2026-12-23T06:53:23Z",
+      "closed": "2026-12-23T06:53:23Z"
+     }
+    ]
+   },
+   "release": null
+  }
+ ]
+}

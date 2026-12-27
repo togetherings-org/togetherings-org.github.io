@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Faya Timetables">
+  <rect width="64" height="64" rx="14" fill="#1f4480"/>
+  <rect x="8" y="11.5" width="48" height="41.5" rx="6" fill="#fff8ef"/>
+  <path d="M8 17.5a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v4.5H8z" fill="#4db8f0"/>
+  <rect x="18.5" y="7" width="5" height="9.5" rx="2.5" fill="#fff8ef"/>
+  <rect x="40.5" y="7" width="5" height="9.5" rx="2.5" fill="#fff8ef"/>
+  <rect x="13.2" y="26.5" width="7.6" height="5.8" rx="2" fill="#fbbf24"/>
+  <rect x="23.2" y="26.5" width="7.6" height="5.8" rx="2" fill="#4fc987"/>
+  <rect x="33.2" y="26.5" width="7.6" height="5.8" rx="2" fill="#f8695c"/>
+  <rect x="43.2" y="26.5" width="7.6" height="5.8" rx="2" fill="#4db8f0"/>
+  <rect x="13.2" y="34.9" width="7.6" height="5.8" rx="2" fill="#4fc987"/>
+  <rect x="23.2" y="34.9" width="7.6" height="5.8" rx="2" fill="#dbe1ea"/>
+  <rect x="13.2" y="43.3" width="7.6" height="5.8" rx="2" fill="#f8695c"/>
+  <rect x="23.2" y="43.3" width="7.6" height="5.8" rx="2" fill="#4db8f0"/>
+  <circle cx="46" cy="45.5" r="14.5" fill="#1f4480"/>
+  <circle cx="46" cy="45.5" r="12" fill="#fbbf24"/>
+  <path d="M46 38.3v7.2l5 3.2" fill="none" stroke="#1f4480" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

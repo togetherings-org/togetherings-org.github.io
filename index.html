@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" class="plum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faya Games: Free learning games and tools</title>
+<meta name="description" content="Games and tools for learning that are free to use, change, and share. Play them here in your browser, or download them to use offline: on your own, at home, in a club, or with a class.">
+<link rel="canonical" href="https://faya.games/">
+<link rel="alternate" hreflang="en" href="https://faya.games/">
+<link rel="alternate" hreflang="fr" href="https://faya.games/fr/">
+<link rel="icon" href="brand/faya-mascot.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="hub.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://faya.games/#site",
+   "name": "Faya Games",
+   "url": "https://faya.games/",
+   "inLanguage": "en",
+   "description": "Games and tools for learning that are free to use, change, and share. Play them here in your browser, or download them to use offline: on your own, at home, in a club, or with a class."
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Lit Typing",
+   "description": "Learn to touch type, one lesson at a time.",
+   "url": "https://faya.games/lit/",
+   "sameAs": "https://github.com/togetherings-org/lit",
+   "inLanguage": [
+    "en",
+    "en-GB",
+    "fr",
+    "es-la",
+    "en-gallium"
+   ],
+   "learningResourceType": "lesson",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Computers"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Typing lessons",
+   "keywords": [
+    "Computers"
+   ],
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/lit.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Faya Digital Skills",
+   "description": "Learn to use phones and computers, step by step, on a pretend phone and computer: first steps, files, the web, and spotting scams.",
+   "url": "https://faya.games/digital-skills/",
+   "sameAs": "https://github.com/togetherings-org/digital-skills",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "learningResourceType": "lesson",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Computers"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Phone and computer lessons",
+   "keywords": [
+    "Computers"
+   ],
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/digital-skills.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Wick Clocks",
+   "description": "Learn how we measure time, and read digital clocks and clocks with hands, one step at a time.",
+   "url": "https://faya.games/wick/",
+   "sameAs": "https://github.com/togetherings-org/wick",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "learningResourceType": "lesson",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Math and time"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Telling the time",
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/wick.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Flame Music",
+   "description": "Learn to read music, from rhythms to notes on the staff and key signatures, and play what you read.",
+   "url": "https://faya.games/flame/",
+   "sameAs": "https://github.com/togetherings-org/flame",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "learningResourceType": "lesson",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Music"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Reading music",
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/flame.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": [
+    "LearningResource",
+    "Game"
+   ],
+   "name": "Sparkle",
+   "description": "Guess the hidden word using letter clues. One new word a day, plus practice words.",
+   "url": "https://faya.games/sparkle/",
+   "sameAs": "https://github.com/togetherings-org/sparkle",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "learningResourceType": "game",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Reading and writing"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Daily word puzzle",
+   "keywords": [
+    "Puzzles"
+   ],
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/sparkle.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": [
+    "LearningResource",
+    "Game"
+   ],
+   "name": "Wiki Blaze",
+   "description": "Get from one Wikipedia article to another by following links, in as few links as you can.",
+   "url": "https://github.com/togetherings-org/edugame-hub",
+   "sameAs": "https://github.com/togetherings-org/edugame-hub",
+   "inLanguage": [
+    "en"
+   ],
+   "learningResourceType": "game",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Reading and writing"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Wikipedia link race",
+   "keywords": [
+    "Our world",
+    "Hub required"
+   ],
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/wiki-blaze.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": [
+    "LearningResource",
+    "Game"
+   ],
+   "name": "Singe Maps",
+   "description": "Find regions, capitals, and flags on maps.",
+   "url": "https://faya.games/singe/",
+   "sameAs": "https://github.com/togetherings-org/singe",
+   "inLanguage": [
+    "en",
+    "fr",
+    "es",
+    "pt",
+    "pt-BR",
+    "sw",
+    "id"
+   ],
+   "learningResourceType": "game",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Geography"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Map game",
+   "keywords": [
+    "Sierra Leone",
+    "Our world"
+   ],
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/singe.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": [
+    "LearningResource",
+    "Game"
+   ],
+   "name": "Beacon Hunt",
+   "description": "Look at a street photo from somewhere in the world and find the country, or the exact place, it was taken in.",
+   "url": "https://github.com/togetherings-org/beacon-hunt",
+   "sameAs": "https://github.com/togetherings-org/beacon-hunt",
+   "inLanguage": [
+    "en"
+   ],
+   "learningResourceType": "game",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Geography"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Street photo guessing game",
+   "keywords": [
+    "Our world",
+    "Hub required"
+   ],
+   "image": "https://faya.games/icons/beacon-hunt.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": [
+    "LearningResource",
+    "Game"
+   ],
+   "name": "Bobo na Mi",
+   "description": "Push Krio words to change the rules, then reach the flag. A puzzle game inspired by Baba Is You.",
+   "url": "https://faya.games/bobo-na-mi/",
+   "sameAs": "https://github.com/togetherings-org/bobo-na-mi",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "learningResourceType": "game",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Reading and writing",
+    "Art and play"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Word puzzles in Krio",
+   "keywords": [
+    "Sierra Leone",
+    "Puzzles"
+   ],
+   "image": "https://faya.games/icons/bobo-na-mi.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": [
+    "LearningResource",
+    "Game"
+   ],
+   "name": "Plenty Heaps",
+   "description": "Grow crops on heaps, sell your harvest for cowries, and get to know the people of a seaside village. Your farm is saved.",
+   "url": "https://faya.games/plenty-heaps/",
+   "sameAs": "https://github.com/togetherings-org/plenty-heaps",
+   "inLanguage": [
+    "en"
+   ],
+   "learningResourceType": "game",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Money and life skills"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Farming game",
+   "keywords": [
+    "Sierra Leone",
+    "Money"
+   ],
+   "image": "https://faya.games/icons/plenty-heaps.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  },
+  {
+   "@type": [
+    "LearningResource",
+    "Game"
+   ],
+   "name": "Smoke Signals",
+   "description": "Write something, draw it, guess it, and pass it on. See how far each idea drifts by the end.",
+   "url": "https://github.com/togetherings-org/edugame-hub",
+   "sameAs": "https://github.com/togetherings-org/edugame-hub",
+   "inLanguage": [
+    "en"
+   ],
+   "learningResourceType": "game",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Reading and writing",
+    "Art and play"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Drawing and guessing game",
+   "keywords": [
+    "Hub required"
+   ],
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/smoke-signals.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "minValue": 2
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Talking Pages",
+   "description": "Read a book while it is read to you. Each word lights up as it's spoken. Tap a word to hear it and see what it means.",
+   "url": "https://faya.games/talking-pages/",
+   "sameAs": "https://github.com/togetherings-org/talking-pages",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "learningResourceType": "tool",
+   "interactivityType": "active",
+   "isAccessibleForFree": true,
+   "about": [
+    "Reading and writing"
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "Togetherings",
+    "url": "https://togetherings.org/",
+    "sameAs": "https://github.com/togetherings-org"
+   },
+   "alternativeHeadline": "Read-along books",
+   "keywords": [
+    "Sierra Leone"
+   ],
+   "license": "https://opensource.org/license/mit",
+   "image": "https://faya.games/icons/talking-pages.svg",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "value": 1
+   }
+  }
+ ]
+}
+</script>
+<script src="snow.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip the menu</a>
+<script>
+  (function () {
+    var KEY = "faya-theme", dark = [];
+    function each(list, use) { Array.prototype.forEach.call(list || [], use); }
+    each(document.styleSheets, function (sheet) {
+      try {
+        each(sheet.cssRules, function (rule) {
+          if (rule.media && /prefers-color-scheme: *dark/.test(rule.media.mediaText)) dark.push([rule, rule.media.mediaText]);
+        });
+      } catch (e) { /* a stylesheet that can't be read keeps the device's theme */ }
+    });
+    function saved() {
+      try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; }
+    }
+    function show(theme) {
+      dark.forEach(function (d) { d[0].media.mediaText = theme === "dark" ? "all" : theme === "light" ? "not all" : d[1]; });
+    }
+    show(saved());
+    window.fayaTheme = function (select) {
+      function update() { select.value = saved(); if (!select.value) select.value = "auto"; show(select.value); }
+      update();
+      select.addEventListener("change", function () {
+        show(select.value);
+        try {
+          if (select.value === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, select.value);
+        } catch (e) { /* not kept, but this page still changes */ }
+      });
+      // Changed in another tab, or on the page someone came back from.
+      window.addEventListener("storage", update);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) update(); });
+    };
+  })();
+</script>
+<nav class="menu" aria-label="Menu"><div class="wrap">
+<a class="home" href="./"><img src="brand/faya-games-clear.svg" alt="" width="36" height="36">Faya Games</a>
+<button type="button" aria-expanded="false" aria-controls="menu-links" data-open="Menu" data-close="Close">Menu</button>
+<ul id="menu-links">
+<li><a href="./" aria-current="page">Games and tools</a></li>
+<li><a href="offline/">Use offline</a></li>
+<li><a href="make/">Make your own</a></li>
+<li><a href="plans/">Plans</a></li>
+<li><a href="about/">About</a></li>
+<li><a href="brand/">Logos</a></li>
+<li class="language"><a href="fr/" hreflang="fr" lang="fr">Français</a></li>
+</ul>
+</div></nav>
+<script>
+  (function () {
+    var menu = document.querySelector(".menu"), button = menu.querySelector("button");
+    function set(open) {
+      menu.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = button.getAttribute(open ? "data-close" : "data-open");
+    }
+    menu.classList.add("folds");
+    button.addEventListener("click", function () { set(!menu.classList.contains("open")); });
+    menu.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) { set(false); button.focus(); }
+    });
+  })();
+</script>
+<header class="top"><div class="wrap">
+<div class="title"><img src="brand/faya-games-tiles-clear.svg" alt="" width="88" height="88">
+<h1><span class="name">Faya Games</span> <span class="what">Free learning games and tools</span></h1></div>
+<p class="intro">Play them here in your browser, or download them to use offline: on your own, at home, in a club, or with a class.</p>
+</div></header>
+<main id="main" class="wrap">
+<div class="tools" hidden>
+<div class="types" role="group" aria-label="Show"><button type="button" data-type="" aria-pressed="true">All</button><button type="button" data-type="lesson" aria-pressed="false">Lessons</button><button type="button" data-type="game" aria-pressed="false">Games</button><button type="button" data-type="tool" aria-pressed="false">Tools</button></div>
+<div class="pick"><button type="button" class="open" aria-expanded="false" aria-controls="choices"><span class="sr" hidden>Filters: </span><span class="chosen" data-none="Filters">Filters</span></button>
+<div class="choices" id="choices" hidden>
+<details data-of="subject" open><summary><span class="what">Subjects</span> <span class="picked" data-one="{n} selected" data-more="{n} selected"></span></summary>
+<div role="group" aria-label="Subjects">
+<label><input type="checkbox" data-of="subject" value="reading"> <span class="what">Reading and writing</span> <span class="many">6</span></label>
+<label><input type="checkbox" data-of="subject" value="geography"> <span class="what">Geography</span> <span class="many">2</span></label>
+<label><input type="checkbox" data-of="subject" value="maths"> <span class="what">Math and time</span> <span class="many">1</span></label>
+<label><input type="checkbox" data-of="subject" value="music"> <span class="what">Music</span> <span class="many">1</span></label>
+<label><input type="checkbox" data-of="subject" value="computers"> <span class="what">Computers</span> <span class="many">2</span></label>
+<label><input type="checkbox" data-of="subject" value="money"> <span class="what">Money and life skills</span> <span class="many">1</span></label>
+<label><input type="checkbox" data-of="subject" value="play"> <span class="what">Art and play</span> <span class="many">2</span></label>
+</div></details>
+<details data-of="tag" open><summary><span class="what">Tags</span> <span class="picked" data-one="{n} selected" data-more="{n} selected"></span></summary>
+<div role="group" aria-label="Tags">
+<label><input type="checkbox" data-of="tag" value="hub-required"> <span class="what">Hub required</span> <span class="many">3</span></label>
+<label><input type="checkbox" data-of="tag" value="puzzles"> <span class="what">Puzzles</span> <span class="many">2</span></label>
+</div></details>
+<details data-of="language"><summary><span class="what">Languages</span> <span class="picked" data-one="{n} selected" data-more="{n} selected"></span></summary>
+<div role="group" aria-label="Languages">
+<label><input type="checkbox" data-of="language" value="en"> <span class="what" lang="en">English</span> <span class="many">18</span></label>
+<label><input type="checkbox" data-of="language" value="fr"> <span class="what" lang="fr">Français</span> <span class="many">10</span></label>
+<label><input type="checkbox" data-of="language" value="es"> <span class="what" lang="es">Español</span> <span class="many">4</span></label>
+<label><input type="checkbox" data-of="language" value="pt"> <span class="what" lang="pt">Português</span> <span class="many">3</span></label>
+<label><input type="checkbox" data-of="language" value="sw"> <span class="what" lang="sw">Kiswahili</span> <span class="many">1</span></label>
+<label><input type="checkbox" data-of="language" value="id"> <span class="what" lang="id">Bahasa Indonesia</span> <span class="many">3</span></label>
+</div></details>
+</div></div>
+<label class="sr" for="find">Find a game or tool</label><input id="find" type="search" placeholder="Find a game or tool" autocomplete="off">
+<button type="button" class="everything" hidden>Show everything</button>
+</div>
+<p id="nothing" class="nothing" role="status" hidden>Nothing matches. <button type="button" class="everything">Show everything</button></p>
+<section class="category" aria-labelledby="c-lesson">
+<h2 id="c-lesson">Lessons</h2>
+<ul class="list">
+<li class="item has-subject" id="g-lit" data-type="lesson" data-shelves="computers" data-tags="" data-languages="en fr es" data-search="lit typing typing lessons learn to touch type, one lesson at a time. computers computers computers english francais espanol" style="--c: #1c3557">
+<div class="card-top"><img class="icon" src="icons/lit.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/lit/">Lit Typing</a></h3>
+<p class="subject">Computers</p>
+<p class="subtitle">Typing lessons</p>
+</div></div>
+<p class="about">Learn to touch type, one lesson at a time.</p>
+<div class="actions">
+<a class="button" href="/lit/">Play</a>
+<span class="langs">English, Français, Español</span>
+<details><summary>Details<span class="sr">: Lit Typing</span></summary>
+<p class="needs">Keeps scores · Single-player</p>
+<p class="needs">Languages: English, Français, Español</p>
+<p><a href="https://github.com/togetherings-org/lit">Source</a> · <a href="plans/#lit">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-digital-skills" data-type="lesson" data-shelves="computers" data-tags="" data-languages="en fr" data-search="faya digital skills phone and computer lessons learn to use phones and computers, step by step, on a pretend phone and computer: first steps, files, the web, and spotting scams. computers computers computers english francais" style="--c: #1e6b46">
+<div class="card-top"><img class="icon" src="icons/digital-skills.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/digital-skills/">Faya Digital Skills</a></h3>
+<p class="subject">Computers</p>
+<p class="subtitle">Phone and computer lessons</p>
+</div></div>
+<p class="about">Learn to use phones and computers, step by step, on a pretend phone and computer: first steps<span class="cut">…</span><span class="rest">, files, the web, and spotting scams.</span></p>
+<div class="actions">
+<a class="button" href="/digital-skills/">Play</a>
+<span class="langs">English, Français</span>
+<details><summary>Details<span class="sr">: Faya Digital Skills</span></summary>
+<p class="needs">Keeps scores · Single-player</p>
+<p class="needs">Languages: English, Français</p>
+<p><a href="https://github.com/togetherings-org/digital-skills">Source</a> · <a href="plans/#digital-skills">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-wick" data-type="lesson" data-shelves="maths" data-tags="" data-languages="en fr" data-search="wick clocks telling the time learn how we measure time, and read digital clocks and clocks with hands, one step at a time. math and time maths english francais" style="--c: #b5541c">
+<div class="card-top"><img class="icon" src="icons/wick.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/wick/">Wick Clocks</a></h3>
+<p class="subject">Math and time</p>
+<p class="subtitle">Telling the time</p>
+</div></div>
+<p class="about">Learn how we measure time, and read digital clocks and clocks with hands, one step at a time.</p>
+<div class="actions">
+<a class="button" href="/wick/">Play</a>
+<span class="langs">English, Français</span>
+<details><summary>Details<span class="sr">: Wick Clocks</span></summary>
+<p class="needs">Keeps scores · Single-player</p>
+<p class="needs">Languages: English, Français</p>
+<p><a href="https://github.com/togetherings-org/wick">Source</a> · <a href="plans/#wick">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-flame" data-type="lesson" data-shelves="music" data-tags="" data-languages="en fr" data-search="flame music reading music learn to read music, from rhythms to notes on the staff and key signatures, and play what you read. music music english francais" style="--c: #c2410c">
+<div class="card-top"><img class="icon" src="icons/flame.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/flame/">Flame Music</a></h3>
+<p class="subject">Music</p>
+<p class="subtitle">Reading music</p>
+</div></div>
+<p class="about">Learn to read music, from rhythms to notes on the staff and key signatures, and play what you<span class="cut">…</span><span class="rest"> read.</span></p>
+<div class="actions">
+<a class="button" href="/flame/">Play</a>
+<span class="langs">English, Français</span>
+<details><summary>Details<span class="sr">: Flame Music</span></summary>
+<p class="needs">Keeps scores · Single-player</p>
+<p class="needs">Languages: English, Français</p>
+<p><a href="https://github.com/togetherings-org/flame">Source</a> · <a href="plans/#flame">What&#x27;s next</a></p>
+</details></div></li>
+</ul>
+</section>
+<section class="category" aria-labelledby="c-game">
+<h2 id="c-game">Games</h2>
+<ul class="list">
+<li class="item has-subject" id="g-sparkle" data-type="game" data-shelves="reading" data-tags="puzzles" data-languages="en fr" data-search="sparkle daily word puzzle guess the hidden word using letter clues. one new word a day, plus practice words. reading and writing reading puzzles english francais" style="--c: #007A58">
+<div class="card-top"><img class="icon" src="icons/sparkle.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/sparkle/">Sparkle</a></h3>
+<p class="subject">Reading and writing</p>
+<p class="subtitle">Daily word puzzle</p>
+</div></div>
+<p class="about">Guess the hidden word using letter clues.<span class="rest"> One new word a day, plus practice words.</span></p>
+<div class="actions">
+<a class="button" href="/sparkle/">Play</a>
+<span class="langs">English, Français</span>
+<details><summary>Details<span class="sr">: Sparkle</span></summary>
+<p class="needs">Keeps scores · Single-player</p>
+<p class="needs">Languages: English, Français</p>
+<p><a href="https://github.com/togetherings-org/sparkle">Source</a> · <a href="plans/#sparkle">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-singe" data-type="game" data-shelves="geography" data-tags="" data-languages="en fr es pt sw id" data-search="singe maps map game find regions, capitals, and flags on maps. geography geography sierra leone our world english francais espanol portugues kiswahili bahasa indonesia" style="--c: #2d5d8a">
+<div class="card-top"><img class="icon" src="icons/singe.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/singe/">Singe Maps</a></h3>
+<p class="subject">Geography</p>
+<p class="subtitle">Map game</p>
+</div></div>
+<p class="about">Find regions, capitals, and flags on maps.</p>
+<div class="actions">
+<a class="button" href="/singe/">Play</a>
+<span class="langs">English, Français, and 4 more</span>
+<details><summary>Details<span class="sr">: Singe Maps</span></summary>
+<p class="needs">Keeps scores · Single-player</p>
+<p class="needs">Languages: English, Français, Español, Português, Kiswahili, Bahasa Indonesia</p>
+<p><a href="https://github.com/togetherings-org/singe">Source</a> · <a href="plans/#singe">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-bobo-na-mi" data-type="game" data-shelves="reading play" data-tags="puzzles" data-languages="en fr" data-search="bobo na mi word puzzles in krio push krio words to change the rules, then reach the flag. a puzzle game inspired by baba is you. reading and writing art and play reading play sierra leone puzzles english francais" style="--c: #ff7eb6">
+<div class="card-top"><img class="icon" src="icons/bobo-na-mi.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/bobo-na-mi/">Bobo na Mi</a></h3>
+<p class="subject">Reading and writing, Art and play</p>
+<p class="subtitle">Word puzzles in Krio</p>
+</div></div>
+<p class="about">Push Krio words to change the rules, then reach the flag.<span class="rest"> A puzzle game inspired by Baba Is You.</span></p>
+<div class="actions">
+<a class="button" href="/bobo-na-mi/">Play</a>
+<span class="langs">English, Français</span>
+<details><summary>Details<span class="sr">: Bobo na Mi</span></summary>
+<p class="needs">Saves your progress · Single-player</p>
+<p class="needs">Languages: English, Français</p>
+<p><a href="https://github.com/togetherings-org/bobo-na-mi">Source</a> · <a href="plans/#bobo-na-mi">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-plenty-heaps" data-type="game" data-shelves="money" data-tags="" data-languages="en" data-search="plenty heaps farming game grow crops on heaps, sell your harvest for cowries, and get to know the people of a seaside village. your farm is saved. money and life skills money sierra leone money english" style="--c: #3a683d">
+<div class="card-top"><img class="icon" src="icons/plenty-heaps.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/plenty-heaps/">Plenty Heaps</a></h3>
+<p class="subject">Money and life skills</p>
+<p class="subtitle">Farming game</p>
+</div></div>
+<p class="about">Grow crops on heaps, sell your harvest for cowries, and get to know the people of a seaside<span class="cut">…</span><span class="rest"> village. Your farm is saved.</span></p>
+<div class="actions">
+<a class="button" href="/plenty-heaps/">Play</a>
+<span class="langs">English</span>
+<details><summary>Details<span class="sr">: Plenty Heaps</span></summary>
+<p class="needs">Saves your progress · Single-player</p>
+<p class="needs">Languages: English</p>
+<p><a href="https://github.com/togetherings-org/plenty-heaps">Source</a> · <a href="plans/#plenty-heaps">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-wiki-blaze" data-type="game" data-shelves="reading" data-tags="hub-required" data-languages="en" data-search="wiki blaze wikipedia link race get from one wikipedia article to another by following links, in as few links as you can. reading and writing reading our world hub required english" style="--c: #c2410c">
+<div class="card-top"><img class="icon" src="icons/wiki-blaze.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="https://github.com/togetherings-org/edugame-hub">Wiki Blaze</a></h3>
+<p class="subject">Reading and writing</p>
+<p class="subtitle">Wikipedia link race</p>
+</div></div>
+<p class="about">Get from one Wikipedia article to another by following links, in as few links as you can.</p>
+<p class="needs">Edugame Hub required</p>
+<div class="actions">
+<span class="langs">English</span>
+<details><summary>Details<span class="sr">: Wiki Blaze</span></summary>
+<p class="needs">Single-player</p>
+<p class="needs">Languages: English</p>
+<p><a href="https://github.com/togetherings-org/edugame-hub">Source</a> · <a href="plans/#wiki-blaze">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-beacon-hunt" data-type="game" data-shelves="geography" data-tags="hub-required" data-languages="en" data-search="beacon hunt street photo guessing game look at a street photo from somewhere in the world and find the country, or the exact place, it was taken in. geography geography our world hub required english" style="--c: #f5a524">
+<div class="card-top"><img class="icon" src="icons/beacon-hunt.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="https://github.com/togetherings-org/beacon-hunt">Beacon Hunt</a></h3>
+<p class="subject">Geography</p>
+<p class="subtitle">Street photo guessing game</p>
+</div></div>
+<p class="about">Look at a street photo from somewhere in the world and find the country, or the exact place, it<span class="cut">…</span><span class="rest"> was taken in.</span></p>
+<p class="needs">Edugame Hub required</p>
+<div class="actions">
+<span class="langs">English</span>
+<details><summary>Details<span class="sr">: Beacon Hunt</span></summary>
+<p class="needs">Single-player</p>
+<p class="needs">Languages: English</p>
+<p><a href="https://github.com/togetherings-org/beacon-hunt">Source</a> · <a href="plans/#beacon-hunt">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-smoke-signals" data-type="game" data-shelves="reading play" data-tags="hub-required" data-languages="en" data-search="smoke signals drawing and guessing game write something, draw it, guess it, and pass it on. see how far each idea drifts by the end. reading and writing art and play reading play hub required english" style="--c: #475569">
+<div class="card-top"><img class="icon" src="icons/smoke-signals.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="https://github.com/togetherings-org/edugame-hub">Smoke Signals</a></h3>
+<p class="subject">Reading and writing, Art and play</p>
+<p class="subtitle">Drawing and guessing game</p>
+</div></div>
+<p class="about">Write something, draw it, guess it, and pass it on.<span class="rest"> See how far each idea drifts by the end.</span></p>
+<p class="needs">Edugame Hub required</p>
+<div class="actions">
+<span class="langs">English</span>
+<details><summary>Details<span class="sr">: Smoke Signals</span></summary>
+<p class="needs">Multiplayer</p>
+<p class="needs">Languages: English</p>
+<p><a href="https://github.com/togetherings-org/edugame-hub">Source</a> · <a href="plans/#smoke-signals">What&#x27;s next</a></p>
+</details></div></li>
+</ul>
+</section>
+<section class="category" aria-labelledby="c-tool">
+<h2 id="c-tool">Tools</h2>
+<ul class="list">
+<li class="item has-subject" id="g-talking-pages" data-type="tool" data-shelves="reading" data-tags="" data-languages="en fr" data-search="talking pages read-along books read a book while it is read to you. each word lights up as it&#x27;s spoken. tap a word to hear it and see what it means. reading and writing reading sierra leone english francais" style="--c: #1f2a5c">
+<div class="card-top"><img class="icon" src="icons/talking-pages.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/talking-pages/">Talking Pages</a></h3>
+<p class="subject">Reading and writing</p>
+<p class="subtitle">Read-along books</p>
+</div></div>
+<p class="about">Read a book while it is read to you.<span class="rest"> Each word lights up as it&#x27;s spoken. Tap a word to hear it and see what it means.</span></p>
+<div class="actions">
+<a class="button" href="/talking-pages/">Play</a>
+<span class="langs">English, Français</span>
+<details><summary>Details<span class="sr">: Talking Pages</span></summary>
+<p class="needs">Saves your progress · Single-player</p>
+<p class="needs">Languages: English, Français</p>
+<p><a href="https://github.com/togetherings-org/talking-pages">Source</a> · <a href="plans/#talking-pages">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item" id="g-edugame-hub" data-type="tool" data-shelves="" data-tags="" data-languages="en" data-search="edugame hub games page with scoreboards a games page with scoreboards, challenges, and multiplayer games, in kolibri or on its own, even on a raspberry pi. english" style="--c: #1f4480">
+<div class="card-top"><img class="icon" src="brand/edugame-hub.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/edugame-hub/">Edugame Hub</a></h3>
+<p class="subtitle">Games page with scoreboards</p>
+</div></div>
+<p class="about">A games page with scoreboards, challenges, and multiplayer games, in Kolibri or on its own<span class="cut">…</span><span class="rest">, even on a Raspberry Pi.</span></p>
+<div class="actions">
+<a class="button" href="/edugame-hub/">Learn more</a>
+<span class="langs">English</span>
+<details><summary>Details<span class="sr">: Edugame Hub</span></summary>
+<p class="needs">Languages: English</p>
+<p><a href="https://github.com/togetherings-org/edugame-hub">Source</a> · <a href="plans/#edugame-hub">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item" id="g-kolibri-dark-theme" data-type="tool" data-shelves="" data-tags="" data-languages="en" data-search="kolibri dark theme plugin for a kolibri server a light, dark, or auto theme for kolibri, chosen by each person and kept with their account. made by togetherings, not by the makers of kolibri. english" style="--c: #2b3350">
+<div class="card-top"><img class="icon" src="others/kolibri-dark-theme.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="https://github.com/togetherings-org/kolibri-dark-theme">Kolibri dark theme</a></h3>
+<p class="subtitle">Plugin for a Kolibri server</p>
+</div></div>
+<p class="about">A light, dark, or auto theme for Kolibri, chosen by each person and kept with their account.<span class="rest"> Made by Togetherings, not by the makers of Kolibri.</span></p>
+<div class="actions">
+<span class="langs">English</span>
+<details><summary>Details<span class="sr">: Kolibri dark theme</span></summary>
+<p class="needs">Languages: English</p>
+<p><a href="https://github.com/togetherings-org/kolibri-dark-theme">Source</a> · <a href="plans/#kolibri-dark-theme">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item has-subject" id="g-calibre-web" data-type="tool" data-shelves="reading" data-tags="" data-languages="en fr es ar cs de el fi gl hu id it ja km ko nl no pl pt ru sk sl sv tr uk vi zh" data-search="calibre-web with talking pages e-book library for a server an e-book library for your own server, a version of calibre-web that turns e-books and their narration into read-along books with talking pages. reading and writing reading english francais espanol العربية cestina deutsch ελληνικα suomi galego magyar bahasa indonesia italiano 日本語 ខ្មែរ 한국어 nederlands norsk polski portugues русскии slovencina slovenscina svenska turkce украінська tieng viet 中文" style="--c: #1aa17e">
+<div class="card-top"><img class="icon" src="others/calibre-web.png" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="https://github.com/togetherings-org/calibre-web">Calibre-Web with Talking Pages</a></h3>
+<p class="subject">Reading and writing</p>
+<p class="subtitle">E-book library for a server</p>
+</div></div>
+<p class="about">An e-book library for your own server, a version of Calibre-Web that turns e-books and their<span class="cut">…</span><span class="rest"> narration into read-along books with Talking Pages.</span></p>
+<div class="actions">
+<span class="langs">English, Français, and 25 more</span>
+<details><summary>Details<span class="sr">: Calibre-Web with Talking Pages</span></summary>
+<p class="needs">Languages: English, Français, Español, العربية, Čeština, Deutsch, Ελληνικά, Suomi, Galego, Magyar, Bahasa Indonesia, Italiano, 日本語, ខ្មែរ, 한국어, Nederlands, Norsk, Polski, Português, Русский, Slovenčina, Slovenščina, Svenska, Türkçe, Українська, Tiếng Việt, 中文</p>
+<p><a href="https://github.com/togetherings-org/calibre-web">Source</a> · <a href="https://github.com/janeczku/calibre-web">Based on Calibre-Web</a></p>
+</details></div></li>
+<li class="item" id="g-timetables" data-type="tool" data-shelves="" data-tags="" data-languages="en" data-search="faya timetables built on fet make a school&#x27;s timetables on a phone or a computer, with or without the internet: enter the week, subjects, teachers, and classes, share the classes out between the teachers, add rules, and make and print the timetable. it opens and saves fet&#x27;s files. english" style="--c: #1f4480">
+<div class="card-top"><img class="icon" src="timetables/icon.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/timetables/">Faya Timetables</a></h3>
+<p class="subtitle">Built on FET</p>
+</div></div>
+<p class="about">Make a school&#x27;s timetables on a phone or a computer, with or without the internet: enter the<span class="cut">…</span><span class="rest"> week, subjects, teachers, and classes, share the classes out between the teachers, add rules, and make and print the timetable. It opens and saves FET&#x27;s files.</span></p>
+<div class="actions">
+<a class="button" href="/timetables/">Learn more</a>
+<span class="langs">English</span>
+<details><summary>Details<span class="sr">: Faya Timetables</span></summary>
+<p class="needs">Languages: English</p>
+<p><a href="https://github.com/togetherings-org/timetables">Source</a> · <a href="plans/#timetables">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item" id="g-bentopdf-offline" data-type="tool" data-shelves="" data-tags="" data-languages="en fr es ar be ca da de fa id it ja ko nl pl pt ru sk sv tr uk vi zh" data-search="bentopdf offline pdf tools for a server merge, split, edit, sign, and fill in pdfs in a browser, from your own server, with no internet needed. our own build of bentopdf, not the official app. english francais espanol العربية беларуская catala dansk deutsch فارسی bahasa indonesia italiano 日本語 한국어 nederlands polski portugues русскии slovencina svenska turkce украінська tieng viet 中文" style="--c: #6366f1">
+<div class="card-top"><img class="icon" src="others/bentopdf-offline.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="https://github.com/togetherings-org/bentopdf-offline">BentoPDF offline</a></h3>
+<p class="subtitle">PDF tools for a server</p>
+</div></div>
+<p class="about">Merge, split, edit, sign, and fill in PDFs in a browser, from your own server, with no internet<span class="cut">…</span><span class="rest"> needed. Our own build of BentoPDF, not the official app.</span></p>
+<div class="actions">
+<span class="langs">English, Français, and 21 more</span>
+<details><summary>Details<span class="sr">: BentoPDF offline</span></summary>
+<p class="needs">Languages: English, Français, Español, العربية, Беларуская, Català, Dansk, Deutsch, فارسی, Bahasa Indonesia, Italiano, 日本語, 한국어, Nederlands, Polski, Português, Русский, Slovenčina, Svenska, Türkçe, Українська, Tiếng Việt, 中文</p>
+<p><a href="https://github.com/togetherings-org/bentopdf-offline">Source</a> · <a href="https://github.com/alam00000/bentopdf">Based on BentoPDF</a> · <a href="plans/#bentopdf-offline">What&#x27;s next</a></p>
+</details></div></li>
+<li class="item" id="g-faya-spot" data-type="tool" data-shelves="" data-tags="" data-languages="en" data-search="faya spot games and books over wi-fi turns an internet-in-a-box into a faya spot: a small computer that shares games, books, and lessons over its own wi-fi, with no internet needed. english" style="--c: #f59e0b">
+<div class="card-top"><img class="icon" src="brand/faya-mascot-rounded.svg" alt="" width="48" height="48"><div>
+<h3 class="card-title"><a href="/faya-spot/">Faya Spot</a></h3>
+<p class="subtitle">Games and books over Wi-Fi</p>
+</div></div>
+<p class="about">Turns an Internet-in-a-Box into a Faya Spot: a small computer that shares games, books, and<span class="cut">…</span><span class="rest"> lessons over its own Wi-Fi, with no internet needed.</span></p>
+<div class="actions">
+<a class="button" href="/faya-spot/">Learn more</a>
+<span class="langs">English</span>
+<details><summary>Details<span class="sr">: Faya Spot</span></summary>
+<p class="needs">Languages: English</p>
+<p><a href="https://github.com/togetherings-org/faya-spot">Source</a> · <a href="plans/#faya-spot">What&#x27;s next</a></p>
+</details></div></li>
+</ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<p class="theme" hidden><label class="snow" hidden><input type="checkbox" id="snow" autocomplete="off"> Snow</label><label for="theme">Theme</label> <select id="theme" autocomplete="off"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></p>
+<p>Made by <a href="https://togetherings.org/">Togetherings</a> · <a href="https://github.com/togetherings-org">Source code on GitHub</a> · <a href="https://github.com/togetherings-org/plans/issues/new/choose">Report a problem or share an idea</a></p>
+</div></footer>
+<script>
+  document.querySelector(".theme").hidden = false;
+  fayaTheme(document.getElementById("theme"));
+</script>
+<script src="hub.js"></script>
+</body>
+</html>

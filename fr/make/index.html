@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr" class="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faya Games: Créez vos propres jeux éducatifs</title>
+<meta name="description" content="Nos jeux sont faits avec des outils libres et gratuits, que vous pouvez utiliser aussi. Créez un jeu une fois, et il fonctionne partout où les nôtres fonctionnent.">
+<link rel="canonical" href="https://faya.games/fr/make/">
+<link rel="alternate" hreflang="en" href="https://faya.games/make/">
+<link rel="alternate" hreflang="fr" href="https://faya.games/fr/make/">
+<link rel="icon" href="../../brand/faya-mascot.svg" type="image/svg+xml">
+<link rel="icon" href="../../brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../hub.css">
+<script src="../../snow.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Passer le menu</a>
+<script>
+  (function () {
+    var KEY = "faya-theme", dark = [];
+    function each(list, use) { Array.prototype.forEach.call(list || [], use); }
+    each(document.styleSheets, function (sheet) {
+      try {
+        each(sheet.cssRules, function (rule) {
+          if (rule.media && /prefers-color-scheme: *dark/.test(rule.media.mediaText)) dark.push([rule, rule.media.mediaText]);
+        });
+      } catch (e) { /* a stylesheet that can't be read keeps the device's theme */ }
+    });
+    function saved() {
+      try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; }
+    }
+    function show(theme) {
+      dark.forEach(function (d) { d[0].media.mediaText = theme === "dark" ? "all" : theme === "light" ? "not all" : d[1]; });
+    }
+    show(saved());
+    window.fayaTheme = function (select) {
+      function update() { select.value = saved(); if (!select.value) select.value = "auto"; show(select.value); }
+      update();
+      select.addEventListener("change", function () {
+        show(select.value);
+        try {
+          if (select.value === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, select.value);
+        } catch (e) { /* not kept, but this page still changes */ }
+      });
+      // Changed in another tab, or on the page someone came back from.
+      window.addEventListener("storage", update);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) update(); });
+    };
+  })();
+</script>
+<nav class="menu" aria-label="Menu"><div class="wrap">
+<a class="home" href="../../fr/"><img src="../../brand/faya-games-clear.svg" alt="" width="36" height="36">Faya Games</a>
+<button type="button" aria-expanded="false" aria-controls="menu-links" data-open="Menu" data-close="Fermer">Menu</button>
+<ul id="menu-links">
+<li><a href="../../fr/">Jeux et outils</a></li>
+<li><a href="../../fr/offline/">Hors ligne</a></li>
+<li><a href="../../fr/make/" aria-current="page">Créer un jeu</a></li>
+<li><a href="../../plans/" hreflang="en">Projets (en anglais)</a></li>
+<li><a href="../../fr/about/">À propos</a></li>
+<li><a href="../../fr/brand/">Logos</a></li>
+<li class="language"><a href="../../make/" hreflang="en" lang="en">English</a></li>
+</ul>
+</div></nav>
+<script>
+  (function () {
+    var menu = document.querySelector(".menu"), button = menu.querySelector("button");
+    function set(open) {
+      menu.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = button.getAttribute(open ? "data-close" : "data-open");
+    }
+    menu.classList.add("folds");
+    button.addEventListener("click", function () { set(!menu.classList.contains("open")); });
+    menu.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) { set(false); button.focus(); }
+    });
+  })();
+</script>
+<header class="top"><div class="wrap">
+<div class="title"><img src="../../brand/edugame-clear.svg" alt="" width="88" height="88">
+<h1>Créez vos propres jeux éducatifs</h1></div>
+<p class="intro">Nos jeux sont faits avec des outils libres et gratuits, que vous pouvez utiliser aussi. Créez un jeu une fois, et il fonctionne partout où les nôtres fonctionnent.</p>
+</div></header>
+<main id="main" class="wrap words">
+<h2>Les outils</h2>
+<ul class="cards">
+<li class="card"><div class="card-top"><img class="icon" src="../../brand/edugame-template.svg" alt="" width="56" height="56"><h3>Edugame Template</h3></div>
+<p>Un petit jeu qui marche déjà, à copier et à modifier. Tout se fait sur GitHub : il n'y a rien à installer. Commencez ici.</p>
+<p class="links"><a class="button" href="https://github.com/togetherings-org/edugame-template" hreflang="en">Utiliser le modèle</a></p></li>
+<li class="card"><div class="card-top"><img class="icon" src="../../brand/edugame-kit.svg" alt="" width="56" height="56"><h3>Edugame Kit</h3></div>
+<p>Enregistre la progression, tient les scores, gère les langues et prépare les fichiers pour chaque plateforme.</p>
+<p class="links"><a class="button" href="https://github.com/togetherings-org/edugame-kit/blob/main/docs/MAKING_GAMES.md" hreflang="en">Lire le guide (en anglais)</a> <a class="source" href="https://github.com/togetherings-org/edugame-kit" hreflang="en">Source</a></p></li>
+<li class="card"><div class="card-top"><img class="icon" src="../../brand/edugame-hub.svg" alt="" width="56" height="56"><h3>Edugame Hub</h3></div>
+<p>Une page de jeux avec tableaux des scores, défis et jeux multijoueurs, dans Kolibri ou toute seule.</p>
+<p class="links"><a class="button" href="/edugame-hub/" hreflang="en">En savoir plus</a> <a class="source" href="https://github.com/togetherings-org/edugame-hub" hreflang="en">Source</a></p></li>
+</ul>
+
+<h2>Comment ça marche</h2>
+<ol class="steps">
+<li><b>Copiez le modèle</b> GitHub vous donne votre propre copie, avec un jeu qui marche déjà.</li>
+<li><b>Modifiez le jeu</b> C'est du HTML, du CSS et du JavaScript ordinaires. Les mots sont à part : il est facile à traduire.</li>
+<li><b>Publiez-le</b> GitHub le vérifie, prépare les fichiers et donne à votre jeu sa propre page web.</li>
+</ol>
+
+<h2>Où votre jeu fonctionnera</h2>
+<p class="chips"><span class="chip">Kolibri</span> <span class="chip">Moodle et autres plateformes</span> <span class="chip">RACHEL</span> <span class="chip">Sugarizer</span> <span class="chip">Kiwix</span> <span class="chip">Sa propre page web</span></p>
+<p>Le kit détecte où le jeu est ouvert, et y enregistre la progression de la meilleure façon.</p>
+
+<div class="two">
+<section>
+<h2>Sur votre ordinateur</h2>
+<p>Si vous préférez ne pas travailler sur GitHub, il vous faut Python 3.8 ou plus récent :</p>
+<pre tabindex="0">pip install git+https://github.com/togetherings-org/edugame-kit
+edugame new my-game --type saved
+edugame preview my-game</pre>
+</section>
+<section>
+<h2>Votre jeu est à vous</h2>
+<p>Les jeux que vous créez vous appartiennent. Ils n'ont pas à mentionner Faya Games ou Togetherings, et vous choisissez la licence.</p>
+<h2>Exemples</h2>
+<p>Essayez <a href="/edugame-kit/">Number Hunt</a>, regardez <a href="https://github.com/togetherings-org/edugame-kit/tree/main/examples" hreflang="en">le code des exemples</a>, ou voyez comment est fait <a href="../../fr/">l'un de nos jeux</a>.</p>
+</section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<p class="theme" hidden><label class="snow" hidden><input type="checkbox" id="snow" autocomplete="off"> Neige</label><label for="theme">Thème</label> <select id="theme" autocomplete="off"><option value="auto">Auto</option><option value="light">Clair</option><option value="dark">Sombre</option></select></p>
+<p>Réalisé par <a href="https://togetherings.org/">Togetherings</a> · <a href="https://github.com/togetherings-org">Code source sur GitHub</a> · <a href="https://github.com/togetherings-org/plans/issues/new/choose">Signaler un problème ou proposer une idée</a></p>
+</div></footer>
+<script>
+  document.querySelector(".theme").hidden = false;
+  fayaTheme(document.getElementById("theme"));
+</script>
+<script src="../../hub.js"></script>
+</body>
+</html>

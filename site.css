@@ -1,0 +1,101 @@
+/* What every page of the website shares: its colours, light and dark, its menu, its header, and its footer. The roadmap
+   (the plans repository) uses this file too, from the website, so a change here changes both.
+
+   Text is 4.5:1 or more against its background. Everything shares the colours in :root. Each group adds its own: teal
+   for what's about everything Togetherings makes, plum for the games, navy for Edugame, what others build with, and sun
+   for Faya Spot (the same colours as faya.spot). The
+   brand page's tables of colours are read from here (site_colours in tools/build_hub.py): keep each group to one block
+   for light and one for dark. Teal has its own background in light, a pale tint of its header (also on togetherings.org). Every
+   group names its background, since the brand page shows them all on one page.
+
+   Dark colours go only in dark @media rules like the one below, never inside another rule: the theme chooser in the
+   footer turns them on or off (THEME_SCRIPT in tools/build_hub.py). */
+:root { color-scheme: light; --bg: #eef2f6; --card: #ffffff; --ink: #1f2a36; --muted: #4f5b67; --line: #c9d3dc; }
+.teal { --head: #0f5257; --on-head: #ffffff; --accent: #0f5e64; --on-accent: #ffffff; --link: #0f5e64; --chip: #dcebeb;
+        --edge: #0f5257; --bg: #f3f9f8; }
+.plum { --head: #66295a; --on-head: #ffffff; --accent: #7a346c; --on-accent: #ffffff; --link: #7a346c; --chip: #f0e3ec;
+        --edge: #66295a; --bg: #eef2f6; }
+.navy { --head: #1f4480; --on-head: #ffffff; --accent: #2857a0; --on-accent: #ffffff; --link: #2857a0; --chip: #e0e9f7;
+        --edge: #1f4480; --bg: #eef2f6; }
+.sun { --head: #ffb020; --on-head: #3a0f06; --accent: #8f2308; --on-accent: #ffffff; --link: #8f2308; --chip: #ffecc7;
+       --edge: #ffb020; --bg: #eef2f6; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #12171d; --card: #1d242c; --ink: #e9edf1; --muted: #b4bfca; --line: #3a4652; }
+  .teal { --head: #0f5257; --on-head: #e9edf1; --accent: #8fd3cf; --on-accent: #12171d; --link: #8fd3cf; --chip: #263839;
+          --edge: #2a7f85; --bg: #12171d; }
+  .plum { --head: #66295a; --on-head: #e9edf1; --accent: #e3a8d3; --on-accent: #12171d; --link: #e3a8d3; --chip: #392a36;
+          --edge: #a0508a; --bg: #12171d; }
+  .navy { --head: #1f4480; --on-head: #e9edf1; --accent: #a5c4f4; --on-accent: #12171d; --link: #a5c4f4; --chip: #26344b;
+          --edge: #4a78bf; --bg: #12171d; }
+  .sun { --head: #ffb020; --on-head: #3a0f06; --accent: #ffbf5c; --on-accent: #211310; --link: #ffbf5c; --chip: #43301f;
+         --edge: #ffb020; --bg: #12171d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: .5rem 1rem; z-index: 2; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* The menu: the same on every page, in the page's own colour, with no line under it, so it and the header are one.
+   Without JavaScript its links are all shown. */
+.menu { background: var(--head); color: var(--on-head); }
+.menu .wrap { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; }
+.menu a { color: inherit; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.menu a:focus-visible, .menu button:focus-visible, .top a:focus-visible { outline: 3px solid var(--on-head); outline-offset: -3px; }
+.menu .home { display: flex; align-items: center; gap: .6rem; padding: .7rem .7rem .7rem 0; font-size: 1.15rem; font-weight: 800; }
+.menu .home img { width: 36px; height: 36px; }
+.menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+.menu li { display: flex; }
+.menu li a { display: flex; align-items: center; padding: .7rem .7rem; font-weight: 600; font-size: 1rem;
+             border: solid transparent; border-width: 4px 0; }
+.menu li a[aria-current] { border-bottom-color: currentColor; }
+.menu .language { align-items: center; }
+.menu .language a { font-weight: 400; padding: .1rem 0 .1rem .8rem; margin-left: .4rem; border: 0; border-left: 1px solid rgba(255, 255, 255, .5); }
+.sun .menu .language a { border-left-color: rgba(58, 15, 6, .5); }
+.menu button { display: none; align-self: center; font: inherit; font-weight: 700; color: inherit; background: none;
+               border: 2px solid currentColor; border-radius: 999px; padding: .25rem .9rem; cursor: pointer; }
+@media (max-width: 63rem) {
+  .menu.folds button { display: block; }
+  .menu.folds ul { display: none; width: 100%; padding-bottom: .6rem; }
+  .menu.folds.open ul { display: block; }
+  .menu.folds li a { width: 100%; padding: .6rem .7rem; border-width: 0 0 0 4px; }
+  .menu.folds li a[aria-current] { border-left-color: currentColor; }
+  .menu.folds .language { border-top: 1px solid rgba(255, 255, 255, .35); margin-top: .4rem; padding-top: .4rem; }
+  .sun .menu.folds .language { border-top-color: rgba(58, 15, 6, .4); }
+  .menu.folds .language a { margin: 0; border: 0; padding: .6rem .7rem .6rem calc(.7rem + 4px); }
+}
+
+/* The header: the page's name and what it's for. */
+.top { background: var(--head); color: var(--on-head); padding: 1.4rem 0 1.8rem; }
+.top a { color: inherit; }
+.title { display: flex; align-items: center; gap: 1.1rem; }
+.title img { flex: none; width: 88px; height: 88px; }
+.top h1 { margin: 0; font-size: 2.2rem; line-height: 1.15; }
+.top h1 .what { display: block; font-size: 1.25rem; font-weight: normal; opacity: .9; }
+.intro { font-size: 1.15rem; max-width: 44rem; margin: .75rem 0 0; }
+@media (max-width: 40rem) { .title { gap: .9rem; } .title img { width: 68px; height: 68px; } .top h1 { font-size: 1.9rem; } }
+
+/* The footer: the same on every page. */
+.foot { margin-top: 2.5rem; border-top: 1px solid var(--line); padding: 1.3rem 0 2rem; color: var(--muted); }
+.foot p { margin: .3rem 0; }
+/* The theme chooser: at the right of the first line (whichever that is: the views only show once they're counted), or a
+   line of its own above the others on a phone. */
+.foot .theme { float: right; margin: -.3rem 0 0 2rem; }
+@media (max-width: 40rem) { .foot .theme { float: none; margin: 0 0 .5rem; } }
+.foot select { font: inherit; padding: .25rem .5rem; margin-left: .3rem; border: 1px solid var(--muted); border-radius: 8px;
+               background: var(--card); color: var(--ink); }
+.foot select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* December's snow (snow.js): over the whole page, never in the way of a click, a tap, or selecting text. Its box is
+   beside the theme chooser. */
+body { position: relative; }
+.snowfall { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 10; }
+.snowfall canvas { position: absolute; top: 0; left: 0; width: 100%; }
+@media print { .snowfall { display: none; } }
+.snow { display: inline-block; margin-right: 1.4rem; padding: .3rem 0; cursor: pointer; }
+.snow input { width: 1.15rem; height: 1.15rem; margin: 0 .2rem 0 0; vertical-align: -.2rem; accent-color: var(--accent); }
+.snow input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

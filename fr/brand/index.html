@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr" class="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faya Games: Logos et couleurs</title>
+<meta name="description" content="Les logos et les couleurs de Togetherings, qui réalise tout ce qui est ici, de nos projets Faya Games et Faya Spot, et d&#x27;Edugame, les outils pour créer des jeux. Chaque jeu a sa propre icône et sa propre couleur.">
+<link rel="canonical" href="https://faya.games/fr/brand/">
+<link rel="alternate" hreflang="en" href="https://faya.games/brand/">
+<link rel="alternate" hreflang="fr" href="https://faya.games/fr/brand/">
+<link rel="icon" href="../../brand/faya-mascot.svg" type="image/svg+xml">
+<link rel="icon" href="../../brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../hub.css">
+<script src="../../snow.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Passer le menu</a>
+<script>
+  (function () {
+    var KEY = "faya-theme", dark = [];
+    function each(list, use) { Array.prototype.forEach.call(list || [], use); }
+    each(document.styleSheets, function (sheet) {
+      try {
+        each(sheet.cssRules, function (rule) {
+          if (rule.media && /prefers-color-scheme: *dark/.test(rule.media.mediaText)) dark.push([rule, rule.media.mediaText]);
+        });
+      } catch (e) { /* a stylesheet that can't be read keeps the device's theme */ }
+    });
+    function saved() {
+      try { return localStorage.getItem(KEY) || "auto"; } catch (e) { return "auto"; }
+    }
+    function show(theme) {
+      dark.forEach(function (d) { d[0].media.mediaText = theme === "dark" ? "all" : theme === "light" ? "not all" : d[1]; });
+    }
+    show(saved());
+    window.fayaTheme = function (select) {
+      function update() { select.value = saved(); if (!select.value) select.value = "auto"; show(select.value); }
+      update();
+      select.addEventListener("change", function () {
+        show(select.value);
+        try {
+          if (select.value === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, select.value);
+        } catch (e) { /* not kept, but this page still changes */ }
+      });
+      // Changed in another tab, or on the page someone came back from.
+      window.addEventListener("storage", update);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) update(); });
+    };
+  })();
+</script>
+<nav class="menu" aria-label="Menu"><div class="wrap">
+<a class="home" href="../../fr/"><img src="../../brand/faya-games-clear.svg" alt="" width="36" height="36">Faya Games</a>
+<button type="button" aria-expanded="false" aria-controls="menu-links" data-open="Menu" data-close="Fermer">Menu</button>
+<ul id="menu-links">
+<li><a href="../../fr/">Jeux et outils</a></li>
+<li><a href="../../fr/offline/">Hors ligne</a></li>
+<li><a href="../../fr/make/">Créer un jeu</a></li>
+<li><a href="../../plans/" hreflang="en">Projets (en anglais)</a></li>
+<li><a href="../../fr/about/">À propos</a></li>
+<li><a href="../../fr/brand/" aria-current="page">Logos</a></li>
+<li class="language"><a href="../../brand/" hreflang="en" lang="en">English</a></li>
+</ul>
+</div></nav>
+<script>
+  (function () {
+    var menu = document.querySelector(".menu"), button = menu.querySelector("button");
+    function set(open) {
+      menu.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = button.getAttribute(open ? "data-close" : "data-open");
+    }
+    menu.classList.add("folds");
+    button.addEventListener("click", function () { set(!menu.classList.contains("open")); });
+    menu.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) { set(false); button.focus(); }
+    });
+  })();
+</script>
+<header class="top"><div class="wrap">
+<div class="title"><img src="../../brand/togetherings.svg" alt="" width="88" height="88">
+<h1>Logos et couleurs</h1></div>
+<p class="intro">Les logos et les couleurs de Togetherings, qui réalise tout ce qui est ici, de nos projets Faya Games et Faya Spot, et d&#x27;Edugame, les outils pour créer des jeux. Chaque jeu a sa propre icône et sa propre couleur.</p>
+</div></header>
+<main id="main" class="wrap brand">
+<p class="all"><a class="button" href="../../brand/togetherings-brand.zip" download>Tout télécharger (zip)</a></p>
+<p>Vous pouvez utiliser ces logos pour faire un lien vers nos projets ou pour en parler. Merci de ne pas en faire le logo d&#x27;autre chose.</p>
+<section class="teal">
+<h2>Le logo de Togetherings</h2>
+<p>Six personnes autour d&#x27;un feu.</p>
+<ul class="cards">
+<li class="card"><div class="logo"><img src="../../brand/togetherings.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Coins arrondis</h3>
+<p>Pour la plupart des usages, à toutes les tailles.</p>
+<p class="links"><a href="../../brand/togetherings.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/togetherings-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/togetherings-square.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Carré plein</h3>
+<p>Pour les endroits qui arrondissent eux-mêmes les coins, comme les photos de profil et les téléphones.</p>
+<p class="links"><a href="../../brand/togetherings-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/togetherings-square-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/togetherings-small.svg" alt="" width="64" height="64"></div>
+<h3 class="card-title">Petit, coins arrondis</h3>
+<p>Pour 64 pixels environ et moins. Le feu n&#x27;a pas de blanc : sa forme se voit mieux.</p>
+<p class="links"><a href="../../brand/togetherings-small.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/togetherings-small-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/togetherings-small-square.svg" alt="" width="64" height="64"></div>
+<h3 class="card-title">Petit, carré plein</h3>
+<p>La petite version, pour les endroits qui arrondissent eux-mêmes les coins.</p>
+<p class="links"><a href="../../brand/togetherings-small-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/togetherings-small-square-512.png" download>PNG, 512 pixels</a></p></li>
+</ul>
+<h3>Les couleurs du logo</h3>
+<p>Le fond, le feu (deux couleurs), puis les personnes, dans le sens des aiguilles d&#x27;une montre depuis le haut.</p>
+<ul class="swatches">
+<li><span class="swatch" style="background:#0f5257"></span><code>#0f5257</code></li>
+<li><span class="swatch" style="background:#fbbf24"></span><code>#fbbf24</code></li>
+<li><span class="swatch" style="background:#fff8ef"></span><code>#fff8ef</code></li>
+<li><span class="swatch" style="background:#f8695c"></span><code>#f8695c</code></li>
+<li><span class="swatch" style="background:#f58a2c"></span><code>#f58a2c</code></li>
+<li><span class="swatch" style="background:#f3e04a"></span><code>#f3e04a</code></li>
+<li><span class="swatch" style="background:#4fc987"></span><code>#4fc987</code></li>
+<li><span class="swatch" style="background:#4db8f0"></span><code>#4db8f0</code></li>
+<li><span class="swatch" style="background:#b096f5"></span><code>#b096f5</code></li>
+</ul>
+<details class="fold">
+<summary>Les couleurs du site</summary>
+<p>Le bleu canard est pour ce qui concerne tout ce que Togetherings réalise, comme cette page et la feuille de route. Ses pages ont un fond bleu canard très pâle dans le thème clair. Les cartes et le texte sont les mêmes sur toutes les pages.</p>
+<table class="colours">
+<thead><tr><th scope="col">Utilisée pour</th><th scope="col">Clair</th><th scope="col">Sombre</th></tr></thead>
+<tbody>
+<tr><th scope="row">En-tête</th><td><span class="swatch" style="background:#0f5257"></span><code>#0f5257</code></td><td><span class="swatch" style="background:#0f5257"></span><code>#0f5257</code></td></tr>
+<tr><th scope="row">Texte de l&#x27;en-tête</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#e9edf1"></span><code>#e9edf1</code></td></tr>
+<tr><th scope="row">Fond de la page</th><td><span class="swatch" style="background:#f3f9f8"></span><code>#f3f9f8</code></td><td><span class="swatch" style="background:#12171d"></span><code>#12171d</code></td></tr>
+<tr><th scope="row">Cartes</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#1d242c"></span><code>#1d242c</code></td></tr>
+<tr><th scope="row">Bord des cartes</th><td><span class="swatch" style="background:#0f5257"></span><code>#0f5257</code></td><td><span class="swatch" style="background:#2a7f85"></span><code>#2a7f85</code></td></tr>
+<tr><th scope="row">Texte</th><td><span class="swatch" style="background:#1f2a36"></span><code>#1f2a36</code></td><td><span class="swatch" style="background:#e9edf1"></span><code>#e9edf1</code></td></tr>
+<tr><th scope="row">Texte discret</th><td><span class="swatch" style="background:#4f5b67"></span><code>#4f5b67</code></td><td><span class="swatch" style="background:#b4bfca"></span><code>#b4bfca</code></td></tr>
+<tr><th scope="row">Lignes et bordures</th><td><span class="swatch" style="background:#c9d3dc"></span><code>#c9d3dc</code></td><td><span class="swatch" style="background:#3a4652"></span><code>#3a4652</code></td></tr>
+<tr><th scope="row">Liens</th><td><span class="swatch" style="background:#0f5e64"></span><code>#0f5e64</code></td><td><span class="swatch" style="background:#8fd3cf"></span><code>#8fd3cf</code></td></tr>
+<tr><th scope="row">Boutons</th><td><span class="swatch" style="background:#0f5e64"></span><code>#0f5e64</code></td><td><span class="swatch" style="background:#8fd3cf"></span><code>#8fd3cf</code></td></tr>
+<tr><th scope="row">Texte des boutons</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#12171d"></span><code>#12171d</code></td></tr>
+<tr><th scope="row">Petites étiquettes</th><td><span class="swatch" style="background:#dcebeb"></span><code>#dcebeb</code></td><td><span class="swatch" style="background:#263839"></span><code>#263839</code></td></tr>
+</tbody>
+</table>
+</details>
+</section>
+<section class="plum">
+<h2>Le logo de Faya Games</h2>
+<p>La mascotte au milieu de ce que vous trouvez ici : des plantes, des lieux, des jeux et de la musique.</p>
+<ul class="cards">
+<li class="card"><div class="logo"><img src="../../brand/faya-games.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Logo principal</h3>
+<p>Coins arrondis, pour la plupart des usages.</p>
+<p class="links"><a href="../../brand/faya-games.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-games-square.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Logo principal, carré plein</h3>
+<p>Pour les endroits qui arrondissent eux-mêmes les coins, comme les photos de profil et les téléphones.</p>
+<p class="links"><a href="../../brand/faya-games-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-square-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo on-colour"><img src="../../brand/faya-games-clear.svg" alt="" width="112" height="112"></div>
+<h3 class="card-title">Sans fond</h3>
+<p>Pour les fonds colorés ou sombres. Sur du blanc, utilisez le logo principal.</p>
+<p class="links"><a href="../../brand/faya-games-clear.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-clear-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-games-small.svg" alt="" width="64" height="64"></div>
+<h3 class="card-title">Petit</h3>
+<p>Pour 64 pixels environ et moins. Sans les symboles, la mascotte est plus grande et son visage se voit mieux.</p>
+<p class="links"><a href="../../brand/faya-games-small.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-small-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-games-small-square.svg" alt="" width="64" height="64"></div>
+<h3 class="card-title">Petit, carré plein</h3>
+<p>La petite version, pour les endroits qui arrondissent eux-mêmes les coins.</p>
+<p class="links"><a href="../../brand/faya-games-small-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-small-square-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-games-tiles.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Tuiles</h3>
+<p>Une autre version, avec une grande mascotte et un livre en plus.</p>
+<p class="links"><a href="../../brand/faya-games-tiles.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-tiles-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-games-tiles-square.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Tuiles, carré plein</h3>
+<p>Les tuiles, pour les endroits qui arrondissent eux-mêmes les coins.</p>
+<p class="links"><a href="../../brand/faya-games-tiles-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-tiles-square-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo on-colour"><img src="../../brand/faya-games-tiles-clear.svg" alt="" width="112" height="112"></div>
+<h3 class="card-title">Tuiles, sans fond</h3>
+<p>Pour les fonds colorés ou sombres. Sur du blanc, utilisez les tuiles avec leur fond prune.</p>
+<p class="links"><a href="../../brand/faya-games-tiles-clear.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-tiles-clear-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-games-wide.svg" alt="" width="192" height="108"></div>
+<h3 class="card-title">Large</h3>
+<p>Les mêmes symboles en format large, avec des coins arrondis. Pour les bannières et les autres espaces larges.</p>
+<p class="links"><a href="../../brand/faya-games-wide.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-wide-512.png" download>PNG, 512 pixels de large</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-games-wide-square.svg" alt="" width="192" height="108"></div>
+<h3 class="card-title">Large, coins droits</h3>
+<p>Le logo large, pour les endroits qui arrondissent eux-mêmes les coins.</p>
+<p class="links"><a href="../../brand/faya-games-wide-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-wide-square-512.png" download>PNG, 512 pixels de large</a></p></li>
+<li class="card"><div class="logo on-colour"><img src="../../brand/faya-games-wide-clear.svg" alt="" width="181" height="96"></div>
+<h3 class="card-title">Large, sans fond</h3>
+<p>Pour les fonds colorés ou sombres. Sur du blanc, utilisez le logo large avec son fond prune.</p>
+<p class="links"><a href="../../brand/faya-games-wide-clear.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-games-wide-clear-512.png" download>PNG, 512 pixels de large</a></p></li>
+</ul>
+<h3>Les couleurs du logo</h3>
+<p>Le fond et les symboles, les quatre carrés, le cercle, la flamme et son visage, puis la tuile violette.</p>
+<ul class="swatches">
+<li><span class="swatch" style="background:#66295a"></span><code>#66295a</code></li>
+<li><span class="swatch" style="background:#4fc987"></span><code>#4fc987</code></li>
+<li><span class="swatch" style="background:#f8695c"></span><code>#f8695c</code></li>
+<li><span class="swatch" style="background:#4db8f0"></span><code>#4db8f0</code></li>
+<li><span class="swatch" style="background:#f3e04a"></span><code>#f3e04a</code></li>
+<li><span class="swatch" style="background:#fff8ef"></span><code>#fff8ef</code></li>
+<li><span class="swatch" style="background:#f59e0b"></span><code>#f59e0b</code></li>
+<li><span class="swatch" style="background:#6b1d0c"></span><code>#6b1d0c</code></li>
+<li><span class="swatch" style="background:#b096f5"></span><code>#b096f5</code></li>
+</ul>
+<details class="fold">
+<summary>Les couleurs du site</summary>
+<p>Le prune est pour Faya Games, comme la page d&#x27;accueil. Chaque jeu a sa propre couleur sur le bord de sa carte.</p>
+<table class="colours">
+<thead><tr><th scope="col">Utilisée pour</th><th scope="col">Clair</th><th scope="col">Sombre</th></tr></thead>
+<tbody>
+<tr><th scope="row">En-tête</th><td><span class="swatch" style="background:#66295a"></span><code>#66295a</code></td><td><span class="swatch" style="background:#66295a"></span><code>#66295a</code></td></tr>
+<tr><th scope="row">Texte de l&#x27;en-tête</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#e9edf1"></span><code>#e9edf1</code></td></tr>
+<tr><th scope="row">Fond de la page</th><td><span class="swatch" style="background:#eef2f6"></span><code>#eef2f6</code></td><td><span class="swatch" style="background:#12171d"></span><code>#12171d</code></td></tr>
+<tr><th scope="row">Cartes</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#1d242c"></span><code>#1d242c</code></td></tr>
+<tr><th scope="row">Bord des cartes</th><td><span class="swatch" style="background:#66295a"></span><code>#66295a</code></td><td><span class="swatch" style="background:#a0508a"></span><code>#a0508a</code></td></tr>
+<tr><th scope="row">Texte</th><td><span class="swatch" style="background:#1f2a36"></span><code>#1f2a36</code></td><td><span class="swatch" style="background:#e9edf1"></span><code>#e9edf1</code></td></tr>
+<tr><th scope="row">Texte discret</th><td><span class="swatch" style="background:#4f5b67"></span><code>#4f5b67</code></td><td><span class="swatch" style="background:#b4bfca"></span><code>#b4bfca</code></td></tr>
+<tr><th scope="row">Lignes et bordures</th><td><span class="swatch" style="background:#c9d3dc"></span><code>#c9d3dc</code></td><td><span class="swatch" style="background:#3a4652"></span><code>#3a4652</code></td></tr>
+<tr><th scope="row">Liens</th><td><span class="swatch" style="background:#7a346c"></span><code>#7a346c</code></td><td><span class="swatch" style="background:#e3a8d3"></span><code>#e3a8d3</code></td></tr>
+<tr><th scope="row">Boutons</th><td><span class="swatch" style="background:#7a346c"></span><code>#7a346c</code></td><td><span class="swatch" style="background:#e3a8d3"></span><code>#e3a8d3</code></td></tr>
+<tr><th scope="row">Texte des boutons</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#12171d"></span><code>#12171d</code></td></tr>
+<tr><th scope="row">Petites étiquettes</th><td><span class="swatch" style="background:#f0e3ec"></span><code>#f0e3ec</code></td><td><span class="swatch" style="background:#392a36"></span><code>#392a36</code></td></tr>
+</tbody>
+</table>
+</details>
+</section>
+<section class="sun">
+<h2>Le logo de Faya Spot</h2>
+<p>La flamme souriante, qui est aussi la mascotte du logo de Faya Games. C&#x27;est aussi la petite icône de ce site.</p>
+<ul class="cards">
+<li class="card"><div class="logo"><img src="../../brand/faya-mascot.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Toute seule</h3>
+<p>Sans rien derrière. Pour les fonds unis, clairs ou sombres.</p>
+<p class="links"><a href="../../brand/faya-mascot.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-mascot-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-mascot-circle.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Dans un cercle</h3>
+<p>Sur fond crème, avec un bord qui se voit sur tous les fonds.</p>
+<p class="links"><a href="../../brand/faya-mascot-circle.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-mascot-circle-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-mascot-rounded.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Coins arrondis</h3>
+<p>Sur fond crème, avec le même bord.</p>
+<p class="links"><a href="../../brand/faya-mascot-rounded.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-mascot-rounded-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/faya-mascot-square.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Carré plein</h3>
+<p>Sur fond crème, pour les endroits qui découpent leur propre forme.</p>
+<p class="links"><a href="../../brand/faya-mascot-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/faya-mascot-square-512.png" download>PNG, 512 pixels</a></p></li>
+</ul>
+<h3>Les couleurs du logo</h3>
+<p>La flamme (et les bords), son visage, puis le crème derrière elle.</p>
+<ul class="swatches">
+<li><span class="swatch" style="background:#f59e0b"></span><code>#f59e0b</code></li>
+<li><span class="swatch" style="background:#6b1d0c"></span><code>#6b1d0c</code></li>
+<li><span class="swatch" style="background:#fff8ef"></span><code>#fff8ef</code></li>
+</ul>
+<details class="fold">
+<summary>Les couleurs du site</summary>
+<p>L&#x27;orange et le rouge foncé sont pour Faya Spot : la page « Hors ligne » et la page de la boîte elle-même, à l&#x27;adresse faya.spot.</p>
+<table class="colours">
+<thead><tr><th scope="col">Utilisée pour</th><th scope="col">Clair</th><th scope="col">Sombre</th></tr></thead>
+<tbody>
+<tr><th scope="row">En-tête</th><td><span class="swatch" style="background:#ffb020"></span><code>#ffb020</code></td><td><span class="swatch" style="background:#ffb020"></span><code>#ffb020</code></td></tr>
+<tr><th scope="row">Texte de l&#x27;en-tête</th><td><span class="swatch" style="background:#3a0f06"></span><code>#3a0f06</code></td><td><span class="swatch" style="background:#3a0f06"></span><code>#3a0f06</code></td></tr>
+<tr><th scope="row">Fond de la page</th><td><span class="swatch" style="background:#eef2f6"></span><code>#eef2f6</code></td><td><span class="swatch" style="background:#12171d"></span><code>#12171d</code></td></tr>
+<tr><th scope="row">Cartes</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#1d242c"></span><code>#1d242c</code></td></tr>
+<tr><th scope="row">Bord des cartes</th><td><span class="swatch" style="background:#ffb020"></span><code>#ffb020</code></td><td><span class="swatch" style="background:#ffb020"></span><code>#ffb020</code></td></tr>
+<tr><th scope="row">Texte</th><td><span class="swatch" style="background:#1f2a36"></span><code>#1f2a36</code></td><td><span class="swatch" style="background:#e9edf1"></span><code>#e9edf1</code></td></tr>
+<tr><th scope="row">Texte discret</th><td><span class="swatch" style="background:#4f5b67"></span><code>#4f5b67</code></td><td><span class="swatch" style="background:#b4bfca"></span><code>#b4bfca</code></td></tr>
+<tr><th scope="row">Lignes et bordures</th><td><span class="swatch" style="background:#c9d3dc"></span><code>#c9d3dc</code></td><td><span class="swatch" style="background:#3a4652"></span><code>#3a4652</code></td></tr>
+<tr><th scope="row">Liens</th><td><span class="swatch" style="background:#8f2308"></span><code>#8f2308</code></td><td><span class="swatch" style="background:#ffbf5c"></span><code>#ffbf5c</code></td></tr>
+<tr><th scope="row">Boutons</th><td><span class="swatch" style="background:#8f2308"></span><code>#8f2308</code></td><td><span class="swatch" style="background:#ffbf5c"></span><code>#ffbf5c</code></td></tr>
+<tr><th scope="row">Texte des boutons</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#211310"></span><code>#211310</code></td></tr>
+<tr><th scope="row">Petites étiquettes</th><td><span class="swatch" style="background:#ffecc7"></span><code>#ffecc7</code></td><td><span class="swatch" style="background:#43301f"></span><code>#43301f</code></td></tr>
+</tbody>
+</table>
+</details>
+</section>
+<section class="navy">
+<h2>Les logos d&#x27;Edugame</h2>
+<p>Un livre qui est aussi une manette de jeu. Edugame Template, Kit et Hub ont chacun un badge qui dit à quoi ils servent : un modèle à copier, des outils pour construire, et des personnes qui jouent ensemble.</p>
+<ul class="cards">
+<li class="card"><div class="logo"><img src="../../brand/edugame.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Edugame</h3>
+<p>Pour Edugame dans son ensemble. Coins arrondis, pour la plupart des usages.</p>
+<p class="links"><a href="../../brand/edugame.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/edugame-square.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Edugame, carré plein</h3>
+<p>Pour les endroits qui arrondissent eux-mêmes les coins.</p>
+<p class="links"><a href="../../brand/edugame-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-square-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo on-colour"><img src="../../brand/edugame-clear.svg" alt="" width="112" height="112"></div>
+<h3 class="card-title">Edugame, sans fond</h3>
+<p>Pour les fonds colorés ou sombres.</p>
+<p class="links"><a href="../../brand/edugame-clear.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-clear-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/edugame-template.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Edugame Template</h3>
+<p>Coins arrondis, pour la plupart des usages.</p>
+<p class="links"><a href="../../brand/edugame-template.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-template-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/edugame-template-square.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Edugame Template, carré plein</h3>
+<p>Pour les endroits qui arrondissent eux-mêmes les coins.</p>
+<p class="links"><a href="../../brand/edugame-template-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-template-square-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/edugame-kit.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Edugame Kit</h3>
+<p>Coins arrondis, pour la plupart des usages.</p>
+<p class="links"><a href="../../brand/edugame-kit.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-kit-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/edugame-kit-square.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Edugame Kit, carré plein</h3>
+<p>Pour les endroits qui arrondissent eux-mêmes les coins.</p>
+<p class="links"><a href="../../brand/edugame-kit-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-kit-square-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/edugame-hub.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Edugame Hub</h3>
+<p>Coins arrondis, pour la plupart des usages.</p>
+<p class="links"><a href="../../brand/edugame-hub.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-hub-512.png" download>PNG, 512 pixels</a></p></li>
+<li class="card"><div class="logo"><img src="../../brand/edugame-hub-square.svg" alt="" width="128" height="128"></div>
+<h3 class="card-title">Edugame Hub, carré plein</h3>
+<p>Pour les endroits qui arrondissent eux-mêmes les coins.</p>
+<p class="links"><a href="../../brand/edugame-hub-square.svg" download>SVG, net à toutes les tailles</a>
+<a href="../../brand/edugame-hub-square-512.png" download>PNG, 512 pixels</a></p></li>
+</ul>
+<h3>Les couleurs du logo</h3>
+<p>Le fond et les symboles, le livre, puis les quatre boutons (vert, rouge, jaune et bleu), qui donnent aussi leurs couleurs aux badges.</p>
+<ul class="swatches">
+<li><span class="swatch" style="background:#1f4480"></span><code>#1f4480</code></li>
+<li><span class="swatch" style="background:#fff8ef"></span><code>#fff8ef</code></li>
+<li><span class="swatch" style="background:#4fc987"></span><code>#4fc987</code></li>
+<li><span class="swatch" style="background:#f8695c"></span><code>#f8695c</code></li>
+<li><span class="swatch" style="background:#fbbf24"></span><code>#fbbf24</code></li>
+<li><span class="swatch" style="background:#4db8f0"></span><code>#4db8f0</code></li>
+</ul>
+<details class="fold">
+<summary>Les couleurs du site</summary>
+<p>Le bleu marine est pour Edugame : la page sur la création de jeux.</p>
+<table class="colours">
+<thead><tr><th scope="col">Utilisée pour</th><th scope="col">Clair</th><th scope="col">Sombre</th></tr></thead>
+<tbody>
+<tr><th scope="row">En-tête</th><td><span class="swatch" style="background:#1f4480"></span><code>#1f4480</code></td><td><span class="swatch" style="background:#1f4480"></span><code>#1f4480</code></td></tr>
+<tr><th scope="row">Texte de l&#x27;en-tête</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#e9edf1"></span><code>#e9edf1</code></td></tr>
+<tr><th scope="row">Fond de la page</th><td><span class="swatch" style="background:#eef2f6"></span><code>#eef2f6</code></td><td><span class="swatch" style="background:#12171d"></span><code>#12171d</code></td></tr>
+<tr><th scope="row">Cartes</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#1d242c"></span><code>#1d242c</code></td></tr>
+<tr><th scope="row">Bord des cartes</th><td><span class="swatch" style="background:#1f4480"></span><code>#1f4480</code></td><td><span class="swatch" style="background:#4a78bf"></span><code>#4a78bf</code></td></tr>
+<tr><th scope="row">Texte</th><td><span class="swatch" style="background:#1f2a36"></span><code>#1f2a36</code></td><td><span class="swatch" style="background:#e9edf1"></span><code>#e9edf1</code></td></tr>
+<tr><th scope="row">Texte discret</th><td><span class="swatch" style="background:#4f5b67"></span><code>#4f5b67</code></td><td><span class="swatch" style="background:#b4bfca"></span><code>#b4bfca</code></td></tr>
+<tr><th scope="row">Lignes et bordures</th><td><span class="swatch" style="background:#c9d3dc"></span><code>#c9d3dc</code></td><td><span class="swatch" style="background:#3a4652"></span><code>#3a4652</code></td></tr>
+<tr><th scope="row">Liens</th><td><span class="swatch" style="background:#2857a0"></span><code>#2857a0</code></td><td><span class="swatch" style="background:#a5c4f4"></span><code>#a5c4f4</code></td></tr>
+<tr><th scope="row">Boutons</th><td><span class="swatch" style="background:#2857a0"></span><code>#2857a0</code></td><td><span class="swatch" style="background:#a5c4f4"></span><code>#a5c4f4</code></td></tr>
+<tr><th scope="row">Texte des boutons</th><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td><span class="swatch" style="background:#12171d"></span><code>#12171d</code></td></tr>
+<tr><th scope="row">Petites étiquettes</th><td><span class="swatch" style="background:#e0e9f7"></span><code>#e0e9f7</code></td><td><span class="swatch" style="background:#26344b"></span><code>#26344b</code></td></tr>
+</tbody>
+</table>
+</details>
+</section>
+<h2>Afficher un fichier depuis ce site</h2>
+<p>Les adresses de ces fichiers ne changent pas : vous pouvez les afficher directement depuis ce site. Si le logo change, votre page affichera le nouveau. Pour tout ce qui fonctionne sans Internet, utilisez votre propre copie.</p>
+<p><code>https://faya.games/brand/faya-games.svg</code></p>
+</main>
+<footer class="foot"><div class="wrap">
+<p class="theme" hidden><label class="snow" hidden><input type="checkbox" id="snow" autocomplete="off"> Neige</label><label for="theme">Thème</label> <select id="theme" autocomplete="off"><option value="auto">Auto</option><option value="light">Clair</option><option value="dark">Sombre</option></select></p>
+<p>Réalisé par <a href="https://togetherings.org/">Togetherings</a> · <a href="https://github.com/togetherings-org">Code source sur GitHub</a> · <a href="https://github.com/togetherings-org/plans/issues/new/choose">Signaler un problème ou proposer une idée</a></p>
+</div></footer>
+<script>
+  document.querySelector(".theme").hidden = false;
+  fayaTheme(document.getElementById("theme"));
+</script>
+</body>
+</html>
