@@ -7,6 +7,7 @@
   "github": "togetherings-org",
   "feedback": "https://github.com/togetherings-org/plans/issues/new/choose",
   "ref": "main",
+  "moved": {"digital-skills": "ember"},
   "languages": ["en", "fr"],
   "categories": [
     {"id": "lesson", "en": "Lessons", "fr": "Leçons"},

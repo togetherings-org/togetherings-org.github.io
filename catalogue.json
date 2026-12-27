@@ -2,7 +2,7 @@
   "about": "The order things are shown in, and what has no manifest of its own. Each game says what it is (lesson, game, or tool), its Kolibri categories (which decide its subject), themes, and subtitle in its own manifest's \"catalogue\" section; a game of the organization's that isn't listed here is found on its own. Listings (\"kind\": \"listing\") are described here. See docs/CATALOGUE.md.",
   "entries": [
     {"repo": "lit"},
-    {"repo": "digital-skills"},
+    {"repo": "ember"},
     {"repo": "wick"},
     {"repo": "flame"},
     {"repo": "sparkle", "manifest": "game/edugame.json"},

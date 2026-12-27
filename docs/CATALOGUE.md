@@ -5,7 +5,7 @@ choose from, and may have **tags** (below). Something in two subjects has one ca
 have no subject. Things for making your own games (`make`) have their own page, and stay in the site's `catalogue.json`,
 which the organization's GitHub page is made from.
 
-- A **lesson** teaches something new, step by step, with practice and a check (LIT, Faya Digital Skills, Flame Music,
+- A **lesson** teaches something new, step by step, with practice and a check (LIT, Ember Digital Skills, Flame Music,
   WICK).
 - A **game** is for practice, exploring, or play, with nothing taught in order (Singe Maps, Sparkle, Bobo na Mi).
 - A **tool** is used with your own material, or to set games up (Talking Pages, Edugame Hub, Calibre-Web).
