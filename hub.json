@@ -26,6 +26,8 @@
     {"id": "sierra-leone", "en": "Sierra Leone", "fr": "Sierra Leone"},
     {"id": "our-world", "en": "Our world", "fr": "Notre monde"},
     {"id": "computers", "en": "Computers", "fr": "Informatique"},
-    {"id": "money", "en": "Money", "fr": "Argent"}
+    {"id": "money", "en": "Money", "fr": "Argent"},
+    {"id": "hub-required", "en": "Hub required", "fr": "Hub requis", "tag": true, "type": "server"},
+    {"id": "puzzles", "en": "Puzzles", "fr": "Casse-tête", "tag": true}
   ]
 }

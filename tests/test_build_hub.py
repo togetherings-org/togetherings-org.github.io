@@ -17,7 +17,7 @@ import build_hub  # noqa: E402
 REPOS = os.path.join(HERE, "fixtures", "repos")
 
 CATALOGUE = {"entries": [
-    {"repo": "word-game", "shelves": ["reading"], "themes": ["our-world"],
+    {"repo": "word-game", "shelves": ["reading"], "themes": ["our-world", "puzzles"],
      "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]}, "players": "solo"},
     {"repo": "map-game", "manifest": "game/edugame-hub.json", "shelves": ["geography"],
      "subtitle": {"en": "Map {nothing}"}, "players": "group"},
@@ -113,10 +113,32 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(self.en.count('<ul class="list">'), 2)
         self.assertNotIn('id="g-kit-repo"', self.en)                 # things to make games with have their own page
 
-    def test_subjects_say_how_many(self):
-        self.assertIn('<option value="music" data-name="Music">Music (1)</option>', self.en)
-        self.assertIn('<option value="reading" data-name="Lecture et écriture">Lecture et écriture (1)</option>', self.fr)
-        self.assertNotIn('<option value="maths"', self.en)           # nothing in it
+    def test_subjects_and_tags_say_how_many(self):
+        choice = '<label><input type="checkbox" data-of="%s" value="%s"> <span class="what">%s</span> <span class="many">%d</span></label>'
+        self.assertIn(choice % ("subject", "music", "Music", 1), self.en)
+        self.assertIn(choice % ("subject", "reading", "Lecture et écriture", 1), self.fr)
+        self.assertNotIn('value="maths"', self.en)                   # nothing in it
+        # Tags come after the subjects. Only the themes that are tags are there.
+        self.assertIn(choice % ("tag", "puzzles", "Puzzles", 1), self.en)
+        self.assertIn(choice % ("tag", "hub-required", "Hub required", 1), self.en)
+        self.assertIn(choice % ("tag", "hub-required", "Hub requis", 1), self.fr)
+        self.assertNotIn('value="our-world"', self.en)
+        self.assertLess(self.en.index("<legend>Subject</legend>"), self.en.index("<legend>Tag</legend>"))
+
+    def test_tags(self):
+        # From the manifest's themes, and hub-required for every Server Game.
+        self.assertRegex(self.en, 'id="g-word-game" [^>]*data-tags="puzzles"')
+        self.assertRegex(self.en, 'id="g-map-game" [^>]*data-tags="hub-required"')
+        self.assertRegex(self.en, 'id="g-found-game" [^>]*data-tags=""')
+        self.assertEqual([i["themes"] for i in self.items if i["id"] == "map-game"], [["hub-required"]])
+
+    def test_games_that_need_the_hub_come_last(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "s")
+            entries = [CATALOGUE["entries"][1], CATALOGUE["entries"][0]]
+            build_hub.build(out, build_hub.LocalSource(REPOS), warn=lambda m: None, catalogue={"entries": entries})
+            page = open(os.path.join(out, "index.html"), encoding="utf-8").read()
+        self.assertLess(page.index('id="g-word-game"'), page.index('id="g-map-game"'))
 
     def test_every_page_has_the_same_menu_and_footer(self):
         names = {"en": ["Games and tools", "Use offline", "Make your own", "Plans", "About", "Logos", "Français"],
@@ -219,7 +241,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn('href="/word-game/"', self.en)          # its own site
         self.assertIn('href="/word-game/?lang=fr"', self.fr)
         self.assertIn('https://github.com/togetherings-org/word-game/releases/latest', self.en)
-        self.assertIn('<p class="needs">Needs Edugame Hub</p>', self.en)
+        self.assertIn('<p class="needs">Edugame Hub required</p>', self.en)
         self.assertNotIn("/map-game/", self.en)                # a Server Game has no site
         self.assertNotIn("map-game/releases", self.en)         # and no release yet
         self.assertNotIn("Try next", self.en)

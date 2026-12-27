@@ -6,7 +6,7 @@
 
 What comes from where:
 - hub.json: the site's name (the suite name: change it here only), who makes it, its address, its languages, and the
-  shelves (subjects) and themes the games are sorted into.
+  shelves (subjects) and themes (some of them tags) the games are sorted into.
 - catalogue.json: one entry per game, tool, or kit, with what the manifests don't have yet (subtitle,
   shelves, themes, Kolibri's labels, players). A manifest's own "catalogue" section, when
   it has one, replaces the entry's fields.
@@ -176,6 +176,9 @@ def check_hub(hub):
         for name in shelf.get("kolibri", []):
             if name not in KOLIBRI_LABELS["categories"]:
                 problems.append("hub.json: shelf %r: %r isn't one of Kolibri's categories." % (shelf["id"], name))
+    for theme in hub["themes"]:
+        if not isinstance(theme.get("tag", False), bool):
+            problems.append("hub.json: theme %r: tag must be true or false." % theme["id"])
     if problems:
         raise HubError("\n".join(problems))
 
@@ -309,6 +312,9 @@ def load_item(entry, hub, source, warn):
     for key in ("shelves", "themes", "kolibri", "players"):
         if key in fields:
             item[key] = fields[key]
+    # A theme with a "type" is for every game of that type (hub-required: the ones that run on Edugame Hub).
+    item["themes"] = item["themes"] + [t["id"] for t in hub["themes"]
+                                       if t.get("type") == item["type"] and t["id"] not in item["themes"]]
     item["category"] = fields.get("category") or (MAKE if kind == "listing" else "game")
     # The subject: the shelves whose Kolibri categories the game has, unless it names its shelves itself.
     if "shelves" not in fields and item["category"] != MAKE:
@@ -446,6 +452,7 @@ def card(item, code, words, hub, root):
     # The shelves' ids too, so "maths" finds what's under "Math and time".
     search = " ".join([title, subtitle, about] + subjects + item["shelves"]
                       + [name_of("themes", t, code, hub) for t in item["themes"]] + langs)
+    tags = [t["id"] for t in hub["themes"] if t.get("tag") and t["id"] in item["themes"]]
     lang_param = "" if code == "en" else "?lang=" + code
     listing = item["type"] == "listing"
     link = item["site"] + ("" if listing else lang_param) if item.get("site") else item["repo_url"]
@@ -453,9 +460,9 @@ def card(item, code, words, hub, root):
         picture = '<img class="icon" src="%s%s" alt="" width="48" height="48">' % (root, esc(item["icon"]))
     else:
         picture = '<span class="icon letter" aria-hidden="true">%s</span>' % esc(title[:1])
-    out = ['<li class="item%s" id="g-%s" data-type="%s" data-shelves="%s" data-search="%s"%s>' % (
+    out = ['<li class="item%s" id="g-%s" data-type="%s" data-shelves="%s" data-tags="%s" data-search="%s"%s>' % (
                " has-subject" if subjects else "", item["id"], item["category"], esc(" ".join(item["shelves"])),
-               esc(plain(search)), ' style="--c: %s"' % esc(item["color"]) if item.get("color") else ""),
+               esc(" ".join(tags)), esc(plain(search)), ' style="--c: %s"' % esc(item["color"]) if item.get("color") else ""),
            '<div class="card-top">%s<div>' % picture,
            '<h3 class="card-title"><a href="%s">%s</a></h3>' % (esc(link), esc(title))]
     if subjects:
@@ -745,19 +752,26 @@ def whole_page(current, code, hub, words, goatcounter, title, about, header, mai
 
 
 def front_page(items, code, hub, words, goatcounter):
-    """The front page: every lesson, game, and tool, with a switch, a list of subjects, and a search box (hub.js)."""
+    """The front page: every lesson, game, and tool, with a switch, subjects and tags to tick, and a search box (hub.js)."""
     root = "" if code == "en" else "../"
     listed = [i for i in items if i["category"] != MAKE]
+    # Games that need Edugame Hub come after the ones that can be played right away.
+    listed.sort(key=lambda i: i["type"] == "server")
     kinds = [c for c in hub["categories"] if any(i["category"] == c["id"] for i in listed)]
     switch = ['<button type="button" data-type="" aria-pressed="true">%s</button>' % esc(words["all"])]
     switch += ['<button type="button" data-type="%s" aria-pressed="false">%s</button>' % (c["id"], esc(c[code]))
                for c in kinds]
-    subjects = ['<option value="">%s</option>' % esc(words["all_subjects"])]
-    for shelf in hub["shelves"]:
-        n = sum(shelf["id"] in i["shelves"] for i in listed)
-        if n:
-            subjects.append('<option value="%s" data-name="%s">%s (%d)</option>'
-                            % (shelf["id"], esc(shelf[code]), esc(shelf[code]), n))
+    choices = []
+    for of, group, legend in (("shelves", hub["shelves"], "subject"),
+                              ("themes", [t for t in hub["themes"] if t.get("tag")], "tag")):
+        boxes = []
+        for choice in group:
+            n = sum(choice["id"] in i[of] for i in listed)
+            if n:
+                boxes.append('<label><input type="checkbox" data-of="%s" value="%s"> <span class="what">%s</span> '
+                             '<span class="many">%d</span></label>' % (legend, choice["id"], esc(choice[code]), n))
+        if boxes:
+            choices.append('<fieldset><legend>%s</legend>\n%s\n</fieldset>' % (esc(words[legend]), "\n".join(boxes)))
     sections = ['<section class="category" aria-labelledby="c-%s">\n<h2 id="c-%s">%s</h2>\n<ul class="list">\n%s\n</ul>\n'
                 '</section>' % (c["id"], c["id"], esc(c[code]), "\n".join(
                     card(i, code, words, hub, root) for i in listed if i["category"] == c["id"]))
@@ -768,11 +782,13 @@ def front_page(items, code, hub, words, goatcounter):
               % (root, esc(hub["name"]), esc(words["title"]), esc(words["home_intro"])))
     main = ('<main id="main" class="wrap">\n<div class="tools" hidden>\n'
             '<div class="types" role="group" aria-label="%s">%s</div>\n'
-            '<label class="sr" for="subject">%s</label><select id="subject">%s</select>\n'
+            '<div class="pick"><button type="button" class="open" aria-expanded="false" aria-controls="choices">'
+            '<span class="sr" hidden>%s: </span><span class="chosen" data-none="%s">%s</span></button>\n'
+            '<div class="choices" id="choices" hidden>\n%s\n</div></div>\n'
             '<label class="sr" for="find">%s</label><input id="find" type="search" placeholder="%s" autocomplete="off">\n'
             '%s\n</div>\n<p id="nothing" class="nothing" role="status" hidden>%s %s</p>\n%s\n</main>'
-            % (esc(words["show"]), "".join(switch), esc(words["subject"]), "".join(subjects), esc(words["search"]),
-               esc(words["search"]), everything % " hidden", esc(words["nothing"]), everything % "", "\n".join(sections)))
+            % (esc(words["show"]), "".join(switch), *[esc(words["subjects_and_tags"])] * 3, "\n".join(choices),
+               esc(words["search"]), esc(words["search"]), everything % " hidden", esc(words["nothing"]), everything % "", "\n".join(sections)))
     ld = '<script type="application/ld+json">\n%s\n</script>\n' % json_ld(items, code, words, hub)
     return whole_page("home", code, hub, words, goatcounter, "%s: %s" % (hub["name"], words["title"]), words["intro"],
                       header, main, head=ld, scripts=("hub.js",))

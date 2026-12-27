@@ -8,9 +8,28 @@
 .types button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .types button:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
 .types button[aria-pressed="true"]:focus-visible { outline-color: var(--on-accent); }
-.tools select, .tools input { font: inherit; padding: .4rem .7rem; border: 1px solid var(--muted); border-radius: 10px;
-                              background: var(--card); color: var(--ink); max-width: 100%; }
-.tools input { flex: 1; min-width: 10rem; }
+.tools input[type="search"], .pick .open { font: inherit; padding: .4rem .7rem; border: 1px solid var(--muted); border-radius: 10px;
+                                           background: var(--card); color: var(--ink); max-width: 100%; }
+.tools input[type="search"] { flex: 1; min-width: 10rem; }
+/* The subjects and tags to tick: the same look as the roadmap's list (roadmap.css in the plans repository). */
+.pick { position: relative; }
+.pick .open { display: flex; align-items: center; gap: .6rem; width: 14rem; text-align: left; cursor: pointer; }
+.chosen { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick .open::after { content: ""; flex: none; width: .5rem; height: .5rem; border: solid var(--muted); border-width: 0 2px 2px 0;
+                     transform: rotate(45deg); margin: -.25rem .2rem 0; }
+.pick .open[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: .2rem; }
+.choices { position: absolute; z-index: 5; top: calc(100% + .3rem); left: 0; width: 17rem; max-width: calc(100vw - 2rem);
+           background: var(--card); border: 1px solid var(--muted); border-radius: 12px; padding: .5rem;
+           box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+.choices fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choices fieldset + fieldset { border-top: 1px solid var(--line); margin-top: .4rem; padding-top: .4rem; }
+.choices legend { float: left; width: 100%; padding: .1rem .5rem; font-weight: 700; font-size: .9rem; color: var(--muted); }
+.choices label { clear: both; display: flex; align-items: center; gap: .6rem; padding: .3rem .5rem; border-radius: 8px; cursor: pointer; }
+.choices label:hover { background: var(--chip); }
+.choices label.off { color: var(--muted); cursor: default; background: none; }
+.choices input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
+.choices .what { flex: 1; }
+.many { color: var(--muted); font-size: .9rem; }
 .tools .everything, .nothing button { font: inherit; background: none; border: 0; padding: .3rem 0; color: var(--link); text-decoration: underline; cursor: pointer; }
 .nothing { padding: 1rem; background: var(--card); border-radius: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -55,7 +74,9 @@
   .subject, .about, .actions { display: none; }
   .needs { text-align: center; font-size: .85rem; }
   .types button { padding: .35rem .75rem; }
-  .tools input { flex-basis: 100%; }
+  .pick { flex: 1 1 9rem; min-width: 0; }
+  .pick .open { width: 100%; }
+  .tools input[type="search"] { flex-basis: 100%; }
 }
 
 /* Cards on the other pages, and buttons. */

@@ -22,8 +22,8 @@
       "title": {"en": "Edugame Hub", "fr": "Edugame Hub"},
       "subtitle": {"en": "Games page with scoreboards", "fr": "Page de jeux avec tableaux des scores"},
       "description": {
-        "en": "A games page with scoreboards, challenges, and games that play together, in Kolibri or on its own, even on a Raspberry Pi.",
-        "fr": "Une page de jeux avec tableaux des scores, défis, et jeux à plusieurs, dans Kolibri ou toute seule, même sur un Raspberry Pi."
+        "en": "A games page with scoreboards, challenges, and multiplayer games, in Kolibri or on its own, even on a Raspberry Pi.",
+        "fr": "Une page de jeux avec tableaux des scores, défis et jeux multijoueurs, dans Kolibri ou toute seule, même sur un Raspberry Pi."
       }
     },
     {

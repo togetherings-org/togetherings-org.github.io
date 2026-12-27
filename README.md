@@ -19,7 +19,7 @@ in step with the games:
 
 | File | What it holds |
 |---|---|
-| `hub.json` | The site's settings: its **name** (the suite name: change it here and nowhere else), its **maker** (the organization, its website, and its email), its address, where to report problems, its languages, the **categories** (lessons, games, tools), the **shelves** (subjects, each with the Kolibri categories that put a game on it), and the themes |
+| `hub.json` | The site's settings: its **name** (the suite name: change it here and nowhere else), its **maker** (the organization, its website, and its email), its address, where to report problems, its languages, the **categories** (lessons, games, tools), the **shelves** (subjects, each with the Kolibri categories that put a game on it), and the themes, some of which are **tags** on the front page (Hub required, Puzzles: see [docs/CATALOGUE.md](docs/CATALOGUE.md#tags)) |
 | `catalogue.json` | The order things are shown in, and the listings with no manifest of their own (Edugame Hub, Calibre-Web, Faya Timetables, the kit, and the template). See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
 | `words/en.json`, `words/fr.json` | The words of the menu, the footer, the front page, and the brand page |
 | `pages/en/`, `pages/fr/` | The Use offline, Make your own, and About pages. The French ones keep the same parts and links, in the same order (a test checks). `{name}`, `{email}`, and so on come from `hub.json` |
