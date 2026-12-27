@@ -6,6 +6,7 @@
     {"repo": "wick"},
     {"repo": "flame"},
     {"repo": "sparkle", "manifest": "game/edugame.json"},
+    {"repo": "sudoku", "manifest": "game/edugame.json"},
     {"repo": "edugame-hub", "id": "wiki-blaze", "manifest": "games/wiki-blaze/edugame-hub.json"},
     {"repo": "singe"},
     {"repo": "beacon-hunt", "manifest": "game/edugame-hub.json"},
