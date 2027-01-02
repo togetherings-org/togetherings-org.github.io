@@ -475,6 +475,7 @@ class BuildTest(unittest.TestCase):
                       '&middot; <a href="https://togetherings.goatcounter.com/">Statistiques par GoatCounter</a></p>', self.fr)
         for page in self.pages.values():
             self.assertIn('base + "counter/" + encodeURIComponent(path) + ".json"', page)
+            self.assertIn("?start=2026-01-01", page)      # asks again after a 0, which GoatCounter keeps for four hours
             self.assertLess(page.index('id="gc-views"'), page.index('getElementById("gc-views")'))
 
     def test_no_placeholders_left(self):
