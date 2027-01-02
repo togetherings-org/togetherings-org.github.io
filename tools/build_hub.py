@@ -70,7 +70,7 @@ KINDS = ("game", "listing")
 # What each thing is: hub.json's "categories" (lesson, game, tool), and "make" for things to make your own games with.
 MAKE = "make"
 ENTRY_KEYS = {"repo", "id", "manifest", "kind", "category", "shelves", "themes", "subtitle", "kolibri", "players",
-              "title", "description", "languages", "release", "listed", "icon", "color", "plans", "based_on"}
+              "title", "description", "languages", "release", "listed", "icon", "color", "plans", "based_on", "page"}
 # What a manifest's "catalogue" section may set (the rest comes from the manifest itself).
 MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "listed"}
 # Where a repository found on its own (not in catalogue.json) may have its manifest.
@@ -164,7 +164,7 @@ def load_json(path):
 
 def check_hub(hub):
     problems = []
-    for key in ("name", "maker", "maker_url", "email", "url", "github", "feedback", "languages", "categories",
+    for key in ("name", "maker", "maker_url", "email", "url", "github", "feedback", "languages", "sites", "categories",
                 "shelves", "themes"):
         if key not in hub:
             problems.append("hub.json needs %r." % key)
@@ -210,9 +210,13 @@ def check_entry(entry, hub, where):
             problems.append("%s: only a listing's languages go here (a game's are in its manifest)." % where)
         problems += ["%s: language %r has no name in build_hub.py's AUTONYMS." % (where, c)
                      for c in entry["languages"] if base_language(c) not in AUTONYMS]
-    for key in ("listed", "plans"):
-        if key in entry and not isinstance(entry[key], bool):
-            problems.append("%s: %s must be true or false." % (where, key))
+    if "listed" in entry and not isinstance(entry["listed"], bool):
+        problems.append("%s: listed must be true or false." % where)
+    if not isinstance(entry.get("plans", True), bool) and not str(entry["plans"]).startswith("https://"):
+        problems.append("%s: plans must be true, false, or the address of its plans." % where)
+    if "page" in entry and (not isinstance(entry["page"], dict) or set(entry["page"]) != set(hub["languages"])
+                            or not all(str(a).startswith("https://") for a in entry["page"].values())):
+        problems.append('%s: page must have an address for each language, like {"en": "https://...", "fr": "https://..."}.' % where)
     for s in entry.get("shelves", []):
         if s not in shelves:
             problems.append("%s: no shelf %r in hub.json." % (where, s))
@@ -314,7 +318,7 @@ def load_item(entry, hub, source, warn):
         item["title"] = {c: text_of(entry.get("title"), c) for c in hub["languages"]}
         item["description"] = {c: text_of(entry.get("description"), c) for c in hub["languages"]}
         item["languages"] = entry.get("languages", [])
-        for key in ("icon", "color", "based_on"):        # a listing's icon is one of this site's own files, like brand/edugame-kit.svg
+        for key in ("icon", "color", "based_on", "page"):        # a listing's icon is one of this site's own files, like brand/edugame-kit.svg
             if key in entry:
                 item[key] = entry[key]
         # A kit or tool with its own site (docs, an example) has it at /<repo>/ too.
@@ -336,7 +340,8 @@ def load_item(entry, hub, source, warn):
     item["subtitle"] = {c: words_by_code.get(c, {}).get("subtitle") or text_of(fields.get("subtitle"), c)
                         for c in hub["languages"]}
     if entry.get("plans", True):         # its row on the plans page, which has the same id
-        item["plans"] = "%splans/#%s" % (hub["url"], item_id)
+        plans = entry.get("plans", True)
+        item["plans"] = plans if isinstance(plans, str) else "%splans/#%s" % (hub["url"], item_id)
     if entry.get("release", True):
         tag, files = source.latest_release(repo)
         if tag:
@@ -466,6 +471,8 @@ def card(item, code, words, hub, root):
     lang_param = "" if code == "en" else "?lang=" + code
     listing = item["type"] == "listing"
     link = item["site"] + ("" if listing else lang_param) if item.get("site") else item["repo_url"]
+    if item.get("page"):                 # its page on another website, like faya.spot/site
+        link = item["page"][code]
     if item.get("icon"):
         picture = '<img class="icon" src="%s%s" alt="" width="48" height="48">' % (root, esc(item["icon"]))
     else:
@@ -488,7 +495,7 @@ def card(item, code, words, hub, root):
         out.append('<p class="needs">%s</p>' % esc(words["needs_hub"]))
 
     out.append('<div class="actions">')
-    if item.get("site"):
+    if item.get("site") or item.get("page"):
         out.append('<a class="button" href="%s">%s</a>' % (esc(link), esc(words["learn_more" if listing else "play"])))
     if langs:
         shown = langs if len(langs) < 4 else langs[:2] + [fill(words["and_more"], n=len(langs) - 2)]
@@ -719,13 +726,23 @@ def menu(current, code, hub, words, root):
                 open=esc(words["menu"]), close=esc(words["menu_close"]), links="\n".join(links)) + MENU_SCRIPT
 
 
-def footer(hub, words, goatcounter):
-    """The footer every page has: the theme, this page's views, then who makes the site, its code, and how to reach them."""
+def sites_row(hub, words, code):
+    """The footer's row of websites, in hub.json's order: this one in bold, and links to the others. faya.spot/site has the same
+    row (website/site.json in the faya-spot repository): change both together."""
+    label = esc(words["sites"]).replace(" :", "&nbsp;:")
+    return '<p class="sites">%s %s</p>\n' % (label, " ".join(
+        "<b>%s</b>" % esc(s["name"]) if s["name"] == hub["name"] else '<a href="%s">%s</a>' % (esc(s[code]), esc(s["name"]))
+        for s in hub["sites"]))
+
+
+def footer(hub, words, goatcounter, code="en"):
+    """The footer every page has: the theme, this page's views, our websites, then who makes the site, its code, and how to
+    reach them."""
     chooser, script = theme_chooser(words)
     maker = '<a href="%s">%s</a>' % (esc(hub["maker_url"]), esc(hub["maker"]))
-    return ('<footer class="foot"><div class="wrap">\n%s%s<p>%s · <a href="https://github.com/%s">%s</a> · '
+    return ('<footer class="foot"><div class="wrap">\n%s%s%s<p>%s · <a href="https://github.com/%s">%s</a> · '
             '<a href="%s">%s</a></p>\n</div></footer>\n%s%s') % (
-                chooser, views(goatcounter, words) if goatcounter else "", esc(words["made_by"]).replace("{maker}", maker),
+                chooser, views(goatcounter, words) if goatcounter else "", sites_row(hub, words, code), esc(words["made_by"]).replace("{maker}", maker),
                 esc(hub["github"]), esc(words["source_code"]), esc(hub["feedback"]), esc(words["feedback"]),
                 script, VIEWS_SCRIPT if goatcounter else "")
 
@@ -759,7 +776,7 @@ def whole_page(current, code, hub, words, goatcounter, title, about, header, mai
 </html>
 """ % (code, group, esc(title), esc(about), hub["url"] + folder, links, icon_links(root), root, root, head,
        snow_script(root) + (tracker(goatcounter) if goatcounter else ""), esc(words["skip"]), menu(current, code, hub, words, root), header,
-       main, footer(hub, words, goatcounter),
+       main, footer(hub, words, goatcounter, code),
        "".join('<script src="%s%s"></script>\n' % (root, name) for name in scripts))
 
 
@@ -1047,6 +1064,8 @@ def public_catalogue(items, hub):
         for k in ("site", "icon"):
             if i.get(k):
                 entry[k] = hub["url"].rstrip("/") + "/" + i[k].lstrip("/")
+        if i.get("page"):
+            entry["site"] = i["page"]["en"]
         if i.get("download"):
             entry["download"] = i["download"]
         out.append(entry)

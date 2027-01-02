@@ -71,7 +71,8 @@ the game's own pull request.
 | `icon`, `color` | For a listing: a picture on this site (`brand/edugame-hub.svg`) or on the project's own site under it (`timetables/icon.svg`), and its colour |
 | `based_on` | For our version of someone else's project: its name and address, for a "Based on" link |
 | `release` | `false` to leave out the download link |
-| `plans` | `false` to leave out the "What's next" link to its row on the plans page, for something with no issues of its own |
+| `page` | For a project with a page on another website of ours, like `faya.spot/site`: its address in each language. Its card leads there |
+| `plans` | `false` to leave out the "What's next" link to its row on the plans page, for something with no issues of its own. Or the address of its plans, when they're on another website of ours |
 
 A game's manifest section wins over the same settings here.
 

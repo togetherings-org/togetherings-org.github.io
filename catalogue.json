@@ -31,6 +31,8 @@
     {
       "repo": "kolibri-dark-theme",
       "kind": "listing",
+      "page": {"en": "https://faya.spot/site/kolibri-dark-theme/", "fr": "https://faya.spot/site/fr/kolibri-dark-theme/"},
+      "plans": "https://faya.spot/site/plans/#kolibri-dark-theme",
       "category": "tool",
       "languages": ["en"],
       "icon": "others/kolibri-dark-theme.svg",
@@ -45,6 +47,7 @@
     {
       "repo": "calibre-web",
       "kind": "listing",
+      "page": {"en": "https://faya.spot/site/calibre-web/", "fr": "https://faya.spot/site/fr/calibre-web/"},
       "category": "tool",
       "languages": ["en", "fr", "es", "ar", "cs", "de", "el", "fi", "gl", "hu", "id", "it", "ja", "km", "ko", "nl", "no", "pl", "pt", "pt-BR",
                     "ru", "sk", "sl", "sv", "tr", "uk", "vi", "zh-Hans", "zh-Hant"],
@@ -78,6 +81,8 @@
     {
       "repo": "bentopdf-offline",
       "kind": "listing",
+      "page": {"en": "https://faya.spot/site/bentopdf/", "fr": "https://faya.spot/site/fr/bentopdf/"},
+      "plans": "https://faya.spot/site/plans/#bentopdf-offline",
       "category": "tool",
       "languages": ["en", "fr", "es", "ar", "be", "ca", "da", "de", "fa", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "sk", "sv", "tr", "uk",
                     "vi", "zh", "zh-TW"],
@@ -94,6 +99,8 @@
     {
       "repo": "faya-spot",
       "kind": "listing",
+      "page": {"en": "https://faya.spot/site/", "fr": "https://faya.spot/site/fr/"},
+      "plans": "https://faya.spot/site/plans/#faya-spot",
       "category": "tool",
       "languages": ["en"],
       "icon": "brand/faya-mascot-rounded.svg",
