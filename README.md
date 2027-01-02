@@ -8,7 +8,7 @@ The website of **Faya Games**, every game, tool, and kit made by Togetherings: *
 | `/` | Every lesson, game, and tool: small cards on a computer, tiles on a phone |
 | `/offline/` | Getting the games, from their latest releases, and adding them to Kolibri, Moodle, RACHEL, and the rest |
 | `/make/` | Making your own games, with Edugame |
-| `/plans/` | The roadmap, built by [plans](https://github.com/togetherings-org/plans) with this site's menu and footer |
+| `/plans/` | The roadmap for the games and lessons (Faya Spot's is at `faya.spot/site/plans`), built by [plans](https://github.com/togetherings-org/plans) with this site's menu and footer |
 | `/about/` | Who makes the games, how to help, and what people may do with our work |
 | `/brand/` | The logos and colours |
 

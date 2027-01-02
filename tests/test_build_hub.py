@@ -174,6 +174,9 @@ class BuildTest(unittest.TestCase):
                          "https://github.com/togetherings-org/plans/issues/new/choose"):
                 self.assertIn('href="%s"' % link, foot)
             self.assertLess(foot.index("gc-views"), foot.index("https://togetherings.org/"))
+            # Our websites: this one in bold, and the others in the page's language.
+            self.assertRegex(foot, r'<b>Faya Games</b> <a href="https://faya\.spot/site/%s">Faya Spot</a> '
+                                   r'<a href="https://togetherings\.org/">Togetherings</a></p>' % ("" if code == "en" else "fr/"))
             self.assertEqual(page.count("goatcounter.com/count"), 1)
 
     def test_every_link_inside_the_site_works(self):
@@ -200,7 +203,7 @@ class BuildTest(unittest.TestCase):
         for code in ("en", "fr"):
             for name in ("offline", "make", "about"):
                 with open(os.path.join(folder, code, name + ".html"), encoding="utf-8") as f:
-                    text = f.read()
+                    text = f.read().replace("https://faya.spot/site/fr/", "https://faya.spot/site/")     # that website's French pages
                 shape[code, name] = re.findall(r"<(?!/|b>)(\w+)|href=\"([^\"]+)\"|(\{\w+\})|(<!-- \w+)", text)
         for name in ("offline", "make", "about"):
             self.assertEqual(shape["en", name], shape["fr", name], name)
@@ -288,6 +291,21 @@ class BuildTest(unittest.TestCase):
             credits = f.read()
         for name in os.listdir(os.path.join(self.out, "others")):
             self.assertIn("`%s`" % name, credits)
+
+    def test_a_listing_with_a_page_on_another_website(self):
+        hub, words = build_hub.load_json(os.path.join(ROOT, "hub.json")), build_hub.load_words("fr")
+        entry = {"repo": "ours", "kind": "listing", "category": "tool", "languages": ["en"], "title": {"en": "Ours"}, "release": False,
+                 "page": {"en": "https://faya.spot/site/ours/", "fr": "https://faya.spot/site/fr/ours/"},
+                 "plans": "https://faya.spot/site/plans/#ours"}
+        self.assertEqual(build_hub.check_entry(entry, hub, "x"), [])
+        item = build_hub.load_item(entry, hub, build_hub.LocalSource(REPOS), None)
+        card = build_hub.card(item, "fr", words, hub, "../")
+        self.assertIn('<h3 class="card-title"><a href="https://faya.spot/site/fr/ours/">Ours</a></h3>', card)
+        self.assertIn('<a class="button" href="https://faya.spot/site/fr/ours/">', card)
+        self.assertIn('<a href="https://faya.spot/site/plans/#ours" hreflang="en">', card)
+        self.assertEqual(build_hub.public_catalogue([item], hub)["items"][0]["site"], "https://faya.spot/site/ours/")
+        for bad in ({"page": "https://faya.spot/site/ours/"}, {"page": {"en": "https://faya.spot/site/ours/"}}, {"plans": "here"}):
+            self.assertEqual(len(build_hub.check_entry(dict(entry, **bad), hub, "x")), 1)
 
     def test_languages_listed_once_each(self):
         self.assertIn("English, Français", self.en)

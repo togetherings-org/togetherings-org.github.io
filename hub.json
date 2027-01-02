@@ -6,6 +6,11 @@
   "url": "https://faya.games/",
   "github": "togetherings-org",
   "feedback": "https://github.com/togetherings-org/plans/issues/new/choose",
+  "sites": [
+    {"name": "Faya Games", "en": "https://faya.games/", "fr": "https://faya.games/fr/"},
+    {"name": "Faya Spot", "en": "https://faya.spot/site/", "fr": "https://faya.spot/site/fr/"},
+    {"name": "Togetherings", "en": "https://togetherings.org/", "fr": "https://togetherings.org/"}
+  ],
   "ref": "main",
   "moved": {"digital-skills": "ember"},
   "languages": ["en", "fr"],

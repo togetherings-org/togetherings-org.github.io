@@ -82,6 +82,8 @@ a { color: var(--link); }
 /* The footer: the same on every page. */
 .foot { margin-top: 2.5rem; border-top: 1px solid var(--line); padding: 1.3rem 0 2rem; color: var(--muted); }
 .foot p { margin: .3rem 0; }
+.foot .sites { color: var(--ink); }
+.foot .sites b, .foot .sites a { margin-left: .9rem; }
 /* The theme chooser: at the right of the first line (whichever that is: the views only show once they're counted), or a
    line of its own above the others on a phone. */
 .foot .theme { float: right; margin: -.3rem 0 0 2rem; }
