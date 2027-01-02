@@ -70,7 +70,7 @@ KINDS = ("game", "listing")
 # What each thing is: hub.json's "categories" (lesson, game, tool), and "make" for things to make your own games with.
 MAKE = "make"
 ENTRY_KEYS = {"repo", "id", "manifest", "kind", "category", "shelves", "themes", "subtitle", "kolibri", "players",
-              "title", "description", "languages", "release", "listed", "icon", "color", "plans", "based_on", "page"}
+              "title", "description", "languages", "release", "listed", "icon", "color", "plans", "based_on", "page", "front"}
 # What a manifest's "catalogue" section may set (the rest comes from the manifest itself).
 MANIFEST_CATALOGUE_KEYS = {"category", "shelves", "themes", "subtitle", "kolibri", "players", "listed"}
 # Where a repository found on its own (not in catalogue.json) may have its manifest.
@@ -210,8 +210,9 @@ def check_entry(entry, hub, where):
             problems.append("%s: only a listing's languages go here (a game's are in its manifest)." % where)
         problems += ["%s: language %r has no name in build_hub.py's AUTONYMS." % (where, c)
                      for c in entry["languages"] if base_language(c) not in AUTONYMS]
-    if "listed" in entry and not isinstance(entry["listed"], bool):
-        problems.append("%s: listed must be true or false." % where)
+    for key in ("listed", "front"):
+        if not isinstance(entry.get(key, True), bool):
+            problems.append("%s: %s must be true or false." % (where, key))
     if not isinstance(entry.get("plans", True), bool) and not str(entry["plans"]).startswith("https://"):
         problems.append("%s: plans must be true, false, or the address of its plans." % where)
     if "page" in entry and (not isinstance(entry["page"], dict) or set(entry["page"]) != set(hub["languages"])
@@ -318,7 +319,7 @@ def load_item(entry, hub, source, warn):
         item["title"] = {c: text_of(entry.get("title"), c) for c in hub["languages"]}
         item["description"] = {c: text_of(entry.get("description"), c) for c in hub["languages"]}
         item["languages"] = entry.get("languages", [])
-        for key in ("icon", "color", "based_on", "page"):        # a listing's icon is one of this site's own files, like brand/edugame-kit.svg
+        for key in ("icon", "color", "based_on", "page", "front"):        # a listing's icon is one of this site's own files, like brand/edugame-kit.svg
             if key in entry:
                 item[key] = entry[key]
         # A kit or tool with its own site (docs, an example) has it at /<repo>/ too.
@@ -624,13 +625,16 @@ def icon_links(root):
 
 # The menu, in order: each page's name (its words are menu_<name>), its folder, and its colours in site.css. The roadmap
 # is built by the plans repository, in English only.
-PAGES = (("home", "", "plum"), ("offline", "offline/", "sun"), ("make", "make/", "navy"), ("plans", "plans/", "teal"),
-         ("about", "about/", "teal"), ("brand", "brand/", "teal"))
+PAGES = (("home", "", "plum"), ("offline", "offline/", "plum"), ("make", "make/", "navy"), ("plans", "plans/", "plum"),
+         ("about", "about/", "plum"))
 
-# The menu folds behind a button on small screens. Without JavaScript the links are always shown.
+# The menu folds behind a button on small screens, and its drop-downs close when something else is pressed. Without JavaScript the
+# links are always shown, and the drop-downs still open and close.
 MENU_SCRIPT = """<script>
   (function () {
     var menu = document.querySelector(".menu"), button = menu.querySelector("button");
+    var drops = Array.prototype.slice.call(menu.querySelectorAll(".drop"));
+    function shut(but) { drops.forEach(function (d) { if (d !== but) d.open = false; }); }
     function set(open) {
       menu.classList.toggle("open", open);
       button.setAttribute("aria-expanded", String(open));
@@ -638,8 +642,15 @@ MENU_SCRIPT = """<script>
     }
     menu.classList.add("folds");
     button.addEventListener("click", function () { set(!menu.classList.contains("open")); });
+    drops.forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) shut(d); }); });
+    document.addEventListener("click", function (e) {
+      if (!drops.some(function (d) { return d.contains(e.target); })) shut();
+    });
     menu.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menu.classList.contains("open")) { set(false); button.focus(); }
+      if (e.key !== "Escape") return;
+      var open = drops.filter(function (d) { return d.open; })[0];
+      if (open) { shut(); open.querySelector("summary").focus(); }
+      else if (menu.classList.contains("open")) { set(false); button.focus(); }
     });
   })();
 </script>
@@ -715,9 +726,7 @@ def menu(current, code, hub, words, root):
         links.append('<li><a href="%s"%s%s>%s</a></li>' % (
             address(name, code), ' aria-current="page"' if name == current else "",
             ' hreflang="en"' if other else "", esc(words["menu_" + name])))
-    if current != "plans":
-        links += ['<li class="language"><a href="%s" hreflang="%s" lang="%s">%s</a></li>'
-                  % (address(current, c), c, c, esc(load_words(c)["language_name"])) for c in hub["languages"] if c != code]
+    links.append(drop_downs(hub, words, code, root, None if current == "plans" else {c: address(current, c) for c in hub["languages"]}))
     return THEME_SCRIPT + ('<nav class="menu" aria-label="{label}"><div class="wrap">\n'
             '<a class="home" href="{home}"><img src="{root}brand/faya-games-clear.svg" alt="" width="36" height="36">{name}</a>\n'
             '<button type="button" aria-expanded="false" aria-controls="menu-links" data-open="{open}" data-close="{close}">'
@@ -726,23 +735,32 @@ def menu(current, code, hub, words, root):
                 open=esc(words["menu"]), close=esc(words["menu_close"]), links="\n".join(links)) + MENU_SCRIPT
 
 
-def sites_row(hub, words, code):
-    """The footer's row of websites, in hub.json's order: this one in bold, and links to the others. faya.spot/site has the same
-    row (website/site.json in the faya-spot repository): change both together."""
-    label = esc(words["sites"]).replace(" :", "&nbsp;:")
-    return '<p class="sites">%s %s</p>\n' % (label, " ".join(
-        "<b>%s</b>" % esc(s["name"]) if s["name"] == hub["name"] else '<a href="%s">%s</a>' % (esc(s[code]), esc(s["name"]))
-        for s in hub["sites"]))
+GLOBE = ('<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6">'
+         '<circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.6" ry="8"/><path d="M2 10h16"/></g></svg>')
+
+
+def drop_downs(hub, words, code, root, languages):
+    """The end of the menu: our websites (hub.json's sites, in order), and the languages ({code: this page's address in it}, or None
+    for a page that only has one). faya.spot/site and togetherings.org have the same ones: change them together."""
+    sites = "\n".join('<a href="%s"%s><img src="%s" alt="" width="42" height="42"><span><b>%s</b><small>%s</small></span></a>' % (
+        esc(s[code]), ' aria-current="true"' if s["name"] == hub["name"] else "", esc(root + s["icon"]), esc(s["name"]),
+        esc(s["about"][code])) for s in hub["sites"])
+    out = '<details class="drop"><summary>%s</summary><div class="panel">\n%s\n</div></details>' % (esc(words["sites"]), sites)
+    if languages:
+        out += '\n<details class="drop languages"><summary>%s%s</summary><div class="panel">\n%s\n</div></details>' % (
+            GLOBE, esc(words["language_name"]), "\n".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
+                place, c, c, ' aria-current="true"' if c == code else "", esc(load_words(c)["language_name"]))
+                for c, place in languages.items()))
+    return '<li class="drops">%s</li>' % out
 
 
 def footer(hub, words, goatcounter, code="en"):
-    """The footer every page has: the theme, this page's views, our websites, then who makes the site, its code, and how to
-    reach them."""
+    """The footer every page has: the theme, this page's views, then who makes the site, its code, and how to reach them."""
     chooser, script = theme_chooser(words)
     maker = '<a href="%s">%s</a>' % (esc(hub["maker_url"]), esc(hub["maker"]))
-    return ('<footer class="foot"><div class="wrap">\n%s%s%s<p>%s · <a href="https://github.com/%s">%s</a> · '
+    return ('<footer class="foot"><div class="wrap">\n%s%s<p>%s · <a href="https://github.com/%s">%s</a> · '
             '<a href="%s">%s</a></p>\n</div></footer>\n%s%s') % (
-                chooser, views(goatcounter, words) if goatcounter else "", sites_row(hub, words, code), esc(words["made_by"]).replace("{maker}", maker),
+                chooser, views(goatcounter, words) if goatcounter else "", esc(words["made_by"]).replace("{maker}", maker),
                 esc(hub["github"]), esc(words["source_code"]), esc(hub["feedback"]), esc(words["feedback"]),
                 script, VIEWS_SCRIPT if goatcounter else "")
 
@@ -809,7 +827,7 @@ def filter_sections(listed, code, words, hub):
 def front_page(items, code, hub, words, goatcounter):
     """The front page: every lesson, game, and tool, with a switch, subjects and tags to tick, and a search box (hub.js)."""
     root = "" if code == "en" else "../"
-    listed = [i for i in items if i["category"] != MAKE]
+    listed = [i for i in items if i["category"] != MAKE and i.get("front", True)]
     # Games that need Edugame Hub come after the ones that can be played right away.
     listed.sort(key=lambda i: i["type"] == "server")
     kinds = [c for c in hub["categories"] if any(i["category"] == c["id"] for i in listed)]
@@ -883,7 +901,7 @@ def words_page(name, items, code, hub, words, goatcounter):
               "server_games": (", ".join(servers[:-1]) + ("," if code == "en" and len(servers) > 2 else "")
                                + " %s " % words["and"] + servers[-1]) if len(servers) > 1 else "".join(servers)}
     main = re.sub(r"\{(\w+)\}", lambda m: values[m.group(1)], text)
-    group_logo = {"make": "edugame-clear", "about": "togetherings"}.get(name)
+    group_logo = {"make": "edugame-clear", "about": "faya-games-tiles-clear"}.get(name)
     title = fill(words[name + "_title"], name=hub["name"])
     intro = fill(words[name + "_intro"], name=hub["name"], maker=hub["maker"])
     logo = '<img src="%sbrand/%s.svg" alt="" width="88" height="88">\n' % (root, group_logo) if group_logo else ""
@@ -903,7 +921,9 @@ def shared_parts(hub, goatcounter):
 
 
 BRAND_ZIP = "togetherings-brand.zip"
-# The brand page's sections: the words' key, its colours in site.css (a class), the versions (the file's name, which is an
+# Where the Logos page is, on Togetherings' website. /brand/ here goes on to it.
+LOGOS = {"en": "https://togetherings.org/logos/", "fr": "https://togetherings.org/fr/logos/"}
+# The Logos page's sections: the words' key, its colours in site.css (a class), the versions (the file's name, which is an
 # .svg and a -512.png, its words, and its size on the page: one number for a square, or its width and height).
 # The site's colours for each (SITE_COLOURS) are in a folded table. A version named -clear has no background: the
 # page shows it on the group's colour.
@@ -960,16 +980,15 @@ def brand_colours(folder, names):
     return found[:1] + found[-2:] + found[1:-2] if names[0] == "togetherings" else found
 
 
-def brand_page(code, hub, words, goatcounter, colours):
-    """/brand/ (and /fr/brand/): the logos' files (the maker, the suite, Faya Spot, and Edugame) and colours,
-    which to use, and one zip of them all."""
-    root = "../" if code == "en" else "../../"
+def logos_page(code, hub, words, shared, colours):
+    """Togetherings' Logos page (togetherings.org/logos/, and /fr/logos/): the logos' files (the maker, the suite, Faya Spot, and
+    Edugame) and colours, which to use, and one zip of them all. ``shared``: that website's head, menu, and footer."""
     fill = lambda key: esc(words[key]).replace("{maker}", esc(hub["maker"])).replace("{name}", esc(hub["name"]))
     card_of = lambda name, key, size: (
         '<li class="card"><div class="logo{o}"><img src="{f}{n}.svg" alt="" width="{w}" height="{h}"></div>\n'
         '<h3 class="card-title">{t}</h3>\n<p>{u}</p>\n<p class="links"><a href="{f}{n}.svg" download>{svg}</a>\n'
         '<a href="{f}{n}-512.png" download>{png}</a></p></li>'.format(
-            f=root + "brand/", n=name, o=" on-colour" if name.endswith("-clear") else "",
+            f="/logos/", n=name, o=" on-colour" if name.endswith("-clear") else "",
             w=size[0] if isinstance(size, tuple) else size, h=size[1] if isinstance(size, tuple) else size,
             t=esc(words[key]), u=esc(words[key + "_use"]), svg=esc(words["brand_svg"]),
             png=esc(words["brand_png_wide" if isinstance(size, tuple) else "brand_png"])))
@@ -993,26 +1012,46 @@ def brand_page(code, hub, words, goatcounter, colours):
                            esc(words["colour_light"]), esc(words["colour_dark"]), rows))
         sections.append("</section>")
     title = fill("brand_title")
-    header = ('<div class="title"><img src="%sbrand/togetherings.svg" alt="" width="88" height="88">\n<h1>%s</h1></div>\n'
-              '<p class="intro">%s</p>' % (root, title, fill("brand_intro")))
     main = """<main id="main" class="wrap brand">
-<p class="all"><a class="button" href="%sbrand/%s" download>%s</a></p>
+<p class="all"><a class="button" href="/logos/%s" download>%s</a></p>
 <p>%s</p>
 %s
 <h2>%s</h2>
 <p>%s</p>
 <p><code>%s</code></p>
-</main>""" % (root, BRAND_ZIP, esc(words["brand_zip"]), esc(words["brand_rules"]), "\n".join(sections),
+</main>""" % (BRAND_ZIP, esc(words["brand_zip"]), esc(words["brand_rules"]), "\n".join(sections),
              esc(words["brand_linking"]), esc(words["brand_linking_how"]), esc(hub["url"] + "brand/faya-games.svg"))
-    return whole_page("brand", code, hub, words, goatcounter, "%s: %s" % (hub["name"], html.unescape(title)), html.unescape(fill("brand_intro")),
-                      header, main)
+    return """<!DOCTYPE html>
+<html lang="%s" class="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s, %s</title>
+<meta name="description" content="%s">
+<link rel="canonical" href="%s">
+%s
+%s<link rel="stylesheet" href="/logos/hub.css">
+</head>
+<body>
+<a class="skip" href="#main">%s</a>
+%s<header class="top"><div class="wrap">
+<div class="title"><img src="/logos/togetherings.svg" alt="" width="88" height="88">
+<h1>%s</h1></div>
+<p class="intro">%s</p>
+</div></header>
+%s
+%s</body>
+</html>
+""" % (code, title, esc(hub["maker"]), fill("brand_intro"), LOGOS[code],
+       "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % place for place in LOGOS.items()),
+       shared["head"], esc(words["skip"]), shared["menu"], title, fill("brand_intro"), main, shared["footer"])
 
 
-def write_brand(out_dir, hub, goatcounter):
-    """/brand/: the logo's files, a zip of them, and a page about them in each language."""
+def write_brand(folder):
+    """The logos' files, and a zip of them: at /brand/ here, where other websites and every README show them from, and beside
+    Togetherings' Logos page. Returns where they came from."""
     source = os.path.join(ROOT, "site", "brand")
-    folder = os.path.join(out_dir, "brand")
-    shutil.copytree(source, folder, ignore=shutil.ignore_patterns("*.md"))
+    shutil.copytree(source, folder, ignore=shutil.ignore_patterns("*.md"), dirs_exist_ok=True)
     with zipfile.ZipFile(os.path.join(folder, BRAND_ZIP), "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(os.listdir(source)):
             # A fixed date, so the same files always make the same zip.
@@ -1020,12 +1059,20 @@ def write_brand(out_dir, hub, goatcounter):
             info.external_attr = 0o644 << 16
             with open(os.path.join(source, name), "rb") as f:
                 z.writestr(info, f.read(), zipfile.ZIP_DEFLATED)
+    return source
+
+
+def write_logos(out_dir, hub, shared):
+    """Togetherings' Logos page, in the folder its website is built in: logos/ and fr/logos/. ``shared``: what that website's pages
+    share, {"logos": {"en": {"head", "menu", "footer"}, "fr": ...}} (its shared.json)."""
+    source = write_brand(os.path.join(out_dir, "logos"))
+    shutil.copy(os.path.join(ROOT, "site", "hub.css"), os.path.join(out_dir, "logos", "hub.css"))
     colours = {key: brand_colours(source, [v[0] for v in versions]) for key, group, versions in BRAND_SETS}
     for code in hub["languages"]:
-        place = folder if code == "en" else os.path.join(out_dir, code, "brand")
+        place = os.path.join(out_dir, "" if code == "en" else code, "logos")
         os.makedirs(place, exist_ok=True)
         with open(os.path.join(place, "index.html"), "w", encoding="utf-8") as f:
-            f.write(brand_page(code, hub, load_words(code), goatcounter, colours))
+            f.write(logos_page(code, hub, load_words(code), shared["logos"][code], colours))
 
 
 _WORDS = {}
@@ -1119,8 +1166,13 @@ def build(out_dir, source, goatcounter=None, warn=None, catalogue=None):
                 f.write(item.pop("icon_bytes"))
     for name in ("site.css", "hub.css", "hub.js", "snow.js"):
         shutil.copy(os.path.join(ROOT, "site", name), os.path.join(out_dir, name))
-    # The logos, at /brand/ for this site and for anything that links to it there.
-    write_brand(out_dir, hub, goatcounter)
+    # The logos, at /brand/ for this site and for anything that links to them there. The page about them moved.
+    write_brand(os.path.join(out_dir, "brand"))
+    for code in hub["languages"]:
+        place = os.path.join(out_dir, "" if code == "en" else code, "brand")
+        os.makedirs(place, exist_ok=True)
+        with open(os.path.join(place, "index.html"), "w", encoding="utf-8") as f:
+            f.write(moved_page(LOGOS[code]))
     # Icons of the projects that ours are versions of (site/others/README.md says whose they are).
     shutil.copytree(os.path.join(ROOT, "site", "others"), os.path.join(out_dir, "others"), ignore=shutil.ignore_patterns("*.md"))
     for code in hub["languages"]:
@@ -1158,8 +1210,14 @@ def main(argv=None):
     parser.add_argument("--from", dest="local", help="read local copies of the repositories from this folder")
     parser.add_argument("--goatcounter", default=os.environ.get("GOATCOUNTER_CODE") or None,
                         help="count visits with this GoatCounter code (or set GOATCOUNTER_CODE)")
+    parser.add_argument("--logos", metavar="FILE", help="write only Togetherings' Logos page, into its website's folder (--out), with "
+                                                        "the menu and footer in this file (that website's shared.json)")
     args = parser.parse_args(argv)
     hub = load_json(os.path.join(ROOT, "hub.json"))
+    if args.logos:
+        write_logos(args.out, hub, load_json(args.logos))
+        print("Wrote the Logos page in %s." % args.out)
+        return 0
     source = LocalSource(args.local) if args.local else GitHubSource(
         hub["github"], hub.get("ref", "main"), os.environ.get("GITHUB_TOKEN"))
     try:

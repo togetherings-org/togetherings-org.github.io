@@ -7,9 +7,12 @@
   "github": "togetherings-org",
   "feedback": "https://github.com/togetherings-org/plans/issues/new/choose",
   "sites": [
-    {"name": "Faya Games", "en": "https://faya.games/", "fr": "https://faya.games/fr/"},
-    {"name": "Faya Spot", "en": "https://faya.spot/site/", "fr": "https://faya.spot/site/fr/"},
-    {"name": "Togetherings", "en": "https://togetherings.org/", "fr": "https://togetherings.org/"}
+    {"name": "Faya Games", "icon": "brand/faya-games.svg", "en": "https://faya.games/", "fr": "https://faya.games/fr/",
+     "about": {"en": "Learning games, lessons, and tools", "fr": "Jeux, leçons et outils pour apprendre"}},
+    {"name": "Faya Spot", "icon": "brand/faya-mascot-rounded.svg", "en": "https://faya.spot/site/", "fr": "https://faya.spot/site/fr/",
+     "about": {"en": "A box that works without the internet", "fr": "Un boîtier qui marche sans Internet"}},
+    {"name": "Togetherings", "icon": "brand/togetherings-small.svg", "en": "https://togetherings.org/", "fr": "https://togetherings.org/fr/",
+     "about": {"en": "Who we are, and everything we make", "fr": "Qui nous sommes, et tout ce que nous faisons"}}
   ],
   "ref": "main",
   "moved": {"digital-skills": "ember"},

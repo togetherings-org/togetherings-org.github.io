@@ -77,11 +77,17 @@ class BuildTest(unittest.TestCase):
         cls.notes = []
         cls.items = build_hub.build(cls.out, build_hub.LocalSource(REPOS), "togetherings",
                                     warn=cls.notes.append, catalogue=CATALOGUE)
+        cls.togetherings, cls.logos = os.path.join(cls.tmp.name, "togetherings"), {}
+        shared = {c: {"head": "", "menu": "<p>its menu, %s</p>\n" % c, "footer": ""} for c in ("en", "fr")}
+        build_hub.write_logos(cls.togetherings, build_hub.load_json(os.path.join(ROOT, "hub.json")), {"logos": shared})
+        for code, place in (("en", "logos"), ("fr", os.path.join("fr", "logos"))):
+            with open(os.path.join(cls.togetherings, place, "index.html"), encoding="utf-8") as f:
+                cls.logos[code] = (place, f.read())
         cls.en = open(os.path.join(cls.out, "index.html"), encoding="utf-8").read()
         cls.fr = open(os.path.join(cls.out, "fr", "index.html"), encoding="utf-8").read()
         cls.pages = {}
         for code, top in (("en", cls.out), ("fr", os.path.join(cls.out, "fr"))):
-            for name in ("", "offline", "make", "about", "brand"):
+            for name in ("", "offline", "make", "about"):
                 with open(os.path.join(top, name, "index.html"), encoding="utf-8") as f:
                     cls.pages[code, name] = f.read()
 
@@ -163,10 +169,10 @@ class BuildTest(unittest.TestCase):
         self.assertLess(page.index('id="g-word-game"'), page.index('id="g-map-game"'))
 
     def test_every_page_has_the_same_menu_and_footer(self):
-        names = {"en": ["Games and tools", "Use offline", "Make your own", "Plans", "About", "Logos", "Français"],
-                 "fr": ["Jeux et outils", "Hors ligne", "Créer un jeu", "Projets (en anglais)", "À propos", "Logos", "English"]}
+        names = {"en": ["Games and tools", "Use offline", "Make your own", "Plans", "About"],
+                 "fr": ["Jeux et outils", "Hors ligne", "Créer un jeu", "Projets (en anglais)", "À propos"]}
         for (code, name), page in self.pages.items():
-            menu = re.search(r'<ul id="menu-links">(.*?)</ul>', page, re.S).group(1)
+            menu, drops = re.search(r'<ul id="menu-links">(.*?)<li class="drops">(.*?)</ul>', page, re.S).groups()
             self.assertEqual(re.findall(r">([^<>\n]+)</a>", menu), names[code], (code, name))
             self.assertEqual(menu.count('aria-current="page"'), 1)
             foot = re.search(r'<footer class="foot">(.*?)</footer>', page, re.S).group(1)
@@ -174,10 +180,28 @@ class BuildTest(unittest.TestCase):
                          "https://github.com/togetherings-org/plans/issues/new/choose"):
                 self.assertIn('href="%s"' % link, foot)
             self.assertLess(foot.index("gc-views"), foot.index("https://togetherings.org/"))
-            # Our websites: this one in bold, and the others in the page's language.
-            self.assertRegex(foot, r'<b>Faya Games</b> <a href="https://faya\.spot/site/%s">Faya Spot</a> '
-                                   r'<a href="https://togetherings\.org/">Togetherings</a></p>' % ("" if code == "en" else "fr/"))
+            # Two drop-downs end the menu: our websites, in the page's language, and the languages.
+            fr = "" if code == "en" else "fr/"
+            self.assertEqual(re.findall(r"<summary>(?:<svg.*?</svg>)?([^<]+)</summary>", drops),
+                             ["Our websites", "English"] if code == "en" else ["Nos sites", "Français"])
+            self.assertEqual(re.findall(r'<a href="(https:[^"]+)"', drops),
+                             ["https://faya.games/" + fr, "https://faya.spot/site/" + fr, "https://togetherings.org/" + fr])
+            self.assertEqual(re.findall(r'<a href="https://([^"]+)" aria-current="true">', drops), ["faya.games/" + fr])
+            self.assertEqual(re.findall(r'lang="\w\w" lang="(\w\w)"( aria-current="true")?>', drops),
+                             [(c, ' aria-current="true"' if c == code else "") for c in ("en", "fr")])
             self.assertEqual(page.count("goatcounter.com/count"), 1)
+
+    def test_a_project_can_stay_off_the_front_page(self):
+        entry = {"repo": "ours", "kind": "listing", "category": "tool", "languages": ["en"], "title": {"en": "Ours"}, "release": False}
+        for front in (True, False):
+            with tempfile.TemporaryDirectory() as tmp:
+                out = os.path.join(tmp, "s")
+                build_hub.build(out, build_hub.LocalSource(REPOS), warn=lambda m: None,
+                                catalogue={"entries": CATALOGUE["entries"] + [dict(entry, front=front)]})
+                with open(os.path.join(out, "index.html"), encoding="utf-8") as f:
+                    self.assertEqual('id="g-ours"' in f.read(), front)
+                with open(os.path.join(out, "catalogue.json"), encoding="utf-8") as f:       # the plans page still needs it
+                    self.assertIn("ours", [i["id"] for i in json.load(f)["items"]])
 
     def test_every_link_inside_the_site_works(self):
         games = re.compile(r"^/(word-game|kit-repo|found-game|edugame-hub|edugame-kit|plans)/")
@@ -203,7 +227,7 @@ class BuildTest(unittest.TestCase):
         for code in ("en", "fr"):
             for name in ("offline", "make", "about"):
                 with open(os.path.join(folder, code, name + ".html"), encoding="utf-8") as f:
-                    text = f.read().replace("https://faya.spot/site/fr/", "https://faya.spot/site/")     # that website's French pages
+                    text = re.sub(r"(https://(?:faya\.spot/site|togetherings\.org)/)fr/", r"\1", f.read())     # those websites' French pages
                 shape[code, name] = re.findall(r"<(?!/|b>)(\w+)|href=\"([^\"]+)\"|(\{\w+\})|(<!-- \w+)", text)
         for name in ("offline", "make", "about"):
             self.assertEqual(shape["en", name], shape["fr", name], name)
@@ -361,13 +385,17 @@ class BuildTest(unittest.TestCase):
                 self.assertTrue(os.path.isfile(os.path.join(folder, link)), link)
 
     def test_the_logo_page_and_zip(self):
+        """The files stay at /brand/, and Togetherings' website gets the page, with its own menu and footer."""
         folder = os.path.join(self.out, "brand")
+        for place, address in ((folder, "https://togetherings.org/logos/"), (os.path.join(self.out, "fr", "brand"), "https://togetherings.org/fr/logos/")):
+            with open(os.path.join(place, "index.html"), encoding="utf-8") as f:
+                self.assertIn('content="0; url=%s"' % address, f.read())
         with zipfile.ZipFile(os.path.join(folder, "togetherings-brand.zip")) as z:
             self.assertEqual(sorted(z.namelist()), sorted(
                 "togetherings-brand/" + n for n in os.listdir(os.path.join(ROOT, "site", "brand"))))
-        for code, place in (("en", folder), ("fr", os.path.join(self.out, "fr", "brand"))):
-            text = open(os.path.join(place, "index.html"), encoding="utf-8").read()
+        for code, (place, text) in self.logos.items():
             self.assertIn('<html lang="%s" class="teal">' % code, text)
+            self.assertIn("<p>its menu, %s</p>" % code, text)
             self.assertNotRegex(text, r"\{\w+\}")
             links = [u for u in re.findall(r'(?:href|src)="([^"]+)"', text.split("<main", 1)[1])
                      if not re.match(r"https?:|//", u)]
@@ -375,18 +403,15 @@ class BuildTest(unittest.TestCase):
             here = {n for n in os.listdir(os.path.join(ROOT, "site", "brand")) if n.endswith((".svg", "-512.png"))}
             self.assertEqual(shown, here, "the page shows every logo")
             for link in links:   # every file and page it links to is on the site
-                path = os.path.join(place, link)
-                self.assertTrue(os.path.isfile(os.path.join(path, "index.html") if link.endswith("/") else path), link)
+                self.assertTrue(os.path.isfile(os.path.join(self.togetherings, link.lstrip("/"))), link)
             self.assertEqual(len(re.findall('class="swatch"', text)), 9 + 9 + 3 + 6 + 4 * 12 * 2)
             self.assertEqual(len(re.findall(r'<details class="fold">\n<summary>[^<]+</summary>\n<p>[^<]+</p>\n<table', text)), 4)
-        self.assertIn('<a href="brand/">Logos</a>', self.en)
-        self.assertIn("/fr/brand/</loc>", open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read())
+        self.assertTrue(os.path.isfile(os.path.join(self.togetherings, "logos", "hub.css")))
 
     def test_each_group_has_its_colours(self):
         self.assertIn('<html lang="en" class="plum">', self.en)
         self.assertIn('<html lang="en" class="navy">', self.pages["en", "make"])
-        page = open(os.path.join(self.out, "brand", "index.html"), encoding="utf-8").read()
-        self.assertIn('<html lang="en" class="teal">', page)
+        page = self.logos["en"][1]
         order = [page.index("<h2>" + t) for t in ("The Togetherings logo", "The Faya Games logo", "The Faya Spot logo",
                                                        "The Edugame logos")]
         self.assertEqual(order, sorted(order))
