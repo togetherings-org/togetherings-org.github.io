@@ -642,10 +642,8 @@ MENU_SCRIPT = """<script>
     }
     menu.classList.add("folds");
     button.addEventListener("click", function () { set(!menu.classList.contains("open")); });
-    drops.forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) shut(d); }); });
-    document.addEventListener("click", function (e) {
-      if (!drops.some(function (d) { return d.contains(e.target); })) shut();
-    });
+    // Before the browser opens a drop-down, so there is never more than one open.
+    document.addEventListener("click", function (e) { shut(drops.filter(function (d) { return d.contains(e.target); })[0]); });
     menu.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       var open = drops.filter(function (d) { return d.open; })[0];
