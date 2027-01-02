@@ -16,6 +16,10 @@ describes the catalogue's fields.
   them too, from `shared.json` and `site.css`: change them here only, and keep `site.css` to what they share.
 - Dark colours go only in `@media (prefers-color-scheme: dark)` rules at the top level of a stylesheet: the theme chooser
   turns those on or off (`THEME_SCRIPT`), on the roadmap too. The `faya-theme` setting is the website's: games have their own.
+- The menu's drop-downs (our websites, and the languages) are the same on faya.spot/site (`tools/build-site.py` in faya-spot) and
+  togetherings.org (`tools/build.py` there), and so is their part of `site.css`: change all three together.
+- **The files in `site/brand/` keep their names:** every README shows them from `faya.games/brand/`. The Logos page is
+  togetherings.org's, and `--logos` writes it.
 - `site/snow.js` is December's snow, on the roadmap too. togetherings.org has the same file: change both together.
 - `pages/en/` and `pages/fr/` keep the same parts and links in the same order (a test checks): change both together.
 - English and French only; never add another language to `words/` or `hub.json` without the owner's say-so.

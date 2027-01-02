@@ -1,12 +1,11 @@
 /* What every page of the website shares: its colours, light and dark, its menu, its header, and its footer. The roadmap
    (the plans repository) uses this file too, from the website, so a change here changes both.
 
-   Text is 4.5:1 or more against its background. Everything shares the colours in :root. Each group adds its own: teal
-   for what's about everything Togetherings makes, plum for the games, navy for Edugame, what others build with, and sun
-   for Faya Spot (the same colours as faya.spot). The
-   brand page's tables of colours are read from here (site_colours in tools/build_hub.py): keep each group to one block
-   for light and one for dark. Teal has its own background in light, a pale tint of its header (also on togetherings.org). Every
-   group names its background, since the brand page shows them all on one page.
+   Text is 4.5:1 or more against its background. Everything shares the colours in :root. Each group adds its own. Plum is
+   this website's, and navy is for Edugame, what others build with. Teal is Togetherings' (togetherings.org), and sun is Faya
+   Spot's (faya.spot): here they're for the Logos page, whose tables of colours are read from this file (site_colours in
+   tools/build_hub.py), so keep each group to one block for light and one for dark. Teal has its own background in light, a
+   pale tint of its header. Every group names its background, since the Logos page shows them all.
 
    Dark colours go only in dark @media rules like the one below, never inside another rule: the theme chooser in the
    footer turns them on or off (THEME_SCRIPT in tools/build_hub.py). */
@@ -50,23 +49,51 @@ a { color: var(--link); }
 .menu .home img { width: 36px; height: 36px; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
 .menu li { display: flex; }
-.menu li a { display: flex; align-items: center; padding: .7rem .7rem; font-weight: 600; font-size: 1rem;
+.menu li a { display: flex; align-items: center; padding: .7rem .55rem; font-weight: 600; font-size: 1rem;
              border: solid transparent; border-width: 4px 0; }
 .menu li a[aria-current] { border-bottom-color: currentColor; }
-.menu .language { align-items: center; }
-.menu .language a { font-weight: 400; padding: .1rem 0 .1rem .8rem; margin-left: .4rem; border: 0; border-left: 1px solid rgba(255, 255, 255, .5); }
-.sun .menu .language a { border-left-color: rgba(58, 15, 6, .5); }
 .menu button { display: none; align-self: center; font: inherit; font-weight: 700; color: inherit; background: none;
                border: 2px solid currentColor; border-radius: 999px; padding: .25rem .9rem; cursor: pointer; }
-@media (max-width: 63rem) {
+/* The drop-downs at the end of the menu: our websites, then the languages. They open without JavaScript too. On small
+   screens they're at the end of the folded menu, and open in place. The same on faya.games, faya.spot, and togetherings.org:
+   change them together. */
+.menu .drops { align-items: center; margin-left: .3rem; padding-left: .3rem; position: relative; }
+.menu .drops::before { content: ""; position: absolute; left: 0; top: .8rem; bottom: .8rem; border-left: 1px solid; opacity: .5; }
+.drop { position: relative; }
+.drop summary { display: flex; align-items: center; gap: .45rem; padding: .35rem .65rem; border-radius: 8px; font-size: 1rem;
+                white-space: nowrap; list-style: none; cursor: pointer; }
+.drop summary::-webkit-details-marker { display: none; }
+.drop summary::after { content: ""; flex: none; width: .45rem; height: .45rem; border: solid; border-width: 0 2px 2px 0;
+                       transform: rotate(45deg); margin: -.25rem .15rem 0; }
+.drop[open] summary::after { transform: rotate(225deg); margin-top: .2rem; }
+.drop summary:hover, .drop[open] summary { background: rgba(0, 0, 0, .15); }
+.drop summary svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.menu .drop summary:focus-visible { outline: 3px solid var(--on-head); outline-offset: -2px; }
+.panel { position: absolute; z-index: 7; top: calc(100% + .5rem); right: 0; width: 23rem; max-width: calc(100vw - 2rem); padding: .4rem;
+         background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+         box-shadow: 0 12px 32px -8px rgba(0, 0, 0, .5); }
+.languages .panel { width: 12rem; }
+.menu .drop .panel a { display: flex; align-items: center; gap: .8rem; width: auto; margin: 0; padding: .55rem .7rem; border: 0;
+                       border-radius: 10px; font-size: 1rem; font-weight: 400; color: var(--ink); text-decoration: none; }
+.menu .drop .panel a:hover, .menu .drop .panel a[aria-current] { background: var(--chip); }
+.menu .drop .panel a[aria-current]::after { content: ""; flex: none; width: .4rem; height: .8rem; margin: -.2rem .3rem 0 auto;
+                                            border: solid; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.menu .drop .panel a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.panel img { flex: none; width: 42px; height: 42px; border-radius: 10px; }
+.panel span { flex: 1; min-width: 0; }
+.panel b, .panel small { display: block; line-height: 1.3; }
+.panel small { color: var(--muted); font-size: .9rem; }
+@media (max-width: 72rem) {
   .menu.folds button { display: block; }
   .menu.folds ul { display: none; width: 100%; padding-bottom: .6rem; }
   .menu.folds.open ul { display: block; }
   .menu.folds li a { width: 100%; padding: .6rem .7rem; border-width: 0 0 0 4px; }
   .menu.folds li a[aria-current] { border-left-color: currentColor; }
-  .menu.folds .language { border-top: 1px solid rgba(255, 255, 255, .35); margin-top: .4rem; padding-top: .4rem; }
-  .sun .menu.folds .language { border-top-color: rgba(58, 15, 6, .4); }
-  .menu.folds .language a { margin: 0; border: 0; padding: .6rem .7rem .6rem calc(.7rem + 4px); }
+  .menu.folds .drops { display: block; margin: .5rem 0 0; padding: .5rem 0 0; }
+  .menu.folds .drops::before { right: 0; top: 0; bottom: auto; border-left: 0; border-top: 1px solid; }
+  .menu.folds .drop summary { padding: .6rem .7rem .6rem calc(.7rem + 4px); }
+  .menu.folds .drop summary::after { margin-left: auto; }
+  .menu.folds .panel { position: static; width: auto; max-width: none; margin: .2rem 0 .5rem; box-shadow: none; }
 }
 
 /* The header: the page's name and what it's for. */
@@ -82,8 +109,6 @@ a { color: var(--link); }
 /* The footer: the same on every page. */
 .foot { margin-top: 2.5rem; border-top: 1px solid var(--line); padding: 1.3rem 0 2rem; color: var(--muted); }
 .foot p { margin: .3rem 0; }
-.foot .sites { color: var(--ink); }
-.foot .sites b, .foot .sites a { margin-left: .9rem; }
 /* The theme chooser: at the right of the first line (whichever that is: the views only show once they're counted), or a
    line of its own above the others on a phone. */
 .foot .theme { float: right; margin: -.3rem 0 0 2rem; }

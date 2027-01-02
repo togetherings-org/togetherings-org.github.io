@@ -8,11 +8,12 @@ The website of **Faya Games**, every game, tool, and kit made by Togetherings: *
 | `/` | Every lesson, game, and tool: small cards on a computer, tiles on a phone |
 | `/offline/` | Getting the games, from their latest releases, and adding them to Kolibri, Moodle, RACHEL, and the rest |
 | `/make/` | Making your own games, with Edugame |
-| `/plans/` | The roadmap for the games and lessons (Faya Spot's is at `faya.spot/site/plans`), built by [plans](https://github.com/togetherings-org/plans) with this site's menu and footer |
-| `/about/` | Who makes the games, how to help, and what people may do with our work |
-| `/brand/` | The logos and colours |
+| `/plans/` | The roadmap for the games and lessons (Faya Spot's is at `faya.spot/site/plans`, and everything is at `togetherings.org/plans`), built by [plans](https://github.com/togetherings-org/plans) with this site's menu and footer |
+| `/about/` | Why we make the games, and what people may do with our work |
+| `/brand/` | The logos' files. The page about them is on [togetherings.org/logos](https://togetherings.org/logos/), and this address goes on to it |
 
-They all have the same menu and footer, with a theme chooser (auto, light, or dark) in the footer. In December, snow falls on
+They all have the same menu and footer. The menu ends with two drop-downs: our websites (`sites` in `hub.json`), and the languages.
+`faya.spot/site` and togetherings.org have the same ones, so change them together. There's a theme chooser (auto, light, or dark) in the footer. In December, snow falls on
 every page (`site/snow.js`), with a box beside the theme chooser to turn it off. It starts off for anyone whose device asks for
 less motion. The lists of games are built from a catalogue, not written by hand, so they stay
 in step with the games:
@@ -21,10 +22,10 @@ in step with the games:
 |---|---|
 | `hub.json` | The site's settings: its **name** (the suite name: change it here and nowhere else), its **maker** (the organization, its website, and its email), its address, where to report problems, its languages, the **categories** (lessons, games, tools), the **shelves** (subjects, each with the Kolibri categories that put a game on it), and the themes, some of which are **tags** on the front page (Hub required, Puzzles: see [docs/CATALOGUE.md](docs/CATALOGUE.md#tags)) |
 | `catalogue.json` | The order things are shown in, and the listings with no manifest of their own (Edugame Hub, Calibre-Web, Faya Timetables, the kit, and the template). See [docs/CATALOGUE.md](docs/CATALOGUE.md) |
-| `words/en.json`, `words/fr.json` | The words of the menu, the footer, the front page, and the brand page |
+| `words/en.json`, `words/fr.json` | The words of the menu, the footer, the front page, and Togetherings' Logos page |
 | `pages/en/`, `pages/fr/` | The Use offline, Make your own, and About pages. The French ones keep the same parts and links, in the same order (a test checks). `{name}`, `{email}`, and so on come from `hub.json` |
 | `site/` | The styles and scripts: `site.css` is what every page and the roadmap share (colours, menu, header, footer, snow), and `hub.css` the rest. `hub.js` is the front page's lists, and `snow.js` December's snow |
-| `site/brand/` | The logos of Togetherings, Faya Games, Faya Spot, and Edugame, on the site at `/brand/` for anything that links to them, with a page about them and a zip (`write_brand` in the build): which file to use is in its [README](site/brand/README.md) |
+| `site/brand/` | The logos of Togetherings, Faya Games, Faya Spot, and Edugame, on the site at `/brand/` for anything that links to them, with a zip. **Their addresses never change:** every repository's README uses them: which file to use is in its [README](site/brand/README.md) |
 | `tools/build_hub.py` | The build (Python, standard library only) |
 
 Everything else comes from each game's repository when the site is built: the title, description, and subtitle in
@@ -37,6 +38,8 @@ The build also writes:
 - **schema.org `LearningResource` descriptions** of every lesson, game, and tool in each page, as JSON-LD, with
   `learningResourceType` (lesson, game, or tool), for search engines;
 - **`catalogue.json`** on the site, the same data in one file, for other tools (a Kolibri channel, the games page);
+- **the Logos page of togetherings.org**, when that website asks for it (`--logos`): the logos and the colours are all here, so the
+  page is made here too, with that website's menu and footer;
 - **`shared.json`**, the menu, footer, snow, and visit counter for the roadmap, which the plans repository puts in its page. A
   change here reaches it a few minutes after this site is published, which has the roadmap built again;
 - **`sitemap.xml`** and **`robots.txt`**, listing the hub and every game's site;
